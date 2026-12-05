@@ -3,20 +3,33 @@ id: 2026-week-12-recap-new-york-noodles-hou-you-like-that
 season: 2026
 week: 12
 type: recap
-title: "New York Noodles vs. HOU You Like That: The End of Perfection"
-summary: "Loss 232.91–307.58 against HOU You Like That."
+title: "The dynasty gets a reality check: New York Noodles vs. HOU You Like That"
+summary: "Houston did not merely end an eleven-game streak: it exposed the risk of a 20-starter format where a championship roster can lose an entire matchup on selection and defensive depth"
 date: 2026-12-04
 teams: new-york-noodles, hou-you-like-that
 ---
 
-# New York Noodles vs. HOU You Like That: The End of Perfection
+# The dynasty gets a reality check: New York Noodles vs. HOU You Like That
 *HUSCFFL · 2026 · Week 12 · Recap*
 
 **Loss: 232.91–307.58 vs. HOU You Like That | Record: 11–1**
 
 **Win: 307.58–232.91 vs. New York Noodles | Record: 5–7**
 
+> Houston did not merely end an eleven-game streak: it exposed the risk of a 20-starter format where a championship roster can lose an entire matchup on selection and defensive depth. The Noodles could afford the defeat; Houston could not afford another.
+
 {{w12w13:recap:new-york-noodles:hou-you-like-that}}
+
+## The NFL connection
+
+Dak Prescott and D’Andre Swift supplied the offensive foundation while Nick Bolton helped Houston dominate the IDP side. The NFL player production illustrates why a defense-first win is entirely plausible under HUSCFFL’s tackle-for-loss, sack and pass-defense scoring. New York’s David Bailey and Ernest Jones IV could not compensate for the scoring gap elsewhere.
+
+{{w12w13:drivers:new-york-noodles:hou-you-like-that}}
+
+## Why this matchup matters
+
+New York’s optimal total exceeded Houston’s actual score. The upset was therefore not an unavoidable mismatch; the available players gave New York a route to a different result. Houston’s near-optimal execution made that route unforgiving.
+
 
 ## New York Noodles
 

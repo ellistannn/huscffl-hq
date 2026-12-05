@@ -3,18 +3,33 @@ id: 2026-week-13-preview-utah-yetis-district-of-daebak
 season: 2026
 week: 13
 type: preview
-title: "Utah Yetis vs. District of Daebak: Turning Momentum into Qualification"
-summary: "Utah Yetis vs. District of Daebak — Week 13 preview."
+title: "A dangerous opponent for a team that cannot slip: Utah Yetis vs. District of Daebak"
+summary: "Utah’s 318.97 Thanksgiving score is the headline, but Daebak has scored more over the season"
 date: 2026-12-04
 teams: utah-yetis, district-of-daebak
 ---
 
-# Utah Yetis vs. District of Daebak: Turning Momentum into Qualification
+# A dangerous opponent for a team that cannot slip: Utah Yetis vs. District of Daebak
 *HUSCFFL · 2026 · Week 13 · Preview*
 
 **Utah Yetis (6–6) vs. District of Daebak (3–9)**
 
+> Utah’s 318.97 Thanksgiving score is the headline, but Daebak has scored more over the season. The matchup is a warning against treating a three-win opponent as an automatic victory.
+
 {{w12w13:preview:utah-yetis:district-of-daebak}}
+
+## The NFL connection: availability and late-game leverage
+
+Fernando Mendoza and Maxx Crosby are the respective Week 12 starters affected by the Raiders’ bye. Utah must replace Mendoza while Daebak loses a valuable pass-rush option. Utah also has to monitor DeVonta Smith, who is questionable with an abdominal injury. Malik Nabers’ questionable status (heel) adds another variable for Daebak. Monday night features potential contributions from Utah’s Ryan Flournoy, Rashan Gary and Byron Murphy II and Daebak’s Quinnen Williams.
+
+{{w12w13:exposure:utah-yetis:district-of-daebak}}
+
+## Why this matchup matters
+
+Utah’s points-for disadvantage makes every win valuable; Daebak can alter the entire bubble by forcing Utah into a tied-record finish.
+
+*Availability analysis uses the Week 12 lineup snapshot, not confirmed Week 13 starters. Thursday’s game has already taken place; no Week 13 scores are used.* [NFL schedule](https://www.nfl.com/schedules/2026/by-week/week-13) · [Official injury report](https://www.nfl.com/news/nfl-week-13-injury-report-2026-season).
+
 
 ## Utah Yetis
 
@@ -47,4 +62,4 @@ Provide stronger IDP support for the offense. Last week's leading starters for D
 
 An upset could open the door for Houston to move into the playoff field.
 
-**Editorial prediction:** Utah Yetis wins. This is a pre-Week 13 assessment using completed Week 12 data, not a live projection.
+**Editorial prediction:** Utah Yetis wins. This is a Week 12-based assessment using completed Week 12 data, not a live projection.

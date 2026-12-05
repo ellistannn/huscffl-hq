@@ -16,6 +16,15 @@ The penultimate regular-season week presents two separate races: the chase for t
 
 {{w12w13:preview-all}}
 
+## The NFL schedule changes the equation
+
+Baltimore, Indianapolis, Las Vegas and the New York Jets have Week 13 byes. The Monday night Cowboys–Seahawks game gives several franchises late scoring leverage. The graphic below measures the points contributed by Week 12 starters on those four bye teams; it is an exposure indicator, not a forecast of points lost. New Jersey and New York are among the teams facing the largest replacement decisions.
+
+{{w12w13:bye-all}}
+
+[Official NFL Week 13 schedule](https://www.nfl.com/schedules/2026/by-week/week-13) · [NFL bye weeks](https://www.nfl.com/news/2026-nfl-schedule-release-every-team-bye-week) · [Week 13 injury report](https://www.nfl.com/news/nfl-week-13-injury-report-2026-season).
+
+
 ## Matchup of the Week: New York vs. Seattle
 
 The defending champions won the opening meeting 311.73–253.80, but Seattle has averaged 251.91 over the past three games compared with New York’s 246.84. New York has the stronger season-long profile; Seattle has the better recent form. A win guarantees New York the outright top seed, while Seattle needs wins to keep its bye hopes alive.
@@ -37,4 +46,4 @@ LALALALA (6–6), Utah (6–6) and Houston (5–7) are competing for two spots. 
 
 New York over Seattle; OKC over Tampa Bay; Houston over Dallas; NJz over LALALALA; Utah narrowly over Daebak. If those picks hold, Utah moves to 7–6, while Houston and LALALALA both sit at 6–7. Their relative points-for positions would depend on actual scoring.
 
-*Preview uses data through Week 12 only. Week 13 results, live injury statuses and player availability are not incorporated.*
+*Preview uses data through Week 12 only. Week 13 results are not incorporated; the availability discussion uses the official schedule and injury reporting available December 4.*

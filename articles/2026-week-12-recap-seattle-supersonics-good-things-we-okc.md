@@ -3,20 +3,33 @@ id: 2026-week-12-recap-seattle-supersonics-good-things-we-okc
 season: 2026
 week: 12
 type: recap
-title: "Seattle Supersonics vs. Good Things We OKC!: Rising at the Right Time"
-summary: "Win 271.41–260.10 against Good Things We OKC!."
+title: "A seeding race decided by inches: Seattle Supersonics vs. Good Things We OKC!"
+summary: "Seattle and Oklahoma City both played like postseason teams"
 date: 2026-12-04
 teams: seattle-supersonics, good-things-we-okc
 ---
 
-# Seattle Supersonics vs. Good Things We OKC!: Rising at the Right Time
+# A seeding race decided by inches: Seattle Supersonics vs. Good Things We OKC!
 *HUSCFFL · 2026 · Week 12 · Recap*
 
 **Win: 271.41–260.10 vs. Good Things We OKC! | Record: 8–4**
 
 **Loss: 260.10–271.41 vs. Seattle Supersonics | Record: 8–4**
 
+> Seattle and Oklahoma City both played like postseason teams. Only one left Thanksgiving with the standings advantage, and the margin was smaller than a single productive IDP performance.
+
 {{w12w13:recap:seattle-supersonics:good-things-we-okc}}
+
+## The NFL connection
+
+Jahmyr Gibbs and Chuba Hubbard delivered enormous offensive totals on opposite sides. In this league, however, defensive production can decide a contest even when the headline running backs deliver. Seattle’s Jacob Rodriguez and Jalen Redmond provided precisely that supporting cast.
+
+{{w12w13:drivers:seattle-supersonics:good-things-we-okc}}
+
+## Why this matchup matters
+
+Oklahoma City’s available defensive substitution could have erased the final margin. That makes the result a useful postseason lesson: a close fantasy loss can be about roster deployment rather than a lack of talent.
+
 
 ## Seattle Supersonics
 

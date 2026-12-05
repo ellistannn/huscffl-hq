@@ -3,20 +3,33 @@ id: 2026-week-12-recap-lalalala-dalla-dalla-dallas
 season: 2026
 week: 12
 type: recap
-title: "LALALALA vs. Dalla Dalla Dallas: Surviving by the Smallest of Margins"
-summary: "Win 215.34–211.66 against Dalla Dalla Dallas."
+title: "Three points between relief and disaster: LALALALA vs. Dalla Dalla Dallas"
+summary: "This was the Thanksgiving game with the least glamorous score and perhaps the most immediate playoff consequence"
 date: 2026-12-04
 teams: lalalala, dalla-dalla-dallas
 ---
 
-# LALALALA vs. Dalla Dalla Dallas: Surviving by the Smallest of Margins
+# Three points between relief and disaster: LALALALA vs. Dalla Dalla Dallas
 *HUSCFFL · 2026 · Week 12 · Recap*
 
 **Win: 215.34–211.66 vs. Dalla Dalla Dallas | Record: 6–6**
 
 **Loss: 211.66–215.34 vs. LALALALA | Record: 2–10**
 
+> This was the Thanksgiving game with the least glamorous score and perhaps the most immediate playoff consequence. LALALALA escaped Dallas by a margin that could be erased by a handful of tackles.
+
 {{w12w13:recap:lalalala:dalla-dalla-dallas}}
+
+## The NFL connection
+
+Dallas’ Minkah Fitzpatrick, Jevón Holland and Andrew Van Ginkel generated a strong defensive platform, but its offensive total was insufficient. LALALALA’s Dillon Thieneman and Chris Olave supplied enough production to survive. In a league with ten IDP starters, Dallas’ defensive strength remains a meaningful dynasty building block.
+
+{{w12w13:drivers:lalalala:dalla-dalla-dallas}}
+
+## Why this matchup matters
+
+Dallas had enough potential bench production to reverse the result. For LALALALA, the win is valuable precisely because the performance was fragile; the recent trades now face a demanding test against New Jersey.
+
 
 ## LALALALA
 

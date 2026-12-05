@@ -3,18 +3,33 @@ id: 2026-week-13-preview-seattle-supersonics-new-york-noodles
 season: 2026
 week: 13
 type: preview
-title: "Seattle Supersonics vs. New York Noodles: A Chance to Challenge the Champions"
-summary: "Seattle Supersonics vs. New York Noodles — Week 13 preview."
+title: "The champion’s toughest reset: Seattle Supersonics vs. New York Noodles"
+summary: "Seattle has an opening: the season-long scoring gap favors New York, but the last three games favor Seattle"
 date: 2026-12-04
 teams: seattle-supersonics, new-york-noodles
 ---
 
-# Seattle Supersonics vs. New York Noodles: A Chance to Challenge the Champions
+# The champion’s toughest reset: Seattle Supersonics vs. New York Noodles
 *HUSCFFL · 2026 · Week 13 · Preview*
 
 **Seattle Supersonics (8–4) vs. New York Noodles (11–1)**
 
+> Seattle has an opening: the season-long scoring gap favors New York, but the last three games favor Seattle. A second consecutive loss for the Noodles would not erase their bye, yet it would change the psychological complexion of the postseason.
+
 {{w12w13:preview:seattle-supersonics:new-york-noodles}}
+
+## The NFL connection: availability and late-game leverage
+
+New York loses five Week 12 starters to byes, including Derrick Henry, David Bailey, Geno Smith and Braelon Allen. Josh Jacobs is also questionable with a finger injury; his availability matters for an already depleted backfield. Seattle has its own IDP replacements to find in Nakobe Dean and Dane Belton. Ernest Jones IV gives New York potential Monday-night leverage against Dallas.
+
+{{w12w13:exposure:seattle-supersonics:new-york-noodles}}
+
+## Why this matchup matters
+
+Seattle can attack the depleted New York lineup rather than trying to match its full-season ceiling. New York needs to solve its superflex and defensive vacancies before relying on its depth.
+
+*Availability analysis uses the Week 12 lineup snapshot, not confirmed Week 13 starters. Thursday’s game has already taken place; no Week 13 scores are used.* [NFL schedule](https://www.nfl.com/schedules/2026/by-week/week-13) · [Official injury report](https://www.nfl.com/news/nfl-week-13-injury-report-2026-season).
+
 
 ## Seattle Supersonics
 
@@ -47,4 +62,4 @@ Restore offensive production and avoid costly lineup misses. Last week's leading
 
 A win guarantees the outright top seed.
 
-**Editorial prediction:** New York Noodles wins. This is a pre-Week 13 assessment using completed Week 12 data, not a live projection.
+**Editorial prediction:** New York Noodles wins. This is a Week 12-based assessment using completed Week 12 data, not a live projection.

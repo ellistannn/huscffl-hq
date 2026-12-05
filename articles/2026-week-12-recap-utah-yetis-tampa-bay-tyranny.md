@@ -3,20 +3,33 @@ id: 2026-week-12-recap-utah-yetis-tampa-bay-tyranny
 season: 2026
 week: 12
 type: recap
-title: "Utah Yetis vs. Tampa Bay Tyranny: The Thanksgiving Feast"
-summary: "Win 318.97–152.00 against Tampa Bay Tyranny."
+title: "The avalanche arrives just in time: Utah Yetis vs. Tampa Bay Tyranny"
+summary: "Utah entered Thanksgiving fighting for its playoff life and left with the week’s highest score"
 date: 2026-12-04
 teams: utah-yetis, tampa-bay-tyranny
 ---
 
-# Utah Yetis vs. Tampa Bay Tyranny: The Thanksgiving Feast
+# The avalanche arrives just in time: Utah Yetis vs. Tampa Bay Tyranny
 *HUSCFFL · 2026 · Week 12 · Recap*
 
 **Win: 318.97–152.00 vs. Tampa Bay Tyranny | Record: 6–6**
 
 **Loss: 152.00–318.97 vs. Utah Yetis | Record: 2–10**
 
+> Utah entered Thanksgiving fighting for its playoff life and left with the week’s highest score. Tampa Bay became the unfortunate opponent of a roster that finally put its explosive potential together.
+
 {{w12w13:recap:utah-yetis:tampa-bay-tyranny}}
+
+## The NFL connection
+
+Rhamondre Stevenson and DeVonta Smith gave Utah two explosive offensive outputs, while Dax Hill supplied a defensive counterpart. That mix matters: an opposing NFL offense can create tackle and pass-defense opportunities for IDPs even when its own skill players are productive. Tampa Bay’s Javonte Williams provided isolated production rather than a comparable team-wide surge.
+
+{{w12w13:drivers:utah-yetis:tampa-bay-tyranny}}
+
+## Why this matchup matters
+
+Utah needs wins more than style points: its season scoring deficit against Houston and LALALALA is considerable. Tampa Bay’s result is a reminder that dynasty asset acquisition and weekly lineup production are different objectives.
+
 
 ## Utah Yetis
 

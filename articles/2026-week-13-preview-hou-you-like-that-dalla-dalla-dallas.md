@@ -3,18 +3,33 @@ id: 2026-week-13-preview-hou-you-like-that-dalla-dalla-dallas
 season: 2026
 week: 13
 type: preview
-title: "HOU You Like That vs. Dalla Dalla Dallas: The Comeback Continues"
-summary: "HOU You Like That vs. Dalla Dalla Dallas — Week 13 preview."
+title: "The trap game after the upset: HOU You Like That vs. Dalla Dalla Dallas"
+summary: "Houston’s victory over New York created a plausible playoff route, but a loss to a two-win team could squander it"
 date: 2026-12-04
 teams: hou-you-like-that, dalla-dalla-dallas
 ---
 
-# HOU You Like That vs. Dalla Dalla Dallas: The Comeback Continues
+# The trap game after the upset: HOU You Like That vs. Dalla Dalla Dallas
 *HUSCFFL · 2026 · Week 13 · Preview*
 
 **HOU You Like That (5–7) vs. Dalla Dalla Dallas (2–10)**
 
+> Houston’s victory over New York created a plausible playoff route, but a loss to a two-win team could squander it. Dallas demonstrated last week that its roster can produce a far better score than its record suggests.
+
 {{w12w13:preview:hou-you-like-that:dalla-dalla-dallas}}
+
+## The NFL connection: availability and late-game leverage
+
+Dallas loses Breece Hall, Zay Flowers and Minkah Fitzpatrick to byes. Houston’s Week 12 starters have no bye exposure, but Tee Higgins’ questionable status (hamstring) deserves attention if he is considered for a lineup spot. Monday’s Dallas–Seattle game puts Prescott and Charbonnet on Houston’s side and Pickens, Winters and Emmanwori on Dallas’ side, creating genuine late-game leverage.
+
+{{w12w13:exposure:hou-you-like-that:dalla-dalla-dallas}}
+
+## Why this matchup matters
+
+Houston must avoid a letdown and bank points for a possible tiebreaker. Dallas needs replacement production and enough offense to complement its IDP upside.
+
+*Availability analysis uses the Week 12 lineup snapshot, not confirmed Week 13 starters. Thursday’s game has already taken place; no Week 13 scores are used.* [NFL schedule](https://www.nfl.com/schedules/2026/by-week/week-13) · [Official injury report](https://www.nfl.com/news/nfl-week-13-injury-report-2026-season).
+
 
 ## HOU You Like That
 
@@ -47,4 +62,4 @@ Convert bench production into starting points and give the defense offensive sup
 
 A win could seriously damage Houston’s playoff hopes.
 
-**Editorial prediction:** HOU You Like That wins. This is a pre-Week 13 assessment using completed Week 12 data, not a live projection.
+**Editorial prediction:** HOU You Like That wins. This is a Week 12-based assessment using completed Week 12 data, not a live projection.

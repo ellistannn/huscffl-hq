@@ -203,6 +203,16 @@ def w12_cards(pairs, final):
 
 def w12_visual(key):
     t=W12W13['teams']
+    if key=='efficiency-all':
+        return w11_bars('WEEK 12 · ACTUAL / OPTIMAL POINTS',[(f'{x["name"]} · {label}',x[field]) for x in sorted(t.values(),key=lambda x:-x['score']) for label,field in [('actual','score'),('optimal','optimal')]])
+    if key=='bye-all':
+        return w11_bars('WEEK 13 · BYE EXPOSURE (W12 POINTS)',[(x['name'],x['bye_points']) for x in sorted(t.values(),key=lambda x:-x['bye_points'])])
+    if key.startswith('drivers:'):
+        _,a,b=key.split(':'); A,B=t[a],t[b]
+        return w11_bars('WEEK 12 · TOP STARTERS',[(f'{x["name"]} · {p["name"]}',p['points']) for x in (A,B) for p in x['top_players']])+w11_bars('WEEK 12 · ACTUAL / OPTIMAL POINTS',[(f'{x["name"]} · {label}',x[field]) for x in (A,B) for label,field in [('actual','score'),('optimal','optimal')]])
+    if key.startswith('exposure:'):
+        _,a,b=key.split(':'); A,B=t[a],t[b]
+        return w11_bars('WEEK 13 · BYE EXPOSURE (W12 POINTS)',[(x['name'],x['bye_points']) for x in (A,B)])+w11_bars('SEASON VS RECENT SCORING AVERAGE',[(f'{x["name"]} · {label}',x[field]) for x in (A,B) for label,field in [('season','season_avg'),('last 3','recent_avg')]])
     if key=='recap-all':
         return w12_cards(W12W13['matchups'],True)+''.join(w11_bars(title,[(x['name'],x[field]) for x in sorted(t.values(),key=lambda x:-x[field])[:limit]]) for title,field,limit in [('WEEK 12 · SCORING','score',10),('WEEK 12 · TOP 3 OFFENSES','offense',3),('WEEK 12 · TOP 3 DEFENSES','defense',3)])
     if key=='preview-all':

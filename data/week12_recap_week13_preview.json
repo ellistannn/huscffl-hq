@@ -10,7 +10,27 @@
         "11": 294.45,
         "12": 232.91
       },
-      "record": "11\u20131"
+      "record": "11–1",
+      "bye_points": 61.67,
+      "optimal": 341.86,
+      "efficiency": 68.13,
+      "season_avg": 288.22,
+      "recent_avg": 246.84,
+      "expected_wins": 10.0,
+      "top_players": [
+        {
+          "name": "David Bailey",
+          "points": 26.65
+        },
+        {
+          "name": "Ernest Jones IV",
+          "points": 23.25
+        },
+        {
+          "name": "Trey McBride",
+          "points": 20.2
+        }
+      ]
     },
     "tampa-bay-tyranny": {
       "name": "Tampa Bay Tyranny",
@@ -22,7 +42,27 @@
         "11": 218.84,
         "12": 152.0
       },
-      "record": "2\u201310"
+      "record": "2–10",
+      "bye_points": 0,
+      "optimal": 283.5,
+      "efficiency": 53.62,
+      "season_avg": 234.29,
+      "recent_avg": 212.64,
+      "expected_wins": 4.78,
+      "top_players": [
+        {
+          "name": "Javonte Williams",
+          "points": 31.8
+        },
+        {
+          "name": "Chop Robinson",
+          "points": 15.25
+        },
+        {
+          "name": "Jordan Mason",
+          "points": 13.0
+        }
+      ]
     },
     "hou-you-like-that": {
       "name": "HOU You Like That",
@@ -34,7 +74,27 @@
         "11": 275.1,
         "12": 307.58
       },
-      "record": "5\u20137"
+      "record": "5–7",
+      "bye_points": 0,
+      "optimal": 325.61,
+      "efficiency": 94.46,
+      "season_avg": 252.82,
+      "recent_avg": 273.09,
+      "expected_wins": 6.44,
+      "top_players": [
+        {
+          "name": "Nick Bolton",
+          "points": 29.5
+        },
+        {
+          "name": "D'Andre Swift",
+          "points": 25.7
+        },
+        {
+          "name": "Dak Prescott",
+          "points": 25.54
+        }
+      ]
     },
     "good-things-we-okc": {
       "name": "Good Things We OKC!",
@@ -46,7 +106,27 @@
         "11": 247.44,
         "12": 260.1
       },
-      "record": "8\u20134"
+      "record": "8–4",
+      "bye_points": 48.6,
+      "optimal": 315.1,
+      "efficiency": 82.55,
+      "season_avg": 245.72,
+      "recent_avg": 231.28,
+      "expected_wins": 6.33,
+      "top_players": [
+        {
+          "name": "Chuba Hubbard",
+          "points": 42.0
+        },
+        {
+          "name": "Caleb Williams",
+          "points": 25.3
+        },
+        {
+          "name": "Demetrius Knight Jr.",
+          "points": 21.5
+        }
+      ]
     },
     "lalalala": {
       "name": "LALALALA",
@@ -58,7 +138,27 @@
         "11": 229.33,
         "12": 215.34
       },
-      "record": "6\u20136"
+      "record": "6–6",
+      "bye_points": 26.15,
+      "optimal": 287.62,
+      "efficiency": 74.87,
+      "season_avg": 251.27,
+      "recent_avg": 230.9,
+      "expected_wins": 6.44,
+      "top_players": [
+        {
+          "name": "Dillon Thieneman",
+          "points": 20.8
+        },
+        {
+          "name": "Chris Olave",
+          "points": 16.4
+        },
+        {
+          "name": "Jacob Parrish",
+          "points": 16.0
+        }
+      ]
     },
     "seattle-supersonics": {
       "name": "Seattle Supersonics",
@@ -70,7 +170,27 @@
         "11": 235.01,
         "12": 271.41
       },
-      "record": "8\u20134"
+      "record": "8–4",
+      "bye_points": 27.3,
+      "optimal": 343.66,
+      "efficiency": 78.98,
+      "season_avg": 249.03,
+      "recent_avg": 251.91,
+      "expected_wins": 6.22,
+      "top_players": [
+        {
+          "name": "Jahmyr Gibbs",
+          "points": 45.7
+        },
+        {
+          "name": "Jacob Rodriguez",
+          "points": 26.7
+        },
+        {
+          "name": "Jalen Redmond",
+          "points": 22.0
+        }
+      ]
     },
     "njz-bunniez": {
       "name": "NJz Bunniez",
@@ -82,7 +202,27 @@
         "11": 184.3,
         "12": 317.46
       },
-      "record": "9\u20133"
+      "record": "9–3",
+      "bye_points": 88.62,
+      "optimal": 352.11,
+      "efficiency": 90.16,
+      "season_avg": 266.82,
+      "recent_avg": 266.89,
+      "expected_wins": 8.67,
+      "top_players": [
+        {
+          "name": "Carson Schwesinger",
+          "points": 38.45
+        },
+        {
+          "name": "Jonathan Taylor",
+          "points": 31.4
+        },
+        {
+          "name": "Bijan Robinson",
+          "points": 25.3
+        }
+      ]
     },
     "utah-yetis": {
       "name": "Utah Yetis",
@@ -94,7 +234,27 @@
         "11": 248.04,
         "12": 318.97
       },
-      "record": "6\u20136"
+      "record": "6–6",
+      "bye_points": 11.96,
+      "optimal": 373.1,
+      "efficiency": 85.49,
+      "season_avg": 223.23,
+      "recent_avg": 250.89,
+      "expected_wins": 3.67,
+      "top_players": [
+        {
+          "name": "Rhamondre Stevenson",
+          "points": 40.0
+        },
+        {
+          "name": "DeVonta Smith",
+          "points": 37.5
+        },
+        {
+          "name": "Dax Hill",
+          "points": 31.5
+        }
+      ]
     },
     "district-of-daebak": {
       "name": "District of Daebak",
@@ -106,7 +266,27 @@
         "11": 243.38,
         "12": 228.42
       },
-      "record": "3\u20139"
+      "record": "3–9",
+      "bye_points": 9.7,
+      "optimal": 289.72,
+      "efficiency": 78.84,
+      "season_avg": 238.75,
+      "recent_avg": 234.1,
+      "expected_wins": 5.22,
+      "top_players": [
+        {
+          "name": "Blake Corum",
+          "points": 27.5
+        },
+        {
+          "name": "Jeremiah Trotter Jr.",
+          "points": 27.35
+        },
+        {
+          "name": "James Cook III",
+          "points": 19.0
+        }
+      ]
     },
     "dalla-dalla-dallas": {
       "name": "Dalla Dalla Dallas",
@@ -118,7 +298,27 @@
         "11": 194.11,
         "12": 211.66
       },
-      "record": "2\u201310"
+      "record": "2–10",
+      "bye_points": 48.55,
+      "optimal": 312.2,
+      "efficiency": 67.8,
+      "season_avg": 213.86,
+      "recent_avg": 203.52,
+      "expected_wins": 2.22,
+      "top_players": [
+        {
+          "name": "Minkah Fitzpatrick",
+          "points": 26.75
+        },
+        {
+          "name": "Jevón Holland",
+          "points": 22.6
+        },
+        {
+          "name": "Andrew Van Ginkel",
+          "points": 21.25
+        }
+      ]
     }
   },
   "matchups": [

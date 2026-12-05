@@ -3,18 +3,33 @@ id: 2026-week-13-preview-njz-bunniez-lalalala
 season: 2026
 week: 13
 type: preview
-title: "NJz Bunniez vs. LALALALA: Protecting the Inside Track"
-summary: "NJz Bunniez vs. LALALALA — Week 13 preview."
+title: "The bye race meets the bubble: NJz Bunniez vs. LALALALA"
+summary: "New Jersey has the better record and the more convincing recent scoring, but the NFL schedule removes a major part of its Thanksgiving formula"
 date: 2026-12-04
 teams: njz-bunniez, lalalala
 ---
 
-# NJz Bunniez vs. LALALALA: Protecting the Inside Track
+# The bye race meets the bubble: NJz Bunniez vs. LALALALA
 *HUSCFFL · 2026 · Week 13 · Preview*
 
 **NJz Bunniez (9–3) vs. LALALALA (6–6)**
 
+> New Jersey has the better record and the more convincing recent scoring, but the NFL schedule removes a major part of its Thanksgiving formula. LALALALA needs to turn its newly reshaped roster into immediate results.
+
 {{w12w13:preview:njz-bunniez:lalalala}}
+
+## The NFL connection: availability and late-game leverage
+
+Indianapolis’ bye takes Jonathan Taylor, Tyler Warren and Anthony Richardson Sr. out of New Jersey’s Week 12 starting configuration; Baltimore’s bye also removes Kyle Hamilton and Trenton Simpson. LALALALA’s Garrett Wilson, CJ Allen and Jeremy Chinn are unavailable on the same bye slate. Brock Purdy is listed as questionable (personal) on the official NFL injury report, adding another quarterback availability concern for LALALALA. Seattle’s Jaxon Smith-Njigba, Leonard Williams and Devon Witherspoon offer New Jersey late Monday leverage.
+
+{{w12w13:exposure:njz-bunniez:lalalala}}
+
+## Why this matchup matters
+
+The decisive matchup may be replacement scoring rather than star power. New Jersey must protect its tight-end premium and superflex slots; LALALALA cannot count on its newly acquired Wilson this week.
+
+*Availability analysis uses the Week 12 lineup snapshot, not confirmed Week 13 starters. Thursday’s game has already taken place; no Week 13 scores are used.* [NFL schedule](https://www.nfl.com/schedules/2026/by-week/week-13) · [Official injury report](https://www.nfl.com/news/nfl-week-13-injury-report-2026-season).
+
 
 ## NJz Bunniez
 
@@ -47,4 +62,4 @@ Reverse the scoring decline and integrate the new players where appropriate. Las
 
 A seventh win would strengthen qualification; a defeat could expose the team to Houston.
 
-**Editorial prediction:** NJz Bunniez wins. This is a pre-Week 13 assessment using completed Week 12 data, not a live projection.
+**Editorial prediction:** NJz Bunniez wins. This is a Week 12-based assessment using completed Week 12 data, not a live projection.

@@ -16,6 +16,17 @@ Eleven consecutive wins came to an end on Thanksgiving rivalry week. Houston def
 
 {{w12w13:recap-all}}
 
+## The week that changed the championship conversation
+
+Houston’s upset mattered more than the raw scoring crown: a team outside the playoff field proved it could defeat the defending champion. Meanwhile Utah and New Jersey delivered very different kinds of statements — survival and title contention. The closest game, Dallas against LALALALA, may have the most lasting effect on qualification.
+
+{{w12w13:efficiency-all}}
+
+## The cost of a lineup mistake
+
+A 20-starter league amplifies the difference between roster strength and deployed strength. The graphic compares actual points with the calculated optimal lineup, which is a hindsight ceiling, not an expectation that managers should predict every breakout.
+
+
 ## Five rivalry results
 
 - **HOU You Like That** — New York Noodles 232.91–307.58 HOU You Like That; margin 74.67.

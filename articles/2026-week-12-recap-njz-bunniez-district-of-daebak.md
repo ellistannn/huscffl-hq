@@ -3,20 +3,33 @@ id: 2026-week-12-recap-njz-bunniez-district-of-daebak
 season: 2026
 week: 12
 type: recap
-title: "NJz Bunniez vs. District of Daebak: A Championship-Caliber Statement"
-summary: "Win 317.46–228.42 against District of Daebak."
+title: "The challenger steps into the spotlight: NJz Bunniez vs. District of Daebak"
+summary: "While New York stumbled, New Jersey produced a compelling argument that the championship race is not a one-team affair"
 date: 2026-12-04
 teams: njz-bunniez, district-of-daebak
 ---
 
-# NJz Bunniez vs. District of Daebak: A Championship-Caliber Statement
+# The challenger steps into the spotlight: NJz Bunniez vs. District of Daebak
 *HUSCFFL · 2026 · Week 12 · Recap*
 
 **Win: 317.46–228.42 vs. District of Daebak | Record: 9–3**
 
 **Loss: 228.42–317.46 vs. NJz Bunniez | Record: 3–9**
 
+> While New York stumbled, New Jersey produced a compelling argument that the championship race is not a one-team affair. Daebak, meanwhile, once again met an opponent whose scoring would have overwhelmed most of the league.
+
 {{w12w13:recap:njz-bunniez:district-of-daebak}}
+
+## The NFL connection
+
+Jonathan Taylor and Bijan Robinson combined with Carson Schwesinger to demonstrate the value of investing in elite running-back production and dependable IDP opportunities. Daebak had meaningful output from Blake Corum and Jeremiah Trotter Jr., but its defensive floor could not keep pace.
+
+{{w12w13:drivers:njz-bunniez:district-of-daebak}}
+
+## Why this matchup matters
+
+The Bunniez now own the inside track to the second bye. Daebak’s schedule-adjusted record suggests the rebuild should distinguish weak roster construction from difficult opposition.
+
 
 ## NJz Bunniez
 

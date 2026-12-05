@@ -1,0 +1,168 @@
+{
+  "teams": {
+    "new-york-noodles": {
+      "name": "New York Noodles",
+      "score": 232.91,
+      "offense": 115.56,
+      "defense": 117.35,
+      "recent": {
+        "10": 213.16,
+        "11": 294.45,
+        "12": 232.91
+      },
+      "record": "11\u20131"
+    },
+    "tampa-bay-tyranny": {
+      "name": "Tampa Bay Tyranny",
+      "score": 152.0,
+      "offense": 77.75,
+      "defense": 74.25,
+      "recent": {
+        "10": 267.08,
+        "11": 218.84,
+        "12": 152.0
+      },
+      "record": "2\u201310"
+    },
+    "hou-you-like-that": {
+      "name": "HOU You Like That",
+      "score": 307.58,
+      "offense": 143.38,
+      "defense": 164.2,
+      "recent": {
+        "10": 236.58,
+        "11": 275.1,
+        "12": 307.58
+      },
+      "record": "5\u20137"
+    },
+    "good-things-we-okc": {
+      "name": "Good Things We OKC!",
+      "score": 260.1,
+      "offense": 142.9,
+      "defense": 117.2,
+      "recent": {
+        "10": 186.3,
+        "11": 247.44,
+        "12": 260.1
+      },
+      "record": "8\u20134"
+    },
+    "lalalala": {
+      "name": "LALALALA",
+      "score": 215.34,
+      "offense": 109.54,
+      "defense": 105.8,
+      "recent": {
+        "10": 248.04,
+        "11": 229.33,
+        "12": 215.34
+      },
+      "record": "6\u20136"
+    },
+    "seattle-supersonics": {
+      "name": "Seattle Supersonics",
+      "score": 271.41,
+      "offense": 138.26,
+      "defense": 133.15,
+      "recent": {
+        "10": 249.3,
+        "11": 235.01,
+        "12": 271.41
+      },
+      "record": "8\u20134"
+    },
+    "njz-bunniez": {
+      "name": "NJz Bunniez",
+      "score": 317.46,
+      "offense": 187.86,
+      "defense": 129.6,
+      "recent": {
+        "10": 298.92,
+        "11": 184.3,
+        "12": 317.46
+      },
+      "record": "9\u20133"
+    },
+    "utah-yetis": {
+      "name": "Utah Yetis",
+      "score": 318.97,
+      "offense": 179.72,
+      "defense": 139.25,
+      "recent": {
+        "10": 185.67,
+        "11": 248.04,
+        "12": 318.97
+      },
+      "record": "6\u20136"
+    },
+    "district-of-daebak": {
+      "name": "District of Daebak",
+      "score": 228.42,
+      "offense": 140.62,
+      "defense": 87.8,
+      "recent": {
+        "10": 230.51,
+        "11": 243.38,
+        "12": 228.42
+      },
+      "record": "3\u20139"
+    },
+    "dalla-dalla-dallas": {
+      "name": "Dalla Dalla Dallas",
+      "score": 211.66,
+      "offense": 76.46,
+      "defense": 135.2,
+      "recent": {
+        "10": 204.79,
+        "11": 194.11,
+        "12": 211.66
+      },
+      "record": "2\u201310"
+    }
+  },
+  "matchups": [
+    [
+      "new-york-noodles",
+      "hou-you-like-that"
+    ],
+    [
+      "good-things-we-okc",
+      "seattle-supersonics"
+    ],
+    [
+      "tampa-bay-tyranny",
+      "utah-yetis"
+    ],
+    [
+      "lalalala",
+      "dalla-dalla-dallas"
+    ],
+    [
+      "njz-bunniez",
+      "district-of-daebak"
+    ]
+  ],
+  "upcoming": [
+    [
+      "new-york-noodles",
+      "seattle-supersonics"
+    ],
+    [
+      "tampa-bay-tyranny",
+      "good-things-we-okc"
+    ],
+    [
+      "hou-you-like-that",
+      "dalla-dalla-dallas"
+    ],
+    [
+      "lalalala",
+      "njz-bunniez"
+    ],
+    [
+      "utah-yetis",
+      "district-of-daebak"
+    ]
+  ]
+}

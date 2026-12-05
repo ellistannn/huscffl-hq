@@ -189,6 +189,36 @@ def w11_cards(items,week):
         return ('<div class="w11-matchup-line"><div class="side"><img loading="lazy" src="assets/team-logos/'+na['slug']+'.png" alt="'+html.escape(na['name'],quote=True)+' logo"><span>'+html.escape(na['name'])+'</span></div>'+value+'<div class="side"><img loading="lazy" src="assets/team-logos/'+nb['slug']+'.png" alt="'+html.escape(nb['name'],quote=True)+' logo"><span>'+html.escape(nb['name'])+'</span></div></div>')
     return '<section aria-label="Week '+str(week)+' franchise matchups">'+''.join(card(x['a'],x['b'],x.get('score_a'),x.get('score_b')) for x in items)+'</section>'
 
+W12W13 = json.loads((ROOT/'data/week12_recap_week13_preview.json').read_text(encoding='utf-8'))
+
+def w12_cards(pairs, final):
+    out=[]
+    for a,b in pairs:
+        A,B=(W12W13['teams'][x] for x in (a,b))
+        def side(k,t):
+            return f'<div class="side"><img loading="lazy" src="assets/team-logos/{k}.png" alt="{html.escape(t["name"],quote=True)} logo"><span>{html.escape(t["name"])}</span></div>'
+        score=f'{A["score"]:.2f} – {B["score"]:.2f}' if final else f'{A["record"]} vs {B["record"]}'
+        out.append('<div class="w11-matchup-line">'+side(a,A)+'<span class="score">'+score+'</span>'+side(b,B)+'</div>')
+    return '<section aria-label="Franchise matchups">'+''.join(out)+'</section>'
+
+def w12_visual(key):
+    t=W12W13['teams']
+    if key=='recap-all':
+        return w12_cards(W12W13['matchups'],True)+''.join(w11_bars(title,[(x['name'],x[field]) for x in sorted(t.values(),key=lambda x:-x[field])[:limit]]) for title,field,limit in [('WEEK 12 · SCORING','score',10),('WEEK 12 · TOP 3 OFFENSES','offense',3),('WEEK 12 · TOP 3 DEFENSES','defense',3)])
+    if key=='preview-all':
+        return w12_cards(W12W13['upcoming'],False)
+    mode,a,b=key.split(':'); A,B=t[a],t[b]
+    out=w12_cards([(a,b)],mode=='recap')
+    if mode=='recap':
+        out+=w11_bars('WEEK 12 · TOTAL POINTS',[(x['name'],x['score']) for x in (A,B)])
+    else:
+        out+=w11_bars('WEEKS 10–12 · SCORING FORM',[(f'W{w} · {x["name"]}',x['recent'][str(w)]) for w in (10,11,12) for x in (A,B)])
+    out+=w11_bars('WEEK 12 · OFFENSIVE STARTERS',[(x['name'],x['offense']) for x in (A,B)])
+    out+=w11_bars('WEEK 12 · DEFENSIVE STARTERS',[(x['name'],x['defense']) for x in (A,B)])
+    if mode=='preview': out+='<p><em>Historical scoring, not Week 13 projections.</em></p>'
+    return out
+
+
 def markdown_to_html(text):
     out, paragraph, list_items = [], [], []
     def flush():
@@ -235,6 +265,8 @@ def markdown_to_html(text):
                 graph.append(f'<div class="wk9-chart-row"><span class="wk9-chart-name">{html.escape(name)}</span><span class="wk9-chart-track"><span class="wk9-chart-fill" style="width:{width:.2f}%"></span></span><strong class="wk9-chart-value">{value:.2f}</strong></div>')
             graph.append('</div>')
             out.append(''.join(graph))
+        elif line.startswith('{{w12w13:') and line.endswith('}}'):
+            flush();out.append(w12_visual(line[len('{{w12w13:'):-2]))
         elif line == '{{week12_holiday_games}}':
             flush();out.append(holiday_games_html())
         elif line == '{{week12_matchup_cards}}':

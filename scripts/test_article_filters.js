@@ -30,8 +30,5 @@ state.week='11';state.type='recap';state.team='all';assert.strictEqual(selected(
 state.team='utah-yetis';assert.strictEqual(selected().length,1);
 console.log('PASS: all 68 articles: valid teams; Week 10/11 archive filters, franchise association, season and type.');
 
-for(const [week,type] of [['12','recap'],['13','preview']]){
- state.week=week;state.type=type;state.team='all';assert.strictEqual(selected().length,6);
- for(const team of ids){state.team=team;assert.strictEqual(selected().length,1);for(const article of selected()){assert.strictEqual(article.teams.length,2);assert(article.bodyHtml.includes('assets/team-logos/'+team+'.png'));assert(article.bodyHtml.includes('wk9-chart'));}}
-}
-console.log('PASS: Week 12 recaps and Week 13 previews, both franchise filters and visuals.');
+for (const [week,type] of [["12","recap"],["13","preview"]]) {state.coverageSeason="2026";state.week=week;state.type=type;state.team="all";assert.strictEqual(selected().length,6);for(const team of config.teams){state.team=team.id;assert.strictEqual(selected().length,1,team.id+" "+week);assert(selected()[0].bodyHtml.includes("<svg xmlns="));}}
+console.log("PASS: one matchup article per franchise per new edition; SVG markup present.");

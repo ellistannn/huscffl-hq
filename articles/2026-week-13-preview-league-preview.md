@@ -47,3 +47,23 @@ LALALALA (6–6), Utah (6–6) and Houston (5–7) are competing for two spots. 
 New York over Seattle; OKC over Tampa Bay; Houston over Dallas; NJz over LALALALA; Utah narrowly over Daebak. If those picks hold, Utah moves to 7–6, while Houston and LALALALA both sit at 6–7. Their relative points-for positions would depend on actual scoring.
 
 *Preview uses data through Week 12 only. Week 13 results are not incorporated; the availability discussion uses the official schedule and injury reporting available December 4.*
+
+## The two races in pictures
+
+{{edition-graphic:league-form}}
+
+The bye race is about maintaining production under lineup disruption. The bubble race is different: Houston needs to close a one-win gap, while Utah needs to protect its record advantage because its points-for total trails both direct rivals.
+
+{{edition-graphic:league-bubble}}
+
+A Houston win with losses by either bubble rival creates a tied record for at least one playoff position. If both rivals win, Houston remains a game behind both going into Week 14. If Houston loses, its maximum final record becomes 6–8; qualification would require a rival also finishing no better than six wins, plus a favorable tiebreaker.
+
+{{edition-graphic:league-byes}}
+
+The exposure graphic is based on Week 12 starters, rather than guesses about Week 13 lineups. A zero bar means no prior starters on bye, not an injury-free roster.
+
+## The Sunday scoreboard to follow
+
+The first wave of games includes Detroit at Atlanta and Jacksonville at Chicago. Those games matter for several contenders at once, making individual NFL drives relevant to more than one HUSCFFL pairing. Later, Minnesota–Carolina and Buffalo–New England create another set of overlapping player exposures. The league’s Sunday-night game, Houston at Pittsburgh, and Monday’s Dallas–Seattle matchup may leave multiple fantasy matchups unsettled into prime time.
+
+The real intrigue is that the teams chasing a bye and the teams chasing qualification have different incentives. New Jersey can defend its cushion by winning outright; Seattle and Oklahoma City need to make up ground. Houston cannot simply aim for a high points total because a tiebreaker only matters after matching a rival’s win count. Those are the results to track rather than treating all five games as isolated contests.

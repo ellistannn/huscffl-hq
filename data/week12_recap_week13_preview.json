@@ -30,6 +30,178 @@
           "name": "Trey McBride",
           "points": 20.2
         }
+      ],
+      "history": [
+        311.73,
+        351.49,
+        271.22,
+        308.59,
+        323.56,
+        279.8,
+        277.67,
+        291.77,
+        302.25,
+        213.16,
+        294.45,
+        232.91
+      ],
+      "rank_history": [
+        2,
+        1,
+        5,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        7,
+        1,
+        6
+      ],
+      "pf": 3459.35,
+      "allplay": 83.33,
+      "wins": 11,
+      "bye_players": [
+        {
+          "player_id": "3198",
+          "name": "Derrick Henry",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "BAL",
+          "points": 9.1,
+          "slot": "RB"
+        },
+        {
+          "player_id": "11576",
+          "name": "Braelon Allen",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "NYJ",
+          "points": 7.9,
+          "slot": "FLEX"
+        },
+        {
+          "player_id": "1373",
+          "name": "Geno Smith",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "NYJ",
+          "points": 13.52,
+          "slot": "SUPER_FLEX"
+        },
+        {
+          "player_id": "7841",
+          "name": "Jamien Sherwood",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "NYJ",
+          "points": 4.5,
+          "slot": "LB"
+        },
+        {
+          "player_id": "13363",
+          "name": "David Bailey",
+          "position": "LB",
+          "fantasy_positions": [
+            "DL",
+            "LB"
+          ],
+          "nfl_team": "NYJ",
+          "points": 26.65,
+          "slot": "IDP_FLEX"
+        }
+      ],
+      "mnf_players": [
+        {
+          "player_id": "7672",
+          "name": "Ernest Jones IV",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "SEA",
+          "points": 23.25,
+          "slot": "LB"
+        }
+      ],
+      "slot_totals": {
+        "QB": 3.54,
+        "RB": 24.5,
+        "WR": 31.2,
+        "TE": 20.2,
+        "FLEX": 22.6,
+        "SUPER_FLEX": 13.52,
+        "DL": 30.45,
+        "LB": 36.0,
+        "DB": 24.25,
+        "IDP_FLEX": 26.65
+      },
+      "best_swaps": [
+        {
+          "bench_player": "Malachi Fields",
+          "bench_player_id": "13285",
+          "starter_replaced": "Antonio Williams",
+          "starter_player_id": "13301",
+          "slot": "WR",
+          "potential_gain": 18.3
+        },
+        {
+          "bench_player": "Malachi Fields",
+          "bench_player_id": "13285",
+          "starter_replaced": "Braelon Allen",
+          "starter_player_id": "11576",
+          "slot": "FLEX",
+          "potential_gain": 15.6
+        },
+        {
+          "bench_player": "Julian Love",
+          "bench_player_id": "5876",
+          "starter_replaced": "Xavier Watts",
+          "starter_player_id": "12591",
+          "slot": "DB",
+          "potential_gain": 14.75
+        }
+      ],
+      "windows": [
+        {
+          "label": "Thursday · KC–LAR",
+          "points": 6.25,
+          "count": 1
+        },
+        {
+          "label": "Sunday early · 1 ET",
+          "points": 81.6,
+          "count": 8
+        },
+        {
+          "label": "Sunday late · 4 ET",
+          "points": 60.14,
+          "count": 5
+        },
+        {
+          "label": "Sunday night · HOU–PIT",
+          "points": 0,
+          "count": 0
+        },
+        {
+          "label": "Monday · DAL–SEA",
+          "points": 23.25,
+          "count": 1
+        },
+        {
+          "label": "Bye",
+          "points": 61.67,
+          "count": 5
+        }
       ]
     },
     "tampa-bay-tyranny": {
@@ -61,6 +233,132 @@
         {
           "name": "Jordan Mason",
           "points": 13.0
+        }
+      ],
+      "history": [
+        214.0,
+        224.51,
+        279.98,
+        261.36,
+        256.94,
+        239.87,
+        192.6,
+        241.15,
+        263.1,
+        267.08,
+        218.84,
+        152.0
+      ],
+      "rank_history": [
+        10,
+        8,
+        4,
+        6,
+        5,
+        6,
+        9,
+        4,
+        5,
+        2,
+        8,
+        10
+      ],
+      "pf": 2807.43,
+      "allplay": 39.81,
+      "wins": 2,
+      "bye_players": [],
+      "mnf_players": [
+        {
+          "player_id": "7588",
+          "name": "Javonte Williams",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "DAL",
+          "points": 31.8,
+          "slot": "RB"
+        },
+        {
+          "player_id": "13376",
+          "name": "Caleb Downs",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "DAL",
+          "points": 7.75,
+          "slot": "DB"
+        }
+      ],
+      "slot_totals": {
+        "QB": 7.16,
+        "RB": 43.0,
+        "WR": 10.4,
+        "TE": 4.15,
+        "FLEX": 14.2,
+        "SUPER_FLEX": -1.16,
+        "DL": 29.0,
+        "LB": 15.0,
+        "DB": 25.75,
+        "IDP_FLEX": 4.5
+      },
+      "best_swaps": [
+        {
+          "bench_player": "Joe Milton",
+          "bench_player_id": "11557",
+          "starter_replaced": "Josh Johnson",
+          "starter_player_id": "260",
+          "slot": "SUPER_FLEX",
+          "potential_gain": 31.9
+        },
+        {
+          "bench_player": "Joe Milton",
+          "bench_player_id": "11557",
+          "starter_replaced": "Patrick Mahomes",
+          "starter_player_id": "4046",
+          "slot": "QB",
+          "potential_gain": 23.58
+        },
+        {
+          "bench_player": "Michael Mayer",
+          "bench_player_id": "9482",
+          "starter_replaced": "Josh Johnson",
+          "starter_player_id": "260",
+          "slot": "SUPER_FLEX",
+          "potential_gain": 19.46
+        }
+      ],
+      "windows": [
+        {
+          "label": "Thursday · KC–LAR",
+          "points": 18.66,
+          "count": 2
+        },
+        {
+          "label": "Sunday early · 1 ET",
+          "points": 40.25,
+          "count": 9
+        },
+        {
+          "label": "Sunday late · 4 ET",
+          "points": 53.54,
+          "count": 7
+        },
+        {
+          "label": "Sunday night · HOU–PIT",
+          "points": 0,
+          "count": 0
+        },
+        {
+          "label": "Monday · DAL–SEA",
+          "points": 39.55,
+          "count": 2
+        },
+        {
+          "label": "Bye",
+          "points": 0,
+          "count": 0
         }
       ]
     },
@@ -94,6 +392,132 @@
           "name": "Dak Prescott",
           "points": 25.54
         }
+      ],
+      "history": [
+        313.81,
+        228.13,
+        232.22,
+        240.47,
+        222.79,
+        167.33,
+        296.81,
+        314.23,
+        198.74,
+        236.58,
+        275.1,
+        307.58
+      ],
+      "rank_history": [
+        1,
+        6,
+        8,
+        7,
+        9,
+        9,
+        1,
+        1,
+        10,
+        5,
+        2,
+        3
+      ],
+      "pf": 3033.79,
+      "allplay": 53.7,
+      "wins": 5,
+      "bye_players": [],
+      "mnf_players": [
+        {
+          "player_id": "9753",
+          "name": "Zach Charbonnet",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "SEA",
+          "points": 8.5,
+          "slot": "FLEX"
+        },
+        {
+          "player_id": "3294",
+          "name": "Dak Prescott",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "DAL",
+          "points": 25.54,
+          "slot": "SUPER_FLEX"
+        }
+      ],
+      "slot_totals": {
+        "QB": 19.14,
+        "RB": 26.4,
+        "WR": 48.2,
+        "TE": 10.8,
+        "FLEX": 13.3,
+        "SUPER_FLEX": 25.54,
+        "DL": 62.45,
+        "LB": 62.75,
+        "DB": 15.0,
+        "IDP_FLEX": 24.0
+      },
+      "best_swaps": [
+        {
+          "bench_player": "Dalton Schultz",
+          "bench_player_id": "5001",
+          "starter_replaced": "Ladd McConkey",
+          "starter_player_id": "11635",
+          "slot": "FLEX",
+          "potential_gain": 6.8
+        },
+        {
+          "bench_player": "Cam Ward",
+          "bench_player_id": "12522",
+          "starter_replaced": "Joe Burrow",
+          "starter_player_id": "6770",
+          "slot": "QB",
+          "potential_gain": 5.28
+        },
+        {
+          "bench_player": "Rico Dowdle",
+          "bench_player_id": "7021",
+          "starter_replaced": "Saquon Barkley",
+          "starter_player_id": "4866",
+          "slot": "RB",
+          "potential_gain": 5.2
+        }
+      ],
+      "windows": [
+        {
+          "label": "Thursday · KC–LAR",
+          "points": 29.5,
+          "count": 1
+        },
+        {
+          "label": "Sunday early · 1 ET",
+          "points": 155.14,
+          "count": 9
+        },
+        {
+          "label": "Sunday late · 4 ET",
+          "points": 43.4,
+          "count": 4
+        },
+        {
+          "label": "Sunday night · HOU–PIT",
+          "points": 45.5,
+          "count": 4
+        },
+        {
+          "label": "Monday · DAL–SEA",
+          "points": 34.04,
+          "count": 2
+        },
+        {
+          "label": "Bye",
+          "points": 0,
+          "count": 0
+        }
       ]
     },
     "good-things-we-okc": {
@@ -125,6 +549,178 @@
         {
           "name": "Demetrius Knight Jr.",
           "points": 21.5
+        }
+      ],
+      "history": [
+        310.48,
+        251.58,
+        220.47,
+        287.74,
+        212.58,
+        266.45,
+        252.06,
+        253.66,
+        199.8,
+        186.3,
+        247.44,
+        260.1
+      ],
+      "rank_history": [
+        3,
+        3,
+        9,
+        2,
+        10,
+        3,
+        3,
+        3,
+        9,
+        9,
+        4,
+        5
+      ],
+      "pf": 2948.66,
+      "allplay": 52.78,
+      "wins": 8,
+      "bye_players": [
+        {
+          "player_id": "12527",
+          "name": "Ashton Jeanty",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "LV",
+          "points": 12.3,
+          "slot": "FLEX"
+        },
+        {
+          "player_id": "4960",
+          "name": "Roquan Smith",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "BAL",
+          "points": 13.55,
+          "slot": "LB"
+        },
+        {
+          "player_id": "8266",
+          "name": "Quay Walker",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "LV",
+          "points": 14.5,
+          "slot": "LB"
+        },
+        {
+          "player_id": "12567",
+          "name": "Malaki Starks",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "BAL",
+          "points": 8.25,
+          "slot": "DB"
+        }
+      ],
+      "mnf_players": [
+        {
+          "player_id": "6786",
+          "name": "CeeDee Lamb",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "DAL",
+          "points": 16.9,
+          "slot": "WR"
+        },
+        {
+          "player_id": "12556",
+          "name": "Donovan Ezeiruaku",
+          "position": "DL",
+          "fantasy_positions": [
+            "DL",
+            "LB"
+          ],
+          "nfl_team": "DAL",
+          "points": 12.15,
+          "slot": "DL"
+        }
+      ],
+      "slot_totals": {
+        "QB": 25.3,
+        "RB": 58.6,
+        "WR": 25.1,
+        "TE": 6.8,
+        "FLEX": 24.8,
+        "SUPER_FLEX": 2.3,
+        "DL": 25.15,
+        "LB": 49.55,
+        "DB": 22.5,
+        "IDP_FLEX": 20.0
+      },
+      "best_swaps": [
+        {
+          "bench_player": "Byron Young",
+          "bench_player_id": "10917",
+          "starter_replaced": "Dallas Turner",
+          "starter_player_id": "11667",
+          "slot": "DL",
+          "potential_gain": 14.4
+        },
+        {
+          "bench_player": "Jerry Jeudy",
+          "bench_player_id": "6783",
+          "starter_replaced": "Malik Washington",
+          "starter_player_id": "11610",
+          "slot": "SUPER_FLEX",
+          "potential_gain": 13.2
+        },
+        {
+          "bench_player": "Jerry Jeudy",
+          "bench_player_id": "6783",
+          "starter_replaced": "Rashee Rice",
+          "starter_player_id": "10229",
+          "slot": "WR",
+          "potential_gain": 12.6
+        }
+      ],
+      "windows": [
+        {
+          "label": "Thursday · KC–LAR",
+          "points": 8.15,
+          "count": 2
+        },
+        {
+          "label": "Sunday early · 1 ET",
+          "points": 84.5,
+          "count": 6
+        },
+        {
+          "label": "Sunday late · 4 ET",
+          "points": 89.8,
+          "count": 6
+        },
+        {
+          "label": "Sunday night · HOU–PIT",
+          "points": 0,
+          "count": 0
+        },
+        {
+          "label": "Monday · DAL–SEA",
+          "points": 29.05,
+          "count": 2
+        },
+        {
+          "label": "Bye",
+          "points": 48.6,
+          "count": 4
         }
       ]
     },
@@ -158,6 +754,144 @@
           "name": "Jacob Parrish",
           "points": 16.0
         }
+      ],
+      "history": [
+        239.9,
+        229.54,
+        333.93,
+        237.86,
+        275.23,
+        256.57,
+        233.99,
+        234.73,
+        280.81,
+        248.04,
+        229.33,
+        215.34
+      ],
+      "rank_history": [
+        7,
+        5,
+        1,
+        8,
+        4,
+        5,
+        5,
+        5,
+        3,
+        4,
+        7,
+        8
+      ],
+      "pf": 3015.27,
+      "allplay": 53.7,
+      "wins": 6,
+      "bye_players": [
+        {
+          "player_id": "8146",
+          "name": "Garrett Wilson",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "NYJ",
+          "points": 9.4,
+          "slot": "WR"
+        },
+        {
+          "player_id": "13388",
+          "name": "CJ Allen",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "IND",
+          "points": 11.5,
+          "slot": "LB"
+        },
+        {
+          "player_id": "7016",
+          "name": "Jeremy Chinn",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB",
+            "LB"
+          ],
+          "nfl_team": "LV",
+          "points": 5.25,
+          "slot": "DB"
+        }
+      ],
+      "mnf_players": [],
+      "slot_totals": {
+        "QB": 12.62,
+        "RB": 19.9,
+        "WR": 35.9,
+        "TE": 10.9,
+        "FLEX": 17.0,
+        "SUPER_FLEX": 13.22,
+        "DL": 24.0,
+        "LB": 27.0,
+        "DB": 42.05,
+        "IDP_FLEX": 12.75
+      },
+      "best_swaps": [
+        {
+          "bench_player": "Elijah Ponder",
+          "bench_player_id": "12978",
+          "starter_replaced": "Austin Booker",
+          "starter_player_id": "11760",
+          "slot": "DL",
+          "potential_gain": 13.05
+        },
+        {
+          "bench_player": "Elijah Ponder",
+          "bench_player_id": "12978",
+          "starter_replaced": "Arvell Reese",
+          "starter_player_id": "13377",
+          "slot": "DL",
+          "potential_gain": 12.8
+        },
+        {
+          "bench_player": "Tyler Allgeier",
+          "bench_player_id": "8132",
+          "starter_replaced": "Chase Brown",
+          "starter_player_id": "9224",
+          "slot": "FLEX",
+          "potential_gain": 12.6
+        }
+      ],
+      "windows": [
+        {
+          "label": "Thursday · KC–LAR",
+          "points": 0,
+          "count": 0
+        },
+        {
+          "label": "Sunday early · 1 ET",
+          "points": 169.29,
+          "count": 15
+        },
+        {
+          "label": "Sunday late · 4 ET",
+          "points": 14.8,
+          "count": 1
+        },
+        {
+          "label": "Sunday night · HOU–PIT",
+          "points": 5.1,
+          "count": 1
+        },
+        {
+          "label": "Monday · DAL–SEA",
+          "points": 0,
+          "count": 0
+        },
+        {
+          "label": "Bye",
+          "points": 26.15,
+          "count": 3
+        }
       ]
     },
     "seattle-supersonics": {
@@ -189,6 +923,143 @@
         {
           "name": "Jalen Redmond",
           "points": 22.0
+        }
+      ],
+      "history": [
+        253.8,
+        223.71,
+        309.3,
+        263.38,
+        284.26,
+        206.53,
+        214.57,
+        202.37,
+        274.74,
+        249.3,
+        235.01,
+        271.41
+      ],
+      "rank_history": [
+        5,
+        9,
+        2,
+        5,
+        3,
+        7,
+        8,
+        8,
+        4,
+        3,
+        6,
+        4
+      ],
+      "pf": 2989.13,
+      "allplay": 51.85,
+      "wins": 8,
+      "bye_players": [
+        {
+          "player_id": "12483",
+          "name": "Jack Bech",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "LV",
+          "points": 0.8,
+          "slot": "WR"
+        },
+        {
+          "player_id": "8267",
+          "name": "Nakobe Dean",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "LV",
+          "points": 18.25,
+          "slot": "LB"
+        },
+        {
+          "player_id": "8395",
+          "name": "Dane Belton",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "NYJ",
+          "points": 8.25,
+          "slot": "DB"
+        }
+      ],
+      "mnf_players": [],
+      "slot_totals": {
+        "QB": 15.82,
+        "RB": 53.3,
+        "WR": 21.3,
+        "TE": 14.4,
+        "FLEX": 24.2,
+        "SUPER_FLEX": 9.24,
+        "DL": 48.95,
+        "LB": 53.45,
+        "DB": 21.0,
+        "IDP_FLEX": 9.75
+      },
+      "best_swaps": [
+        {
+          "bench_player": "Derrick Moore",
+          "bench_player_id": "13458",
+          "starter_replaced": "Aaron Donald",
+          "starter_player_id": "2227",
+          "slot": "DL",
+          "potential_gain": 19.75
+        },
+        {
+          "bench_player": "Derrick Moore",
+          "bench_player_id": "13458",
+          "starter_replaced": "Cedric Gray",
+          "starter_player_id": "11742",
+          "slot": "IDP_FLEX",
+          "potential_gain": 19.25
+        },
+        {
+          "bench_player": "Derrick Moore",
+          "bench_player_id": "13458",
+          "starter_replaced": "Nik Bonitto",
+          "starter_player_id": "8280",
+          "slot": "DL",
+          "potential_gain": 11.3
+        }
+      ],
+      "windows": [
+        {
+          "label": "Thursday · KC–LAR",
+          "points": 9.25,
+          "count": 1
+        },
+        {
+          "label": "Sunday early · 1 ET",
+          "points": 150.07,
+          "count": 10
+        },
+        {
+          "label": "Sunday late · 4 ET",
+          "points": 84.79,
+          "count": 6
+        },
+        {
+          "label": "Sunday night · HOU–PIT",
+          "points": 0,
+          "count": 0
+        },
+        {
+          "label": "Monday · DAL–SEA",
+          "points": 0,
+          "count": 0
+        },
+        {
+          "label": "Bye",
+          "points": 27.3,
+          "count": 3
         }
       ]
     },
@@ -222,6 +1093,199 @@
           "name": "Bijan Robinson",
           "points": 25.3
         }
+      ],
+      "history": [
+        256.47,
+        279.93,
+        290.42,
+        277.41,
+        291.13,
+        271.57,
+        234.97,
+        217.55,
+        281.69,
+        298.92,
+        184.3,
+        317.46
+      ],
+      "rank_history": [
+        4,
+        2,
+        3,
+        3,
+        2,
+        2,
+        4,
+        7,
+        2,
+        1,
+        10,
+        2
+      ],
+      "pf": 3201.82,
+      "allplay": 72.22,
+      "wins": 9,
+      "bye_players": [
+        {
+          "player_id": "9229",
+          "name": "Anthony Richardson Sr.",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "IND",
+          "points": 16.92,
+          "slot": "QB"
+        },
+        {
+          "player_id": "6813",
+          "name": "Jonathan Taylor",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "IND",
+          "points": 31.4,
+          "slot": "RB"
+        },
+        {
+          "player_id": "12518",
+          "name": "Tyler Warren",
+          "position": "TE",
+          "fantasy_positions": [
+            "TE"
+          ],
+          "nfl_team": "IND",
+          "points": 13.8,
+          "slot": "TE"
+        },
+        {
+          "player_id": "10935",
+          "name": "Trenton Simpson",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "BAL",
+          "points": 13.75,
+          "slot": "LB"
+        },
+        {
+          "player_id": "8339",
+          "name": "Kyle Hamilton",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "BAL",
+          "points": 12.75,
+          "slot": "DB"
+        }
+      ],
+      "mnf_players": [
+        {
+          "player_id": "9488",
+          "name": "Jaxon Smith-Njigba",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "SEA",
+          "points": 23.3,
+          "slot": "WR"
+        },
+        {
+          "player_id": "2311",
+          "name": "Leonard Williams",
+          "position": "DE",
+          "fantasy_positions": [
+            "DL"
+          ],
+          "nfl_team": "SEA",
+          "points": 4.25,
+          "slot": "DL"
+        },
+        {
+          "player_id": "10891",
+          "name": "Devon Witherspoon",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "SEA",
+          "points": 3.0,
+          "slot": "DB"
+        }
+      ],
+      "slot_totals": {
+        "QB": 16.92,
+        "RB": 43.1,
+        "WR": 60.2,
+        "TE": 13.8,
+        "FLEX": 29.3,
+        "SUPER_FLEX": 24.54,
+        "DL": 32.9,
+        "LB": 58.7,
+        "DB": 23.25,
+        "IDP_FLEX": 14.75
+      },
+      "best_swaps": [
+        {
+          "bench_player": "Marcus Jones",
+          "bench_player_id": "8359",
+          "starter_replaced": "Devon Witherspoon",
+          "starter_player_id": "10891",
+          "slot": "DB",
+          "potential_gain": 11.0
+        },
+        {
+          "bench_player": "Cameron Heyward",
+          "bench_player_id": "843",
+          "starter_replaced": "Leonard Williams",
+          "starter_player_id": "2311",
+          "slot": "DL",
+          "potential_gain": 9.1
+        },
+        {
+          "bench_player": "Christian Gonzalez",
+          "bench_player_id": "10881",
+          "starter_replaced": "Devon Witherspoon",
+          "starter_player_id": "10891",
+          "slot": "DB",
+          "potential_gain": 9.0
+        }
+      ],
+      "windows": [
+        {
+          "label": "Thursday · KC–LAR",
+          "points": 0,
+          "count": 0
+        },
+        {
+          "label": "Sunday early · 1 ET",
+          "points": 131.8,
+          "count": 7
+        },
+        {
+          "label": "Sunday late · 4 ET",
+          "points": 7.5,
+          "count": 1
+        },
+        {
+          "label": "Sunday night · HOU–PIT",
+          "points": 58.99,
+          "count": 4
+        },
+        {
+          "label": "Monday · DAL–SEA",
+          "points": 30.55,
+          "count": 3
+        },
+        {
+          "label": "Bye",
+          "points": 88.62,
+          "count": 5
+        }
       ]
     },
     "utah-yetis": {
@@ -253,6 +1317,156 @@
         {
           "name": "Dax Hill",
           "points": 31.5
+        }
+      ],
+      "history": [
+        245.19,
+        226.3,
+        193.64,
+        213.57,
+        227.63,
+        165.02,
+        175.28,
+        231.16,
+        248.34,
+        185.67,
+        248.04,
+        318.97
+      ],
+      "rank_history": [
+        6,
+        7,
+        10,
+        10,
+        8,
+        10,
+        10,
+        6,
+        6,
+        10,
+        3,
+        1
+      ],
+      "pf": 2678.81,
+      "allplay": 30.56,
+      "wins": 6,
+      "bye_players": [
+        {
+          "player_id": "13269",
+          "name": "Fernando Mendoza",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "LV",
+          "points": 11.96,
+          "slot": "SUPER_FLEX"
+        }
+      ],
+      "mnf_players": [
+        {
+          "player_id": "11783",
+          "name": "Ryan Flournoy",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "DAL",
+          "points": 0.0,
+          "slot": "WR"
+        },
+        {
+          "player_id": "5839",
+          "name": "Rashan Gary",
+          "position": "LB",
+          "fantasy_positions": [
+            "DL",
+            "LB"
+          ],
+          "nfl_team": "DAL",
+          "points": 12.6,
+          "slot": "DL"
+        },
+        {
+          "player_id": "11668",
+          "name": "Byron Murphy II",
+          "position": "DL",
+          "fantasy_positions": [
+            "DL"
+          ],
+          "nfl_team": "SEA",
+          "points": 6.0,
+          "slot": "DL"
+        }
+      ],
+      "slot_totals": {
+        "QB": 20.16,
+        "RB": 47.6,
+        "WR": 46.5,
+        "TE": 2.4,
+        "FLEX": 51.1,
+        "SUPER_FLEX": 11.96,
+        "DL": 25.85,
+        "LB": 48.65,
+        "DB": 55.25,
+        "IDP_FLEX": 9.5
+      },
+      "best_swaps": [
+        {
+          "bench_player": "Jalen Ramsey",
+          "bench_player_id": "3160",
+          "starter_replaced": "Amani Hooker",
+          "starter_player_id": "5908",
+          "slot": "DB",
+          "potential_gain": 18.1
+        },
+        {
+          "bench_player": "Zakee Wheatley",
+          "bench_player_id": "13522",
+          "starter_replaced": "Amani Hooker",
+          "starter_player_id": "5908",
+          "slot": "DB",
+          "potential_gain": 18.05
+        },
+        {
+          "bench_player": "Jalen Ramsey",
+          "bench_player_id": "3160",
+          "starter_replaced": "Foyesade Oluokun",
+          "starter_player_id": "5332",
+          "slot": "IDP_FLEX",
+          "potential_gain": 14.1
+        }
+      ],
+      "windows": [
+        {
+          "label": "Thursday · KC–LAR",
+          "points": 13.5,
+          "count": 2
+        },
+        {
+          "label": "Sunday early · 1 ET",
+          "points": 130.75,
+          "count": 7
+        },
+        {
+          "label": "Sunday late · 4 ET",
+          "points": 144.16,
+          "count": 7
+        },
+        {
+          "label": "Sunday night · HOU–PIT",
+          "points": 0,
+          "count": 0
+        },
+        {
+          "label": "Monday · DAL–SEA",
+          "points": 18.6,
+          "count": 3
+        },
+        {
+          "label": "Bye",
+          "points": 11.96,
+          "count": 1
         }
       ]
     },
@@ -286,6 +1500,133 @@
           "name": "James Cook III",
           "points": 19.0
         }
+      ],
+      "history": [
+        237.98,
+        243.48,
+        239.18,
+        272.06,
+        253.85,
+        266.12,
+        225.66,
+        200.55,
+        223.85,
+        230.51,
+        243.38,
+        228.42
+      ],
+      "rank_history": [
+        8,
+        4,
+        7,
+        4,
+        6,
+        4,
+        6,
+        9,
+        7,
+        6,
+        5,
+        7
+      ],
+      "pf": 2865.04,
+      "allplay": 43.52,
+      "wins": 3,
+      "bye_players": [
+        {
+          "player_id": "5991",
+          "name": "Maxx Crosby",
+          "position": "DE",
+          "fantasy_positions": [
+            "DL"
+          ],
+          "nfl_team": "LV",
+          "points": 9.7,
+          "slot": "DL"
+        }
+      ],
+      "mnf_players": [
+        {
+          "player_id": "6118",
+          "name": "Quinnen Williams",
+          "position": "DT",
+          "fantasy_positions": [
+            "DL"
+          ],
+          "nfl_team": "DAL",
+          "points": 12.25,
+          "slot": "DL"
+        }
+      ],
+      "slot_totals": {
+        "QB": 3.6,
+        "RB": 25.8,
+        "WR": 39.2,
+        "TE": 18.3,
+        "FLEX": 45.1,
+        "SUPER_FLEX": 8.62,
+        "DL": 23.45,
+        "LB": 30.85,
+        "DB": 30.75,
+        "IDP_FLEX": 2.75
+      },
+      "best_swaps": [
+        {
+          "bench_player": "DeMarvion Overshown",
+          "bench_player_id": "10933",
+          "starter_replaced": "Will Anderson Jr.",
+          "starter_player_id": "10892",
+          "slot": "LB",
+          "potential_gain": 16.5
+        },
+        {
+          "bench_player": "DeMarvion Overshown",
+          "bench_player_id": "10933",
+          "starter_replaced": "Dexter Lawrence II",
+          "starter_player_id": "5847",
+          "slot": "IDP_FLEX",
+          "potential_gain": 13.75
+        },
+        {
+          "bench_player": "DeMarvion Overshown",
+          "bench_player_id": "10933",
+          "starter_replaced": "Jalyx Hunt",
+          "starter_player_id": "11703",
+          "slot": "LB",
+          "potential_gain": 13.0
+        }
+      ],
+      "windows": [
+        {
+          "label": "Thursday · KC–LAR",
+          "points": 50.2,
+          "count": 4
+        },
+        {
+          "label": "Sunday early · 1 ET",
+          "points": 51.97,
+          "count": 6
+        },
+        {
+          "label": "Sunday late · 4 ET",
+          "points": 91.55,
+          "count": 6
+        },
+        {
+          "label": "Sunday night · HOU–PIT",
+          "points": 12.75,
+          "count": 2
+        },
+        {
+          "label": "Monday · DAL–SEA",
+          "points": 12.25,
+          "count": 1
+        },
+        {
+          "label": "Bye",
+          "points": 9.7,
+          "count": 1
+        }
       ]
     },
     "dalla-dalla-dallas": {
@@ -317,6 +1658,177 @@
         {
           "name": "Andrew Van Ginkel",
           "points": 21.25
+        }
+      ],
+      "history": [
+        216.0,
+        203.46,
+        239.45,
+        233.73,
+        240.93,
+        201.33,
+        223.15,
+        195.06,
+        202.64,
+        204.79,
+        194.11,
+        211.66
+      ],
+      "rank_history": [
+        9,
+        10,
+        6,
+        9,
+        7,
+        8,
+        7,
+        10,
+        8,
+        8,
+        9,
+        9
+      ],
+      "pf": 2570.31,
+      "allplay": 18.52,
+      "wins": 2,
+      "bye_players": [
+        {
+          "player_id": "8155",
+          "name": "Breece Hall",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "NYJ",
+          "points": 2.3,
+          "slot": "RB"
+        },
+        {
+          "player_id": "9997",
+          "name": "Zay Flowers",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "BAL",
+          "points": 19.5,
+          "slot": "WR"
+        },
+        {
+          "player_id": "4963",
+          "name": "Minkah Fitzpatrick",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "NYJ",
+          "points": 26.75,
+          "slot": "IDP_FLEX"
+        }
+      ],
+      "mnf_players": [
+        {
+          "player_id": "8137",
+          "name": "George Pickens",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "DAL",
+          "points": 9.2,
+          "slot": "FLEX"
+        },
+        {
+          "player_id": "11017",
+          "name": "Dee Winters",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "DAL",
+          "points": 4.5,
+          "slot": "LB"
+        },
+        {
+          "player_id": "12597",
+          "name": "Nick Emmanwori",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "SEA",
+          "points": 6.75,
+          "slot": "DB"
+        }
+      ],
+      "slot_totals": {
+        "QB": 7.1,
+        "RB": 11.7,
+        "WR": 45.6,
+        "TE": 1.9,
+        "FLEX": 8.7,
+        "SUPER_FLEX": 1.46,
+        "DL": 40.55,
+        "LB": 23.25,
+        "DB": 44.65,
+        "IDP_FLEX": 26.75
+      },
+      "best_swaps": [
+        {
+          "bench_player": "Osa Odighizuwa",
+          "bench_player_id": "7695",
+          "starter_replaced": "Khalil Mack",
+          "starter_player_id": "2036",
+          "slot": "DL",
+          "potential_gain": 26.25
+        },
+        {
+          "bench_player": "Mike Green",
+          "bench_player_id": "12571",
+          "starter_replaced": "Khalil Mack",
+          "starter_player_id": "2036",
+          "slot": "DL",
+          "potential_gain": 24.95
+        },
+        {
+          "bench_player": "Mike Green",
+          "bench_player_id": "12571",
+          "starter_replaced": "Dee Winters",
+          "starter_player_id": "11017",
+          "slot": "LB",
+          "potential_gain": 22.45
+        }
+      ],
+      "windows": [
+        {
+          "label": "Thursday · KC–LAR",
+          "points": 0,
+          "count": 0
+        },
+        {
+          "label": "Sunday early · 1 ET",
+          "points": 77.65,
+          "count": 8
+        },
+        {
+          "label": "Sunday late · 4 ET",
+          "points": 65.01,
+          "count": 6
+        },
+        {
+          "label": "Sunday night · HOU–PIT",
+          "points": 0,
+          "count": 0
+        },
+        {
+          "label": "Monday · DAL–SEA",
+          "points": 20.45,
+          "count": 3
+        },
+        {
+          "label": "Bye",
+          "points": 48.55,
+          "count": 3
         }
       ]
     }

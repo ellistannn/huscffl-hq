@@ -9,12 +9,8 @@ date: 2026-12-04
 teams: lalalala, dalla-dalla-dallas
 ---
 
-# Three points between relief and disaster: LALALALA vs. Dalla Dalla Dallas
-*HUSCFFL · 2026 · Week 12 · Recap*
 
-**Win: 215.34–211.66 vs. Dalla Dalla Dallas | Record: 6–6**
 
-**Loss: 211.66–215.34 vs. LALALALA | Record: 2–10**
 
 > This was the Thanksgiving game with the least glamorous score and perhaps the most immediate playoff consequence. LALALALA escaped Dallas by a margin that could be erased by a handful of tackles.
 
@@ -29,6 +25,31 @@ Dallas’ Minkah Fitzpatrick, Jevón Holland and Andrew Van Ginkel generated a s
 ## Why this matchup matters
 
 Dallas had enough potential bench production to reverse the result. For LALALALA, the win is valuable precisely because the performance was fragile; the recent trades now face a demanding test against New Jersey.
+
+
+## The narrowest escape on the schedule
+
+Dallas won the defensive comparison by 29.40 points, but LALALALA’s 33.08-point offensive advantage barely compensated. The 3.68-point margin is a reminder that even an underperforming offense can preserve a win if the opponent has a more severe weakness. Dallas was one legal lineup change away from reversing the outcome.
+
+{{edition-graphic:form:lalalala:dalla-dalla-dallas}}
+
+For LALALALA, the victory matters more than the aesthetics: the club retains a one-win cushion over Houston. The Thanksgiving trades create a second storyline, because veteran acquisitions must translate into usable starting production immediately. Dallas, conversely, has reason to prioritize offensive stability in the dynasty offseason while retaining its productive IDP foundation.
+
+## Where the points went
+
+The winning margin was **3.68 points**. LALALALA scored +33.08 more/less on offense and -29.40 more/less on defense (winner minus loser). The positional chart separates the superflex and flex slots from fixed positions; its purpose is to identify the parts of the starting lineup that actually created the gap.
+
+{{edition-graphic:slots:lalalala:dalla-dalla-dallas}}
+
+The largest listed legal single replacement for Dalla Dalla Dallas was Osa Odighizuwa for Khalil Mack at DL (+26.25). That alone would have reversed the final result. This is a hindsight illustration; it does not establish that the correct choice was obvious before kickoff.
+
+{{edition-graphic:efficiency:lalalala:dalla-dalla-dallas}}
+
+## The names that defined the box score
+
+{{edition-graphic:players:lalalala:dalla-dalla-dallas}}
+
+The top three starters accounted for 24.7% of LALALALA’s final score and 33.4% of Dalla Dalla Dallas’s. That concentration helps distinguish an exceptional individual week from a balanced team performance.
 
 
 ## LALALALA
@@ -62,3 +83,9 @@ The calculated optimal lineup scored 312.20, compared with 211.66 actual points 
 ### The bigger picture
 
 The franchise averages 213.86 points over the season and 203.52 over the last three games. Its 2.22 expected wins provide a schedule-neutral comparison with its actual 2–10 record. The remaining games are an opportunity to evaluate roster depth and improve lineup construction.
+
+## A result in season context
+
+Entering Thanksgiving, LALALALA averaged 254.54 points and Dalla Dalla Dallas averaged 214.06. Their respective departures from those pregame baselines were -39.20 and -2.40 points. That comparison separates a particularly good or bad week from the differences already present across the previous eleven games.
+
+Across all twelve weeks, LALALALA finished in the weekly top three 2 times, compared with 0 for Dalla Dalla Dallas. Their all-play win rates stand at 53.70% and 18.52%. Those numbers are useful alongside head-to-head records because they reduce the effect of being assigned a particularly difficult opponent in any given week. Thanksgiving was one matchup, not a complete reassessment of either dynasty roster.

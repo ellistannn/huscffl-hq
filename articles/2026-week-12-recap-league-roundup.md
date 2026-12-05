@@ -65,3 +65,21 @@ New York has secured a bye; New Jersey, Seattle and Oklahoma City are assured of
 ## Dynasty transaction spotlight
 
 Two completed trades in the reporting window moved Jaxson Dart, Michael Wilson, Jeremiyah Love and Tyler Allgeier to Tampa Bay, while LALALALA acquired Baker Mayfield, Garrett Wilson, Stefon Diggs and Jonah Coleman. Draft compensation also changed hands, so the player list alone is not a full trade valuation. The contrasting roster moves offer a future-building storyline for Tampa Bay and a playoff-push storyline for LALALALA.
+
+## The league’s competitive divide
+
+{{edition-graphic:league-units}}
+
+The three 300-point teams won in very different ways. New Jersey leaned more heavily on offense, Houston led the IDP scoring, and Utah combined two strong units. Meanwhile, Dallas and OKC show why a strong single unit does not guarantee a win: both lost despite meaningful production.
+
+{{edition-graphic:league-luck}}
+
+Expected wins are computed from all-play results, not a prediction of the standings. Utah has outperformed its schedule-neutral win count, while Houston, Daebak and Tampa Bay have underperformed theirs. That difference matters in a dynasty league: a losing record alone is a poor proxy for roster quality.
+
+{{edition-graphic:league-efficiency}}
+
+## Looking beyond the Thanksgiving scorelines
+
+The decisive result in New York–Houston matters for the title conversation, but the narrow result between LALALALA and Dallas may matter just as much for the final playoff field. Had Dallas won, Houston, LALALALA and Utah would not occupy the same positions they do now. The importance of a game is therefore not proportional to its winning margin.
+
+The remaining schedule creates an unusual tension. Four teams are already assured of reaching the postseason, but only New York has secured one of the two byes. The lower half of the standings has a different kind of urgency: eliminated franchises can still decide which contenders survive the bubble. With two weeks left, a late roster change or an unexpected IDP breakout can alter more than a single matchup.

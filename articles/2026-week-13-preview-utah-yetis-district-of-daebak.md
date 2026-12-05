@@ -9,8 +9,6 @@ date: 2026-12-04
 teams: utah-yetis, district-of-daebak
 ---
 
-# A dangerous opponent for a team that cannot slip: Utah Yetis vs. District of Daebak
-*HUSCFFL · 2026 · Week 13 · Preview*
 
 **Utah Yetis (6–6) vs. District of Daebak (3–9)**
 
@@ -29,6 +27,45 @@ Fernando Mendoza and Maxx Crosby are the respective Week 12 starters affected by
 Utah’s points-for disadvantage makes every win valuable; Daebak can alter the entire bubble by forcing Utah into a tied-record finish.
 
 *Availability analysis uses the Week 12 lineup snapshot, not confirmed Week 13 starters. Thursday’s game has already taken place; no Week 13 scores are used.* [NFL schedule](https://www.nfl.com/schedules/2026/by-week/week-13) · [Official injury report](https://www.nfl.com/news/nfl-week-13-injury-report-2026-season).
+
+
+## The bubble team with the least room for a tiebreaker
+
+Utah’s Thanksgiving performance has changed the mood, not the math. Daebak’s season scoring average exceeds Utah’s, and its 3–9 record masks stronger all-play results. The Yetis need to approach this as a competitive matchup rather than a scheduled win.
+
+{{edition-graphic:form:utah-yetis:district-of-daebak}}
+
+Utah’s large points-for deficit against Houston makes a tied record especially uncomfortable. A Week 13 victory preserves a meaningful cushion; a loss combined with a Houston win can put both at 6–7. Daebak can influence the playoff field without being in it, which is the defining spoiler storyline of this game.
+
+## The NFL viewing guide: where the matchup could move
+
+The official schedule puts 1 of Utah Yetis’s Week 12 starters and 1 of District of Daebak’s on bye. Their Week 12 point contributions were 11.96 and 9.70; that production needs replacement, not necessarily an equivalent scoring loss.
+
+**Utah Yetis — bye players:** Fernando Mendoza (LV, 11.96).
+
+**District of Daebak — bye players:** Maxx Crosby (LV, 9.70).
+
+{{edition-graphic:windows:utah-yetis:district-of-daebak}}
+
+The Monday night game features Dallas at Seattle. Potential late leverage, based on last week’s starters: Utah Yetis: Ryan Flournoy (DAL, 0.00), Rashan Gary (DAL, 12.60), Byron Murphy II (SEA, 6.00); District of Daebak: Quinnen Williams (DAL, 12.25). If those players are active and selected, a Sunday-night deficit may not tell the full story. This is a watch list, not a confirmed lineup or a projected score.
+
+{{edition-graphic:bye:utah-yetis:district-of-daebak}}
+
+[Official NFL schedule](https://www.nfl.com/schedules/2026/by-week/week-13) · [Official injury report](https://www.nfl.com/injuries/league/2026/REG13).
+
+## The games within the game
+
+Jacksonville’s early game at Chicago is a potential IDP anchor for Utah: Josh Hines-Allen and Foyesade Oluokun were both listed with the Jaguars, alongside receiver Jakobi Meyers. Daebak’s Sunday-late options include Justin Jefferson and T.J. Hockenson of Minnesota, who face Carolina. Utah had Bryce Young and Minnesota defenders Joshua Metellus and Byron Murphy Jr. in the previous lineup. One NFL game could thus affect several fantasy slots on opposing sides.
+
+The Bills–Patriots matchup could create another direct contrast. Utah’s Rhamondre Stevenson and Terrel Bernard appeared in the prior lineup, while Daebak started James Cook III. If all are active and selected, a ground-heavy game could generate fantasy opportunities on both sides. Utah’s huge Thanksgiving score is not a substitute for monitoring how those overlapping NFL matchups develop.
+
+*These connections use NFL affiliations in the supplied Week 12 export. They describe potential shared game exposure, not guaranteed starting lineups or quantified player correlations.*
+
+## How often do they reach contender-level scoring?
+
+{{edition-graphic:distribution:utah-yetis:district-of-daebak}}
+
+The chart shows all twelve completed scores, including both floor and ceiling. Utah Yetis reached 270 points in 1 of 12 games; District of Daebak did so in 1. This historical frequency is not a win probability, but it is a useful check on how much faith to put in a single recent result.
 
 
 ## Utah Yetis

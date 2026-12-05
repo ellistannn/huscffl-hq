@@ -9,12 +9,8 @@ date: 2026-12-04
 teams: njz-bunniez, district-of-daebak
 ---
 
-# The challenger steps into the spotlight: NJz Bunniez vs. District of Daebak
-*HUSCFFL · 2026 · Week 12 · Recap*
 
-**Win: 317.46–228.42 vs. District of Daebak | Record: 9–3**
 
-**Loss: 228.42–317.46 vs. NJz Bunniez | Record: 3–9**
 
 > While New York stumbled, New Jersey produced a compelling argument that the championship race is not a one-team affair. Daebak, meanwhile, once again met an opponent whose scoring would have overwhelmed most of the league.
 
@@ -29,6 +25,31 @@ Jonathan Taylor and Bijan Robinson combined with Carson Schwesinger to demonstra
 ## Why this matchup matters
 
 The Bunniez now own the inside track to the second bye. Daebak’s schedule-adjusted record suggests the rebuild should distinguish weak roster construction from difficult opposition.
+
+
+## The pursuit of a bye is also a test of depth
+
+New Jersey’s offense supplied 187.86 points, giving it a 47.24-point edge on Daebak. The IDP unit added another 41.80-point advantage. That near-even split in the winning margin is a much more durable championship argument than relying on a single position group.
+
+{{edition-graphic:form:njz-bunniez:district-of-daebak}}
+
+Daebak’s loss is not evidence that the franchise should abandon its core. Its season all-play results offer a more useful evaluation than a 3–9 record alone; a future contender needs a stronger weekly floor and a better balance between offense and defense. New Jersey has the inside track on the second bye, but the upcoming NFL byes will test whether its bench can reproduce the same balance.
+
+## Where the points went
+
+The winning margin was **89.04 points**. NJz Bunniez scored +47.24 more/less on offense and +41.80 more/less on defense (winner minus loser). The positional chart separates the superflex and flex slots from fixed positions; its purpose is to identify the parts of the starting lineup that actually created the gap.
+
+{{edition-graphic:slots:njz-bunniez:district-of-daebak}}
+
+The largest listed legal single replacement for District of Daebak was DeMarvion Overshown for Will Anderson Jr. at LB (+16.50). That alone would not have reversed the final result. This is a hindsight illustration; it does not establish that the correct choice was obvious before kickoff.
+
+{{edition-graphic:efficiency:njz-bunniez:district-of-daebak}}
+
+## The names that defined the box score
+
+{{edition-graphic:players:njz-bunniez:district-of-daebak}}
+
+The top three starters accounted for 30.0% of NJz Bunniez’s final score and 32.3% of District of Daebak’s. That concentration helps distinguish an exceptional individual week from a balanced team performance.
 
 
 ## NJz Bunniez
@@ -62,3 +83,9 @@ The calculated optimal lineup scored 289.72, compared with 228.42 actual points 
 ### The bigger picture
 
 The franchise averages 238.75 points over the season and 234.10 over the last three games. Its 5.22 expected wins provide a schedule-neutral comparison with its actual 3–9 record. Eliminated from the championship race, Daebak can still influence which teams advance.
+
+## A result in season context
+
+Entering Thanksgiving, NJz Bunniez averaged 262.21 points and District of Daebak averaged 239.69. Their respective departures from those pregame baselines were +55.25 and -11.27 points. That comparison separates a particularly good or bad week from the differences already present across the previous eleven games.
+
+Across all twelve weeks, NJz Bunniez finished in the weekly top three 8 times, compared with 0 for District of Daebak. Their all-play win rates stand at 72.22% and 43.52%. Those numbers are useful alongside head-to-head records because they reduce the effect of being assigned a particularly difficult opponent in any given week. Thanksgiving was one matchup, not a complete reassessment of either dynasty roster.

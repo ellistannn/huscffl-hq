@@ -9,8 +9,6 @@ date: 2026-12-04
 teams: seattle-supersonics, new-york-noodles
 ---
 
-# The champion’s toughest reset: Seattle Supersonics vs. New York Noodles
-*HUSCFFL · 2026 · Week 13 · Preview*
 
 **Seattle Supersonics (8–4) vs. New York Noodles (11–1)**
 
@@ -29,6 +27,45 @@ New York loses five Week 12 starters to byes, including Derrick Henry, David Bai
 Seattle can attack the depleted New York lineup rather than trying to match its full-season ceiling. New York needs to solve its superflex and defensive vacancies before relying on its depth.
 
 *Availability analysis uses the Week 12 lineup snapshot, not confirmed Week 13 starters. Thursday’s game has already taken place; no Week 13 scores are used.* [NFL schedule](https://www.nfl.com/schedules/2026/by-week/week-13) · [Official injury report](https://www.nfl.com/news/nfl-week-13-injury-report-2026-season).
+
+
+## Is the champion’s scoring floor slipping?
+
+New York’s season-long advantage is real, but the last three weeks invert it. Seattle does not need to assume that the Noodles are suddenly a bad team; it needs to exploit the difference between New York’s historical peak and the available Week 13 lineup. A second straight win over a contender would make Seattle’s playoff seeding campaign much more compelling.
+
+{{edition-graphic:form:seattle-supersonics:new-york-noodles}}
+
+If New York wins, its top seed is secure regardless of the other results. If Seattle wins and New Jersey loses, the two challengers will be level on nine wins. Oklahoma City can also reach nine, making points-for relevant. The bye is still a live target for Seattle, not merely a consolation prize.
+
+## The NFL viewing guide: where the matchup could move
+
+The official schedule puts 3 of Seattle Supersonics’s Week 12 starters and 5 of New York Noodles’s on bye. Their Week 12 point contributions were 27.30 and 61.67; that production needs replacement, not necessarily an equivalent scoring loss.
+
+**Seattle Supersonics — bye players:** Jack Bech (LV, 0.80), Nakobe Dean (LV, 18.25), Dane Belton (NYJ, 8.25).
+
+**New York Noodles — bye players:** Derrick Henry (BAL, 9.10), Braelon Allen (NYJ, 7.90), Geno Smith (NYJ, 13.52), Jamien Sherwood (NYJ, 4.50), David Bailey (NYJ, 26.65).
+
+{{edition-graphic:windows:seattle-supersonics:new-york-noodles}}
+
+The Monday night game features Dallas at Seattle. Potential late leverage, based on last week’s starters: Seattle Supersonics: none in the Week 12 lineup; New York Noodles: Ernest Jones IV (SEA, 23.25). If those players are active and selected, a Sunday-night deficit may not tell the full story. This is a watch list, not a confirmed lineup or a projected score.
+
+{{edition-graphic:bye:seattle-supersonics:new-york-noodles}}
+
+[Official NFL schedule](https://www.nfl.com/schedules/2026/by-week/week-13) · [Official injury report](https://www.nfl.com/injuries/league/2026/REG13).
+
+## The games within the game
+
+Detroit’s trip to Atlanta makes the early Sunday window particularly interesting. Seattle’s Week 12 starters included Jared Goff, Jahmyr Gibbs and Sam LaPorta, all listed with Detroit in the export. A productive Detroit offense could lift several Seattle slots together; New York’s Drake London and Xavier Watts were listed with Atlanta, making the same NFL game relevant on both sides. The later Bills–Patriots game brings Josh Allen and Greg Rousseau into focus for New York, while the Monday night window features Ernest Jones IV. The shape of this matchup could therefore change several times on Sunday and Monday.
+
+Neither team should interpret a quiet early window as a reason to abandon its remaining lineup plan. The availability of Detroit’s offensive core and New York’s replacement quarterback options matter more than extrapolating the final Week 12 score.
+
+*These connections use NFL affiliations in the supplied Week 12 export. They describe potential shared game exposure, not guaranteed starting lineups or quantified player correlations.*
+
+## How often do they reach contender-level scoring?
+
+{{edition-graphic:distribution:seattle-supersonics:new-york-noodles}}
+
+The chart shows all twelve completed scores, including both floor and ceiling. Seattle Supersonics reached 270 points in 4 of 12 games; New York Noodles did so in 10. This historical frequency is not a win probability, but it is a useful check on how much faith to put in a single recent result.
 
 
 ## Seattle Supersonics

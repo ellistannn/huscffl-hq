@@ -11,8 +11,8 @@ const sandbox={state};
 const block=js.match(/function articleTeamIds\(a\)\{[^\n]+\}/)[0]+'\n'+js.match(/function articleMatches\(a\)\{[^\n]+\}/)[0];
 vm.runInNewContext(block,sandbox);
 const selected=()=>stories.filter(a=>sandbox.articleMatches(a));
-assert.strictEqual(stories.length,78);
-assert.strictEqual(selected().length,78);
+assert.strictEqual(stories.length,68);
+assert.strictEqual(selected().length,68);
 state.week='11';state.type='preview';assert.strictEqual(selected().length,6);
 state.team='new-york-noodles';assert.strictEqual(selected().length,1);assert(selected()[0].id.includes('noodles-daebak'));
 state.team='tampa-bay-tyranny';assert.strictEqual(selected().length,1);assert(selected()[0].id.includes('tyranny-seattle'));
@@ -28,10 +28,10 @@ state.coverageSeason='2026';state.week='12';state.type='preview';state.team='all
 state.team='new-york-noodles';assert.strictEqual(selected().length,1);
 state.week='11';state.type='recap';state.team='all';assert.strictEqual(selected().length,6);
 state.team='utah-yetis';assert.strictEqual(selected().length,1);
-console.log('PASS: all 78 articles: valid teams; Week 10/11 archive filters, franchise association, season and type.');
+console.log('PASS: all 68 articles: valid teams; Week 10/11 archive filters, franchise association, season and type.');
 
 for(const [week,type] of [['12','recap'],['13','preview']]){
- state.week=week;state.type=type;state.team='all';assert.strictEqual(selected().length,11);
- for(const team of ids){state.team=team;assert.strictEqual(selected().length,1);assert(selected()[0].bodyHtml.includes('assets/team-logos/'+team+'.png'));assert(selected()[0].bodyHtml.includes('wk9-chart'));}
+ state.week=week;state.type=type;state.team='all';assert.strictEqual(selected().length,6);
+ for(const team of ids){state.team=team;assert.strictEqual(selected().length,1);for(const article of selected()){assert.strictEqual(article.teams.length,2);assert(article.bodyHtml.includes('assets/team-logos/'+team+'.png'));assert(article.bodyHtml.includes('wk9-chart'));}}
 }
-console.log('PASS: Week 12 recaps and Week 13 previews, individual team filters and visuals.');
+console.log('PASS: Week 12 recaps and Week 13 previews, both franchise filters and visuals.');

@@ -11,8 +11,8 @@ const sandbox={state};
 const block=js.match(/function articleTeamIds\(a\)\{[^\n]+\}/)[0]+'\n'+js.match(/function articleMatches\(a\)\{[^\n]+\}/)[0];
 vm.runInNewContext(block,sandbox);
 const selected=()=>stories.filter(a=>sandbox.articleMatches(a));
-assert.strictEqual(stories.length,68);
-assert.strictEqual(selected().length,68);
+assert.strictEqual(stories.length,80);
+assert.strictEqual(selected().length,80);
 state.week='11';state.type='preview';assert.strictEqual(selected().length,6);
 state.team='new-york-noodles';assert.strictEqual(selected().length,1);assert(selected()[0].id.includes('noodles-daebak'));
 state.team='tampa-bay-tyranny';assert.strictEqual(selected().length,1);assert(selected()[0].id.includes('tyranny-seattle'));
@@ -28,7 +28,9 @@ state.coverageSeason='2026';state.week='12';state.type='preview';state.team='all
 state.team='new-york-noodles';assert.strictEqual(selected().length,1);
 state.week='11';state.type='recap';state.team='all';assert.strictEqual(selected().length,6);
 state.team='utah-yetis';assert.strictEqual(selected().length,1);
-console.log('PASS: all 68 articles: valid teams; Week 10/11 archive filters, franchise association, season and type.');
+console.log('PASS: all 80 articles: valid teams; Week 10/11 archive filters, franchise association, season and type.');
 
 for (const [week,type] of [["12","recap"],["13","preview"]]) {state.coverageSeason="2026";state.week=week;state.type=type;state.team="all";assert.strictEqual(selected().length,6);for(const team of config.teams){state.team=team.id;assert.strictEqual(selected().length,1,team.id+" "+week);assert(selected()[0].bodyHtml.includes("<svg xmlns="));}}
 console.log("PASS: one matchup article per franchise per new edition; SVG markup present.");
+
+for (const [week,type] of [["13","recap"],["14","preview"]]) {state.week=week;state.type=type;state.team="all";assert.strictEqual(selected().length,6);for(const team of ids){state.team=team;assert.strictEqual(selected().length,1);assert.strictEqual(selected()[0].teams.length,2);}}

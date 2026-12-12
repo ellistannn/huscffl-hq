@@ -1,0 +1,948 @@
+{
+  "teams": {
+    "new-york-noodles": {
+      "name": "New York Noodles",
+      "record": "12–1",
+      "wins": 12,
+      "pf": 3743.91,
+      "season_avg": 287.94,
+      "recent_avg": 270.64,
+      "expected_wins": 10.89,
+      "history": [
+        311.73,
+        351.49,
+        271.22,
+        308.59,
+        323.56,
+        279.8,
+        277.67,
+        291.77,
+        302.25,
+        213.16,
+        294.45,
+        232.91,
+        284.56
+      ],
+      "score": 284.56,
+      "offense": 131.26,
+      "defense": 153.3,
+      "optimal": 317.38,
+      "efficiency": 89.66,
+      "top_players": [
+        {
+          "player_id": "5017",
+          "name": "Jessie Bates III",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "JAX",
+          "points": 24.85,
+          "slot": "DB"
+        },
+        {
+          "player_id": "11705",
+          "name": "Tykee Smith",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "TB",
+          "points": 23.75,
+          "slot": "DB"
+        },
+        {
+          "player_id": "4984",
+          "name": "Josh Allen",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "BUF",
+          "points": 23.18,
+          "slot": "QB"
+        }
+      ],
+      "slot_totals": {
+        "QB": 23.18,
+        "RB": 28.9,
+        "WR": 46.9,
+        "TE": 13.4,
+        "FLEX": 12.6,
+        "SUPER_FLEX": 6.28,
+        "DL": 47.9,
+        "LB": 29.3,
+        "DB": 70.35,
+        "IDP_FLEX": 5.75
+      },
+      "bye_players": [
+        {
+          "player_id": "8130",
+          "name": "Trey McBride",
+          "position": "TE",
+          "fantasy_positions": [
+            "TE"
+          ],
+          "nfl_team": "ARI",
+          "points": 13.4,
+          "slot": "TE"
+        }
+      ],
+      "bye_points": 13.4,
+      "allplay": 83.76
+    },
+    "njz-bunniez": {
+      "name": "NJz Bunniez",
+      "record": "9–4",
+      "wins": 9,
+      "pf": 3463.5,
+      "season_avg": 266.42,
+      "recent_avg": 254.48,
+      "expected_wins": 9.33,
+      "history": [
+        256.47,
+        279.93,
+        290.42,
+        277.41,
+        291.13,
+        271.57,
+        234.97,
+        217.55,
+        281.69,
+        298.92,
+        184.3,
+        317.46,
+        261.68
+      ],
+      "score": 261.68,
+      "offense": 133.18,
+      "defense": 128.5,
+      "optimal": 275.33,
+      "efficiency": 95.04,
+      "top_players": [
+        {
+          "player_id": "11620",
+          "name": "Rome Odunze",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "CHI",
+          "points": 27.4,
+          "slot": "WR"
+        },
+        {
+          "player_id": "8359",
+          "name": "Marcus Jones",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "NE",
+          "points": 26.25,
+          "slot": "DB"
+        },
+        {
+          "player_id": "8131",
+          "name": "Isaiah Likely",
+          "position": "TE",
+          "fantasy_positions": [
+            "TE"
+          ],
+          "nfl_team": "NYG",
+          "points": 24.2,
+          "slot": "TE"
+        }
+      ],
+      "slot_totals": {
+        "QB": 12.06,
+        "RB": 23.4,
+        "WR": 34.6,
+        "TE": 24.2,
+        "FLEX": 25.6,
+        "SUPER_FLEX": 13.32,
+        "DL": 33.35,
+        "LB": 24.25,
+        "DB": 55.15,
+        "IDP_FLEX": 15.75
+      },
+      "bye_players": [],
+      "bye_points": 0,
+      "allplay": 71.79
+    },
+    "good-things-we-okc": {
+      "name": "Good Things We OKC!",
+      "record": "9–4",
+      "wins": 9,
+      "pf": 3193.76,
+      "season_avg": 245.67,
+      "recent_avg": 250.88,
+      "expected_wins": 6.89,
+      "history": [
+        310.48,
+        251.58,
+        220.47,
+        287.74,
+        212.58,
+        266.45,
+        252.06,
+        253.66,
+        199.8,
+        186.3,
+        247.44,
+        260.1,
+        245.1
+      ],
+      "score": 245.1,
+      "offense": 134.3,
+      "defense": 110.8,
+      "optimal": 324.6,
+      "efficiency": 75.51,
+      "top_players": [
+        {
+          "player_id": "5912",
+          "name": "Carl Granderson",
+          "position": "DE",
+          "fantasy_positions": [
+            "DL",
+            "LB"
+          ],
+          "nfl_team": "NO",
+          "points": 27.65,
+          "slot": "DL"
+        },
+        {
+          "player_id": "4034",
+          "name": "Christian McCaffrey",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "SF",
+          "points": 22.3,
+          "slot": "RB"
+        },
+        {
+          "player_id": "11560",
+          "name": "Caleb Williams",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "CHI",
+          "points": 21.16,
+          "slot": "QB"
+        }
+      ],
+      "slot_totals": {
+        "QB": 21.16,
+        "RB": 33.5,
+        "WR": 30.4,
+        "TE": 3.2,
+        "FLEX": 32.400000000000006,
+        "SUPER_FLEX": 13.64,
+        "DL": 54.05,
+        "LB": 16.5,
+        "DB": 23.1,
+        "IDP_FLEX": 17.15
+      },
+      "bye_players": [
+        {
+          "player_id": "6786",
+          "name": "CeeDee Lamb",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "DAL",
+          "points": 18.4,
+          "slot": "WR"
+        },
+        {
+          "player_id": "12556",
+          "name": "Donovan Ezeiruaku",
+          "position": "DL",
+          "fantasy_positions": [
+            "DL",
+            "LB"
+          ],
+          "nfl_team": "DAL",
+          "points": 3.0,
+          "slot": "LB"
+        }
+      ],
+      "bye_points": 21.4,
+      "allplay": 52.99
+    },
+    "seattle-supersonics": {
+      "name": "Seattle Supersonics",
+      "record": "8–5",
+      "wins": 8,
+      "pf": 3213.98,
+      "season_avg": 247.17,
+      "recent_avg": 243.76,
+      "expected_wins": 6.56,
+      "history": [
+        253.8,
+        223.71,
+        309.3,
+        263.38,
+        284.26,
+        206.53,
+        214.57,
+        202.37,
+        274.74,
+        249.3,
+        235.01,
+        271.41,
+        224.85
+      ],
+      "score": 224.85,
+      "offense": 117.1,
+      "defense": 107.75,
+      "optimal": 292.15,
+      "efficiency": 76.96,
+      "top_players": [
+        {
+          "player_id": "6333",
+          "name": "Keisean Nixon",
+          "position": "CB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "GB",
+          "points": 25.0,
+          "slot": "DB"
+        },
+        {
+          "player_id": "1166",
+          "name": "Kirk Cousins",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "MIN",
+          "points": 21.68,
+          "slot": "SUPER_FLEX"
+        },
+        {
+          "player_id": "9221",
+          "name": "Jahmyr Gibbs",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "DET",
+          "points": 21.0,
+          "slot": "RB"
+        }
+      ],
+      "slot_totals": {
+        "QB": 15.32,
+        "RB": 30.4,
+        "WR": 29.1,
+        "TE": 5.3,
+        "FLEX": 15.3,
+        "SUPER_FLEX": 21.68,
+        "DL": 13.25,
+        "LB": 34.75,
+        "DB": 44.75,
+        "IDP_FLEX": 15.0
+      },
+      "bye_players": [],
+      "bye_points": 0,
+      "allplay": 50.43
+    },
+    "lalalala": {
+      "name": "LALALALA",
+      "record": "7–6",
+      "wins": 7,
+      "pf": 3304.9,
+      "season_avg": 254.22,
+      "recent_avg": 244.77,
+      "expected_wins": 7.44,
+      "history": [
+        239.9,
+        229.54,
+        333.93,
+        237.86,
+        275.23,
+        256.57,
+        233.99,
+        234.73,
+        280.81,
+        248.04,
+        229.33,
+        215.34,
+        289.63
+      ],
+      "score": 289.63,
+      "offense": 119.38,
+      "defense": 170.25,
+      "optimal": 371.98,
+      "efficiency": 77.86,
+      "top_players": [
+        {
+          "player_id": "6214",
+          "name": "Quincy Williams",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "CLE",
+          "points": 42.8,
+          "slot": "LB"
+        },
+        {
+          "player_id": "8183",
+          "name": "Brock Purdy",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "SF",
+          "points": 29.32,
+          "slot": "QB"
+        },
+        {
+          "player_id": "10888",
+          "name": "Jalen Carter",
+          "position": "DL",
+          "fantasy_positions": [
+            "DL"
+          ],
+          "nfl_team": "PHI",
+          "points": 26.95,
+          "slot": "DL"
+        }
+      ],
+      "slot_totals": {
+        "QB": 29.32,
+        "RB": 26.0,
+        "WR": 14.2,
+        "TE": 14.8,
+        "FLEX": 15.7,
+        "SUPER_FLEX": 19.36,
+        "DL": 53.2,
+        "LB": 62.8,
+        "DB": 44.25,
+        "IDP_FLEX": 10.0
+      },
+      "bye_players": [],
+      "bye_points": 0,
+      "allplay": 57.26
+    },
+    "hou-you-like-that": {
+      "name": "HOU You Like That",
+      "record": "6–7",
+      "wins": 6,
+      "pf": 3301.4,
+      "season_avg": 253.95,
+      "recent_avg": 283.43,
+      "expected_wins": 7.22,
+      "history": [
+        313.81,
+        228.13,
+        232.22,
+        240.47,
+        222.79,
+        167.33,
+        296.81,
+        314.23,
+        198.74,
+        236.58,
+        275.1,
+        307.58,
+        267.61
+      ],
+      "score": 267.61,
+      "offense": 117.41,
+      "defense": 150.2,
+      "optimal": 309.84,
+      "efficiency": 86.37,
+      "top_players": [
+        {
+          "player_id": "9753",
+          "name": "Zach Charbonnet",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "SEA",
+          "points": 25.5,
+          "slot": "FLEX"
+        },
+        {
+          "player_id": "11678",
+          "name": "Cooper DeJean",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "PHI",
+          "points": 25.45,
+          "slot": "DB"
+        },
+        {
+          "player_id": "4866",
+          "name": "Saquon Barkley",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "PHI",
+          "points": 23.3,
+          "slot": "RB"
+        }
+      ],
+      "slot_totals": {
+        "QB": 10.24,
+        "RB": 26.8,
+        "WR": 18.0,
+        "TE": 14.1,
+        "FLEX": 40.45,
+        "SUPER_FLEX": 7.82,
+        "DL": 32.85,
+        "LB": 47.95,
+        "DB": 54.7,
+        "IDP_FLEX": 14.7
+      },
+      "bye_players": [
+        {
+          "player_id": "3294",
+          "name": "Dak Prescott",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "DAL",
+          "points": 7.82,
+          "slot": "SUPER_FLEX"
+        }
+      ],
+      "bye_points": 7.82,
+      "allplay": 55.56
+    },
+    "utah-yetis": {
+      "name": "Utah Yetis",
+      "record": "6–7",
+      "wins": 6,
+      "pf": 2881.31,
+      "season_avg": 221.64,
+      "recent_avg": 256.5,
+      "expected_wins": 3.78,
+      "history": [
+        245.19,
+        226.3,
+        193.64,
+        213.57,
+        227.63,
+        165.02,
+        175.28,
+        231.16,
+        248.34,
+        185.67,
+        248.04,
+        318.97,
+        202.5
+      ],
+      "score": 202.5,
+      "offense": 111.7,
+      "defense": 90.8,
+      "optimal": 249.75,
+      "efficiency": 81.08,
+      "top_players": [
+        {
+          "player_id": "9228",
+          "name": "Bryce Young",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "CAR",
+          "points": 20.2,
+          "slot": "QB"
+        },
+        {
+          "player_id": "11584",
+          "name": "Bucky Irving",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "TB",
+          "points": 19.3,
+          "slot": "RB"
+        },
+        {
+          "player_id": "11668",
+          "name": "Byron Murphy II",
+          "position": "DL",
+          "fantasy_positions": [
+            "DL"
+          ],
+          "nfl_team": "SEA",
+          "points": 17.0,
+          "slot": "DL"
+        }
+      ],
+      "slot_totals": {
+        "QB": 20.2,
+        "RB": 24.200000000000003,
+        "WR": 33.6,
+        "TE": 5.3,
+        "FLEX": 21.5,
+        "SUPER_FLEX": 6.9,
+        "DL": 37.3,
+        "LB": 17.0,
+        "DB": 24.5,
+        "IDP_FLEX": 12.0
+      },
+      "bye_players": [
+        {
+          "player_id": "5839",
+          "name": "Rashan Gary",
+          "position": "LB",
+          "fantasy_positions": [
+            "DL",
+            "LB"
+          ],
+          "nfl_team": "DAL",
+          "points": 8.25,
+          "slot": "DL"
+        },
+        {
+          "player_id": "11783",
+          "name": "Ryan Flournoy",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "DAL",
+          "points": 5.3,
+          "slot": "WR"
+        }
+      ],
+      "bye_points": 13.55,
+      "allplay": 29.06
+    },
+    "district-of-daebak": {
+      "name": "District of Daebak",
+      "record": "4–9",
+      "wins": 4,
+      "pf": 3090.59,
+      "season_avg": 237.74,
+      "recent_avg": 232.45,
+      "expected_wins": 5.67,
+      "history": [
+        237.98,
+        243.48,
+        239.18,
+        272.06,
+        253.85,
+        266.12,
+        225.66,
+        200.55,
+        223.85,
+        230.51,
+        243.38,
+        228.42,
+        225.55
+      ],
+      "score": 225.55,
+      "offense": 144.9,
+      "defense": 80.65,
+      "optimal": 308.9,
+      "efficiency": 73.02,
+      "top_players": [
+        {
+          "player_id": "6794",
+          "name": "Justin Jefferson",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "MIN",
+          "points": 35.9,
+          "slot": "WR"
+        },
+        {
+          "player_id": "13279",
+          "name": "Carnell Tate",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "TEN",
+          "points": 27.7,
+          "slot": "WR"
+        },
+        {
+          "player_id": "3558",
+          "name": "Chris Jones",
+          "position": "DT",
+          "fantasy_positions": [
+            "DL"
+          ],
+          "nfl_team": "KC",
+          "points": 27.15,
+          "slot": "DL"
+        }
+      ],
+      "slot_totals": {
+        "QB": 10.24,
+        "RB": 13.3,
+        "WR": 68.8,
+        "TE": 10.8,
+        "FLEX": 18.0,
+        "SUPER_FLEX": 23.76,
+        "DL": 43.9,
+        "LB": 17.25,
+        "DB": 15.25,
+        "IDP_FLEX": 4.25
+      },
+      "bye_players": [
+        {
+          "player_id": "6118",
+          "name": "Quinnen Williams",
+          "position": "DT",
+          "fantasy_positions": [
+            "DL"
+          ],
+          "nfl_team": "DAL",
+          "points": 16.0,
+          "slot": "DL"
+        },
+        {
+          "player_id": "4081",
+          "name": "Budda Baker",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "ARI",
+          "points": 3.0,
+          "slot": "DB"
+        }
+      ],
+      "bye_points": 19.0,
+      "allplay": 43.59
+    },
+    "tampa-bay-tyranny": {
+      "name": "Tampa Bay Tyranny",
+      "record": "2–11",
+      "wins": 2,
+      "pf": 3028.68,
+      "season_avg": 233.28,
+      "recent_avg": 197.36,
+      "expected_wins": 5.0,
+      "history": [
+        214.0,
+        224.51,
+        279.98,
+        261.36,
+        256.94,
+        239.87,
+        192.6,
+        241.15,
+        263.1,
+        267.08,
+        218.84,
+        152.0,
+        221.25
+      ],
+      "score": 221.25,
+      "offense": 107.7,
+      "defense": 113.55,
+      "optimal": 258.05,
+      "efficiency": 85.74,
+      "top_players": [
+        {
+          "player_id": "6056",
+          "name": "Dre Greenlaw",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "SF",
+          "points": 24.75,
+          "slot": "LB"
+        },
+        {
+          "player_id": "7564",
+          "name": "Ja'Marr Chase",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "CIN",
+          "points": 24.7,
+          "slot": "WR"
+        },
+        {
+          "player_id": "8132",
+          "name": "Tyler Allgeier",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "ARI",
+          "points": 21.3,
+          "slot": "RB"
+        }
+      ],
+      "slot_totals": {
+        "QB": 13.2,
+        "RB": 31.5,
+        "WR": 31.9,
+        "TE": 3.7,
+        "FLEX": 17.6,
+        "SUPER_FLEX": 9.8,
+        "DL": 29.8,
+        "LB": 35.0,
+        "DB": 36.5,
+        "IDP_FLEX": 12.25
+      },
+      "bye_players": [
+        {
+          "player_id": "8132",
+          "name": "Tyler Allgeier",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "ARI",
+          "points": 21.3,
+          "slot": "RB"
+        },
+        {
+          "player_id": "13376",
+          "name": "Caleb Downs",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "DAL",
+          "points": 12.25,
+          "slot": "DB"
+        },
+        {
+          "player_id": "7588",
+          "name": "Javonte Williams",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "DAL",
+          "points": 6.1,
+          "slot": "FLEX"
+        }
+      ],
+      "bye_points": 39.65,
+      "allplay": 38.46
+    },
+    "dalla-dalla-dallas": {
+      "name": "Dalla Dalla Dallas",
+      "record": "2–11",
+      "wins": 2,
+      "pf": 2739.58,
+      "season_avg": 210.43,
+      "recent_avg": 191.68,
+      "expected_wins": 2.22,
+      "history": [
+        216.0,
+        203.46,
+        239.45,
+        233.73,
+        240.93,
+        201.33,
+        223.15,
+        195.06,
+        202.64,
+        204.79,
+        194.11,
+        211.66,
+        169.27
+      ],
+      "score": 169.27,
+      "offense": 86.32,
+      "defense": 82.95,
+      "optimal": 275.92,
+      "efficiency": 61.35,
+      "top_players": [
+        {
+          "player_id": "12501",
+          "name": "Matthew Golden",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "GB",
+          "points": 22.6,
+          "slot": "WR"
+        },
+        {
+          "player_id": "11563",
+          "name": "Bo Nix",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "DEN",
+          "points": 22.42,
+          "slot": "SUPER_FLEX"
+        },
+        {
+          "player_id": "2036",
+          "name": "Khalil Mack",
+          "position": "LB",
+          "fantasy_positions": [
+            "DL",
+            "LB"
+          ],
+          "nfl_team": "LAC",
+          "points": 17.75,
+          "slot": "DL"
+        }
+      ],
+      "slot_totals": {
+        "QB": 0.4,
+        "RB": 14.9,
+        "WR": 29.1,
+        "TE": 9.8,
+        "FLEX": 9.7,
+        "SUPER_FLEX": 22.42,
+        "DL": 22.25,
+        "LB": 27.25,
+        "DB": 16.5,
+        "IDP_FLEX": 16.95
+      },
+      "bye_players": [
+        {
+          "player_id": "11017",
+          "name": "Dee Winters",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "DAL",
+          "points": 9.0,
+          "slot": "LB"
+        },
+        {
+          "player_id": "8137",
+          "name": "George Pickens",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "DAL",
+          "points": 3.8,
+          "slot": "FLEX"
+        }
+      ],
+      "bye_points": 12.8,
+      "allplay": 17.09
+    }
+  }
+}

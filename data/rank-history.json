@@ -518,6 +518,33 @@
             "dalla-dalla-dallas": 10
           },
           "captured_at": "2026-12-14T03:56:18.287Z"
+        },
+        "14": {
+          "standings": {
+            "new-york-noodles": 1,
+            "njz-bunniez": 2,
+            "good-things-we-okc": 3,
+            "lalalala": 4,
+            "seattle-supersonics": 5,
+            "hou-you-like-that": 6,
+            "utah-yetis": 7,
+            "district-of-daebak": 8,
+            "dalla-dalla-dallas": 9,
+            "tampa-bay-tyranny": 10
+          },
+          "power": {
+            "new-york-noodles": 1,
+            "njz-bunniez": 2,
+            "lalalala": 3,
+            "hou-you-like-that": 4,
+            "seattle-supersonics": 5,
+            "good-things-we-okc": 6,
+            "district-of-daebak": 7,
+            "utah-yetis": 8,
+            "tampa-bay-tyranny": 9,
+            "dalla-dalla-dallas": 10
+          },
+          "captured_at": "2026-12-15T10:15:05.153Z"
         }
       }
     }

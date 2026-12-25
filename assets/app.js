@@ -510,22 +510,47 @@ function bracketSideMarkup(rid,score,advanced,kind){
  const active=!!(rid&&rid===advanced);
  return `<div class="bracket-side ${active?'bracket-side-advances':''} ${rid?'':'bracket-side-pending'}">${tid?teamLogoMarkup(tid,name,'bracket-team-logo'):'<span class="bracket-logo-placeholder" aria-hidden="true">?</span>'}<span class="bracket-team-name">${seed?'<small class="bracket-seed">#'+seed+'</small> ':''}${safe(name)}</span><strong class="bracket-score">${score!==null?fmt(score):'—'}</strong>${active?'<span class="bracket-advance" title="Advanced">✓</span>':''}</div>`;
 }
-// Sleeper's `p` identifies the placement decided by a matchup. A final round can
-// contain consolation games: championship p=1 vs third-place p=3, and in the
-// four-franchise losers bracket seventh-place p=1 vs last-place p=3.
-// Never infer a title game solely from the round number.
+// Sleeper's `p` is a placement code and does not consistently identify the
+// inverted HUSCFFL Toilet Bowl final. The WEEK 16 last-place final is between
+// the *losers* of the two Week 15 Toilet Bowl opening games. The winners play
+// the seventh-place game. Never infer which is which from 'p' alone.
 function bracketIsTitleFinal(item,kind){
- const round=bracketRound(item),placement=Number(item?.p);
- return kind==='toilet'
-   ? round===2&&(placement===3||placement===9)
-   : round===3&&placement===1;
+ const round=bracketRound(item);
+ if(kind!=='toilet')return round===3&&Number(item?.p)===1;
+ if(round!==2)return false;
+ const opening=(postseasonLive.brackets.toilet||[]).filter(x=>bracketRound(x)===1);
+ const sides=bracketSides(item);
+ // The commissioner-verified 2026 pairing takes precedence over unreliable
+ // placement/source codes when both roster IDs are published.
+ if(Number(state.config?.season)===2026&&sides.every(Boolean)){
+  const overrides=state.config.rosterOverrides||{};
+  const expected=[Number(overrides['tampa-bay-tyranny']),Number(overrides['dalla-dalla-dallas'])];
+  if(expected.every(x=>Number.isInteger(x)&&x>0))return sides.every(x=>expected.includes(x));
+ }
+ const sources=[item.t1_from,item.t2_from].filter(Boolean);
+ if(sources.length===2){
+  // Both slots sourced from opening-round losers means last-place final.
+  // Both sourced from winners means seventh-place match.
+  if(sources.every(x=>x&&Object.prototype.hasOwnProperty.call(x,'l')))return true;
+  if(sources.some(x=>x&&Object.prototype.hasOwnProperty.call(x,'w')))return false;
+ }
+ // If Sleeper already resolved Week 15, compare roster identities directly.
+ const losers=opening.map(x=>Number(x.l)).filter(x=>Number.isInteger(x)&&x>0);
+ const winners=opening.map(x=>Number(x.w)).filter(x=>Number.isInteger(x)&&x>0);
+ if(sides.every(Boolean)&&losers.length===2&&new Set(losers).size===2){
+  if(sides.every(x=>losers.includes(x)))return true;
+  if(winners.length===2&&sides.every(x=>winners.includes(x)))return false;
+ }
+ return false;
 }
 function bracketMatchMarkup(item,kind){
  const match=bracketScorecard(item,kind);
  const isFinal=bracketIsTitleFinal(item,kind);
  const finalClass=isFinal?(kind==='toilet'?' bracket-match-toilet-final':' bracket-match-championship-final'):'';
  const finalEmoji=isFinal?(kind==='toilet'?'<span class="bracket-final-emoji" role="img" aria-label="Toilet Bowl final">💩</span>':'<span class="bracket-final-emoji" role="img" aria-label="Championship trophy">🏆</span>'):'';
- return `<article class="bracket-match${finalClass}" data-match-id="${safe(item.m)}" data-round="${bracketRound(item)}" aria-label="Week ${match.week} matchup${isFinal?(kind==='toilet'?' · Toilet Bowl Final':' · HUSCFFL Bowl Championship'):''}">${bracketSideMarkup(match.sides[0],match.scores[0],match.advanced,kind)}${bracketSideMarkup(match.sides[1],match.scores[1],match.advanced,kind)}<div class="bracket-match-caption">${finalEmoji}${match.confirmed?(kind==='toilet'?'Lower scorer advances':'Winner advances'):'Matchup pending'} · W${match.week}</div></article>`;
+ const isSeventh=kind==='toilet'&&bracketRound(item)===2&&!isFinal;
+ const caption=isFinal?(kind==='toilet'?'Toilet Bowl Final':'HUSCFFL Bowl Championship'):isSeventh?'7th-Place Match':match.confirmed?(kind==='toilet'?'Lower scorer advances':'Winner advances'):'Matchup pending';
+ return `<article class="bracket-match${finalClass}" data-match-id="${safe(item.m)}" data-round="${bracketRound(item)}" aria-label="Week ${match.week} matchup${isFinal?(kind==='toilet'?' · Toilet Bowl Final':' · HUSCFFL Bowl Championship'):isSeventh?' · 7th-Place Match':''}">${bracketSideMarkup(match.sides[0],match.scores[0],match.advanced,kind)}${bracketSideMarkup(match.sides[1],match.scores[1],match.advanced,kind)}<div class="bracket-match-caption">${finalEmoji}${caption} · W${match.week}</div></article>`;
 }
 function bracketPreview(kind){
  const seeds=bracketSeeds().filter(x=>kind==='championship'?x.seed<=6:x.seed>=7);
@@ -561,17 +586,37 @@ function bracketCompetitionMarkup(kind,compact=false){
  const banner=result&&!compact?`<div class="bracket-final-result"><span role="img" aria-label="${championship?'Championship trophy':'Toilet Bowl'}">${championship?'🏆':'💩'}</span> ${championship?'League Champion':'Last-Place Finisher'}: ${teamLogoMarkup(result,teamName(result),'bracket-team-logo')}<strong>${safe(teamName(result))}</strong></div>`:'';
  return `<section class="postseason-competition panel ${championship?'bracket-title':'bracket-toilet'}"><div class="bracket-competition-head"><div><div class="eyebrow">${championship?'THE ROAD TO THE TITLE':'THE ROAD TO THE TOILET BOWL'}</div><h3>${title}</h3><p class="muted">${note}</p></div><span class="bracket-count">${championship?'6 TEAMS':'4 TEAMS'}</span></div>${content}${banner}</section>`;
 }
+// Bracket feeds contain FUTURE rounds. Home should show the latest *started*
+// week, not the largest bracket round number. Only published Sleeper scoring
+// (or a recorded outcome) advances the preview. In the absence of results,
+// the official NFL week is a fallback, never the furthest scheduled round.
+function postseasonCurrentWeek(){
+ const started=[];
+ for(const week of POSTSEASON_ROUNDS){
+  const rows=postseasonLive.weeks[week]||[];
+  const realScore=rows.some(row=>{
+   const raw=row.custom_points??row.points;
+   return raw!=null&&Number.isFinite(Number(raw))&&Number(raw)!==0;
+  });
+  const decided=['championship','toilet'].some(kind=>(postseasonLive.brackets[kind]||[]).some(m=>14+bracketRound(m)===week&&(Number(m.w)>0||Number(m.l)>0)));
+  if(realScore||decided)started.push(week);
+ }
+ if(started.length)return Math.max(...started);
+ const official=Number(postseasonLive.nflWeek);
+ if(Number.isInteger(official)&&official>=15&&official<=17)return official;
+ return 15;
+}
 function postseasonHomeSummary(kind){
  const championship=kind==='championship',label=championship?'Championship Playoffs':'Toilet Bowl';
  const max=championship?3:2;
+ const current=Math.min(postseasonCurrentWeek(),championship?17:16);
  const data=(postseasonLive.brackets[kind]||[]).filter(m=>bracketRound(m)>=1&&bracketRound(m)<=max);
- const latest=data.length?Math.max(...data.map(bracketRound)):null;
- const matches=latest?data.filter(x=>bracketRound(x)===latest):[];
+ const matches=data.filter(x=>14+bracketRound(x)===current).sort((a,b)=>Number(bracketIsTitleFinal(b,kind))-Number(bracketIsTitleFinal(a,kind)));
  const seeding=bracketSeeds().filter(x=>championship?x.seed<=6:x.seed>=7);
  const body=postseasonLive.status==='loading'?'<p class="muted">Loading Sleeper bracket…</p>':matches.length
    ?`<div class="postseason-home-matches">${matches.slice(0,2).map(m=>bracketMatchMarkup(m,kind)).join('')}</div>`
    :`<p class="muted">${seeding.length?seeding.map(s=>'#'+s.seed+' '+safe(teamName(s.id))).join(' · '):'Waiting for official playoff seeding.'}</p>`;
- return `<section class="postseason-home-summary ${championship?'postseason-home-championship':'postseason-home-toilet'}"><div class="eyebrow">${championship?'WEEKS 15–17':'WEEKS 15–16'}</div><h4>${label}</h4>${body}</section>`;
+ return `<section class="postseason-home-summary ${championship?'postseason-home-championship':'postseason-home-toilet'}"><div class="eyebrow">WEEK ${current} · ${championship?'CHAMPIONSHIP PLAYOFFS':'TOILET BOWL'}</div><h4>${label}</h4>${body}</section>`;
 }
 let bracketResizeQueued=false;
 window.addEventListener('resize',()=>{if(bracketResizeQueued)return;bracketResizeQueued=true;requestAnimationFrame(()=>{bracketResizeQueued=false;drawBracketConnectors()})});
@@ -640,9 +685,13 @@ async function loadPostseasonBrackets(force=false){
   const base=`https://api.sleeper.app/v1/league/${encodeURIComponent(state.config.leagueId)}`;
   const get=async path=>{const res=await fetch(base+path,{cache:'no-store'});if(!res.ok)throw Error(`${path}: HTTP ${res.status}`);return res.json()};
   const paths=['/winners_bracket','/losers_bracket',...POSTSEASON_ROUNDS.map(n=>'/matchups/'+n)];
-  const results=await Promise.allSettled(paths.map(get));
+  const results=await Promise.allSettled([...paths.map(get),fetch('https://api.sleeper.app/v1/state/nfl',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('NFL state '+r.status);return r.json()})]);
   const errors=[];
   results.forEach((result,i)=>{
+   if(i===paths.length){
+    if(result.status==='fulfilled'&&Number(result.value?.season)===Number(state.config.season))postseasonLive.nflWeek=Number(result.value?.week)||null;
+    return; // NFL state is supplemental; failure must not erase valid bracket results.
+   }
    if(result.status==='rejected'){errors.push(paths[i]);return}
    if(!Array.isArray(result.value)){errors.push(paths[i]);return}
    if(i===0)postseasonLive.brackets.championship=result.value;

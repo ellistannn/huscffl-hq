@@ -120,3 +120,20 @@ Use `HUSCFFL-v24.5.1-Upgrade-Only.zip` to replace **only** `index.html`, `assets
 ### Deployment from v24.5.1
 
 Use **HUSCFFL-v24.5.2-Upgrade-Only.zip** and replace only `index.html`, `assets/app.js`, `assets/styles.css`, and `README.md`. Do not overwrite live article or generated data directories. Browser asset versions update to `?v=24.5.2` to load the new JavaScript.
+
+
+## v24.5.3 — Toilet Bowl final and Home current-week correction
+
+**Base:** v24.5.2. **Scope:** Postseason bracket match identification, Home preview week selection, and documentation only.
+
+- Corrects the **2026 Week 16 Toilet Bowl last-place final**: Tampa Bay Tyranny vs Dalla Dalla Dallas. Utah Yetis vs District of Daebak is the seventh-place placement game.
+- Identifies inverted Toilet Bowl finals from the **two Week 15 losers** (via Sleeper `t1_from`/`t2_from` loser references or recorded Week 15 outcomes), not from a generic placement `p` field. A commissioner-confirmed 2026 roster-ID fallback covers missing source links; it is not used for other seasons. Only the correct last-place final receives brown outlining and the poop emoji / result banner.
+- Home postseason preview displays the **latest week with real matchup scoring or confirmed advancement**, instead of automatically showing the most distant published round. Sleeper's official NFL state provides a fallback for weeks without scores. Toilet Bowl remains capped at Week 16.
+- Labels the other Week 16 Toilet Bowl matchup **7th-Place Match** rather than the last-place championship. No changes to championship bracket formulas, ranking movement, clinch badges, HPI, or matchup scoring.
+- The newer week-by-week recaps, previews, generated `data/stories.json`, history, player scores, Constitution and GitHub Actions remain preserved when using the upgrade ZIP.
+
+### Deploying from v24.5.2
+
+Extract **HUSCFFL-v24.5.3-Upgrade-Only.zip** into the existing repository, replacing only `index.html`, `assets/app.js`, and `README.md`. The existing `assets/styles.css` is unchanged. Do not overwrite the live articles, `data/`, or workflows with the full archived website. Asset cache version: `?v=24.5.3`.
+
+**Validation note:** This update has been tested against representative bracket fixtures; live Sleeper responses were not accessible to the build environment.

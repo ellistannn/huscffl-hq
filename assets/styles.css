@@ -364,3 +364,18 @@
 .postseason-home-matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px}
 .postseason-home-matches .bracket-match{min-width:0}
 @media(max-width:730px){.bracket-tree{min-width:800px;grid-template-columns:repeat(3, minmax(205px,1fr));gap:45px}.bracket-tree-toilet{min-width:575px;grid-template-columns:repeat(2,minmax(225px,1fr))}.postseason-home-grid{grid-template-columns:1fr}}
+
+/* v24.5.1 — Championship finals: distinctive outlines on full matchup cards.
+   Applicable to the Playoffs bracket and compact Home cards without affecting other rounds. */
+.bracket-match.bracket-match-championship-final,
+.bracket-tree .bracket-match.bracket-match-championship-final{
+  border:3px solid #c9a227;
+  box-shadow:0 0 0 1px rgba(201,162,39,.18),0 5px 16px rgba(145,105,18,.17);
+}
+.bracket-match.bracket-match-toilet-final,
+.bracket-tree .bracket-match.bracket-match-toilet-final{
+  border:3px solid #8b5a36;
+  box-shadow:0 0 0 1px rgba(139,90,54,.15),0 5px 16px rgba(109,62,36,.16);
+}
+.bracket-match-championship-final .bracket-match-caption{color:#775b11;background:#fff8e5;font-weight:700}
+.bracket-match-toilet-final .bracket-match-caption{color:#704626;background:#f9f0e8;font-weight:700}

@@ -512,7 +512,9 @@ function bracketSideMarkup(rid,score,advanced,kind){
 }
 function bracketMatchMarkup(item,kind){
  const match=bracketScorecard(item,kind);
- return `<article class="bracket-match" data-match-id="${safe(item.m)}" data-round="${bracketRound(item)}" aria-label="Week ${match.week} matchup">${bracketSideMarkup(match.sides[0],match.scores[0],match.advanced,kind)}${bracketSideMarkup(match.sides[1],match.scores[1],match.advanced,kind)}<div class="bracket-match-caption">${match.confirmed?(kind==='toilet'?'Lower scorer advances':'Winner advances'):'Matchup pending'} · W${match.week}</div></article>`;
+ const isFinal=bracketRound(item)===(kind==='toilet'?2:3);
+ const finalClass=isFinal?(kind==='toilet'?' bracket-match-toilet-final':' bracket-match-championship-final'):'';
+ return `<article class="bracket-match${finalClass}" data-match-id="${safe(item.m)}" data-round="${bracketRound(item)}" aria-label="Week ${match.week} matchup${isFinal?(kind==='toilet'?' · Toilet Bowl Final':' · HUSCFFL Bowl Championship'):''}">${bracketSideMarkup(match.sides[0],match.scores[0],match.advanced,kind)}${bracketSideMarkup(match.sides[1],match.scores[1],match.advanced,kind)}<div class="bracket-match-caption">${match.confirmed?(kind==='toilet'?'Lower scorer advances':'Winner advances'):'Matchup pending'} · W${match.week}</div></article>`;
 }
 function bracketPreview(kind){
  const seeds=bracketSeeds().filter(x=>kind==='championship'?x.seed<=6:x.seed>=7);

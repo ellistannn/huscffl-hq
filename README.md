@@ -81,3 +81,12 @@ Replace `assets/app.js`, `assets/styles.css` and `README.md` (optional), and **a
 Deploy only `index.html`, `assets/app.js`, and `assets/styles.css` to an existing v24.3 repository. Do not overwrite the live `data/rank-history.json`, generated player statistics, articles, or workflows.
 
 The playoff (1–6) and Toilet Bowl (7–10) zones now shade entire standings rows rather than only the Rank cells. The top of official seed 7 has a clearer cutoff line. The zone for each team in the HPI-F table is based on official standings, not its power rank. No badge is shown for unclinched teams. Clinching uses individual games played, allowing unequal games completed during the current week; the test is intentionally conservative about unknown tiebreaks or unmodeled future fixtures, and may omit some truly clinched teams until final standings. No data or ranking formulas are modified.
+
+
+## v24.4 — Live Championship & Toilet Bowl Brackets
+
+- Full Championship (six seeds, two first-round byes) and Toilet Bowl (four seeds, lower score progresses) brackets on **Standings**; compact previews on **Home**.
+- Uses Sleeper `winners_bracket`, `losers_bracket`, and Weeks 15–17 matchups in the browser, with a five-minute refresh while visible and a manual Refresh control. Shows only officially provided matchups and finalized advancements; unresolved participants and scores remain pending.
+- Current standings seed preview is explicitly provisional. For Toilet Bowl, advancement displays the bracket's recorded losing side; verify league-specific Sleeper bracket conventions before trusting a last-place label.
+- **Safest deployment:** use `HUSCFFL-v24.4-Upgrade-Only.zip`, which contains exactly `index.html`, `assets/app.js`, and `assets/styles.css`. The full release is built from the previous v24.3.1 ZIP and includes older article snapshots. **Never overwrite newer `articles/`, `data/stories.json`, `data/rank-history.json`, generated player stats, or workflows.**
+- Future playoff data may differ if Sleeper changes the published bracket; the website does not fabricate bracket scores. If the Sleeper API is unreachable, the bracket preview remains and an unavailable-data note is displayed.

@@ -1,6 +1,19 @@
-# HUSCFFL Website v24.1
+# HUSCFFL Website v24.5.6 — Full editorial sync
 
 Incremental release based on v24. Upload the package contents to the root of your GitHub Pages repository. All articles, existing media, and the article publishing workflow are retained.
+
+
+## v24.5.6 — Full website + historical recaps and previews (2026-12-24)
+
+**Base:** v24.5.5 website layout, Playoffs bracket refinements, and ranking functions.
+
+**Editorial restoration:** Recovered and merged the latest verified recap/preview archive packages in chronological order. The completed catalog contains **102 articles** spanning Weeks 1–16 (latest: Week 15 recaps and Week 16 playoff/Toilet Bowl previews), including individual team matchups, league-wide roundups, editorial visuals, embedded SVG charts, metadata, logos and filters. `data/stories.json` was regenerated with the latest `scripts/build_articles.py` and checked to match the latest exported 102-story catalog exactly. Added the supporting `data/week*.json` visual/statistical files required for future regeneration.
+
+**Preserved:** Website v24.5.5 Playoffs layout and responsive navigation, advancement-only smooth bracket connectors, gold/brown finals, Inverted Toilet Bowl, Home previews, HPI, ranking movement/clinches, team selectors, Constitution, GitHub Actions workflow YAML and franchise images. The article fetch now uses `cache: no-store` so the next published recap appears without relying on an old cached `stories.json`; the `index.html` asset version is `?v=24.5.6`. Other website functions remain unchanged.
+
+**IMPORTANT — deploying to an existing repository:** The full archive is suitable as a comprehensive code+article restoration; upload the complete `articles/` folder, `data/stories.json`, all provided `data/week*.json` files and `scripts/build_articles.py` (plus v24.5.5 site code if your version is older). **Do not overwrite newer automatically generated files in your existing repository**, including `data/rank-history.json`, `data/player-stats-*.json`, `data/player-names.json`, or non-article sources. Those can be newer than this archive. Preserve all `.github/workflows/` settings and live-league configuration. Use the companion editorial-sync ZIP for existing v24.5.5 deployments.
+
+**Data provenance:** Last verified editorial package `HUSCFFL-Week15-Recaps-Week16-Playoff-Previews.zip`, merged over Week 14, Week 13, Week 12 visual and Thanksgiving Week 11 packages. No Week 16 recap or Week 17 preview is included because no such finished editorial package was identified. The public GitHub repository could not be cloned in the build container; check for any independent live changes after installing.
 
 ## Changes in v24.1
 
@@ -145,10 +158,24 @@ Extract **HUSCFFL-v24.5.3-Upgrade-Only.zip** into the existing repository, repla
 
 - Fixes Week 15 Toilet Bowl checkmarks so a completed matchup highlights the **lower-scoring franchise**, not Sleeper's potentially conflicting losers-bracket `l` field. Uses verified pairing scores and a recorded decision; it does not declare a winner from partial live scores alone.
 - Simplifies the **connected Toilet Bowl bracket** into a clearly identifiable last-place path: each of the two Week 15 matches links once to the Week 16 Tyranny vs. Dalla Dalla final. The Week 16 Yetis vs. Daebak seventh-place game remains visible but is a **separate placement match**, avoiding four overlapping and misleading connector paths.
-- Uses a shared elbow column for consistent connected lines and recalculates their positions on resize and bracket refresh. Championship bracket connectors are preserved.
-- Labels the championship bracket’s **3rd-Place Match** (Week 17) and **5th-Place Match** (Week 16) explicitly, using Sleeper placement metadata; they remain ordinary unhighlighted matchup cards. The **7th-Place Match** label remains unchanged. Gold trophy and brown poop-final emphasis remain reserved for the correct finals.
+- Uses a shared elbow column for consistent connected lines and recalculates their positions on resize and bracket refresh. Championship bracket connectors are preserved. Gold trophy and brown poop-final emphasis remain reserved for the correct finals.
 - Maintains latest Home week selection, matchup scores, seedings, playoffs navigation, historical rank data, all published recaps and previews, Constitution and GitHub Actions.
 
 ### Deploying v24.5.4
 
 Use **HUSCFFL-v24.5.4-Upgrade-Only.zip**. Replace only `index.html`, `assets/app.js`, `README.md` and retain all existing live `articles/`, `data/stories.json`, `data/rank-history.json`, `data/player-stats-*.json` and `.github/workflows/` files. Cache version is `?v=24.5.4`.
+
+
+## v24.5.5 — Clean advancement-only brackets
+
+**Base:** v24.5.4. **Scope:** Playoffs rendering and documentation, no league data or article changes.
+
+- Only championship-advancement paths get connector lines: Week 15 Wild Card → Week 16 Semifinals → Week 17 HUSCFFL Bowl. Week 16 **5th-Place** and Week 17 **3rd-Place** placement cards remain visible, standalone and unconnected.
+- Only the Week 15 losing-team paths lead to the Week 16 Toilet Bowl last-place final. The **7th-Place Match** remains a standalone card without a connector.
+- Connector paths use soft rounded elbow curves, responsive positioning and recalculation on window resize. Toilet Bowl final is centered between its two opening-round feeders.
+- Future matchups displaying an unconfirmed `0.00–0.00` are rendered as `—` until scoring or a recorded result is available. Genuine zero-point performances in an otherwise scored matchup are preserved.
+- Gold championship outline and 🏆, brown Toilet Bowl final outline and 💩, original Week 15 scores, Home previews, standings, ranking history, auto-refresh and the full recap/preview article catalog remain unchanged.
+
+### Minimal GitHub deployment from v24.5.4
+
+Use **HUSCFFL-v24.5.5-Upgrade-Only.zip**, replacing only `index.html`, `assets/app.js`, `assets/styles.css`, and `README.md`. Verify the updated asset query version `?v=24.5.5`. **Do not replace** live articles, `data/stories.json`, `data/rank-history.json`, player-statistics exports, Constitution, or workflows with files from the archived full-site ZIP.

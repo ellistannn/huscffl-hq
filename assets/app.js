@@ -489,7 +489,11 @@ function bracketScorecard(item,kind){
  const sameMatch=!!(a&&b&&a.matchup_id!=null&&a.matchup_id===b.matchup_id);
  const scoreOf=x=>{if(!x)return null;const p=Number(x.custom_points??x.points);return Number.isFinite(p)?p:null};
  // Scores are displayed only for the actual Sleeper pairing; missing opponent means no reliable score.
- const scores=sameMatch?[scoreOf(a),scoreOf(b)]:[null,null];
+ let scores=sameMatch?[scoreOf(a),scoreOf(b)]:[null,null];
+ // An unstarted pairing commonly appears as 0.00–0.00 in Sleeper. Display
+ // em dashes unless there is a recorded result; real nonzero scores and
+ // actual zero-point performances after a game begins remain visible.
+ if(sameMatch&&scores[0]===0&&scores[1]===0&&!(Number(item.w)>0||Number(item.l)>0))scores=[null,null];
  let advanced=Number(item.w)||null;
  if(kind==='toilet'){
    // In the HUSCFFL Toilet Bowl the lower score advances toward the last-place final.
@@ -632,73 +636,66 @@ function postseasonHomeSummary(kind){
 let bracketResizeQueued=false;
 window.addEventListener('resize',()=>{if(bracketResizeQueued)return;bracketResizeQueued=true;requestAnimationFrame(()=>{bracketResizeQueued=false;drawBracketConnectors()})});
 function drawBracketConnectors(){
- // Draw only verified source-to-destination advancement. The inverted Toilet
- // Bowl has a separate seventh-place placement match, not a second route to
- // last place. Treat the two Week 15 LOWER scorers as the last-place path;
- // never draw four overlapping lines from the two opener cards to both finals.
+ // Only draw the path that leads to the title or last-place final. Placement
+ // games (5th/3rd/7th) stand alone, without misleading connectors.
  $$('.bracket-tree').forEach(tree=>{
   const svg=tree.querySelector('.bracket-connectors');if(!svg)return;
   const kind=tree.dataset.bracketKind;
   const data=(postseasonLive.brackets[kind]||[]).filter(m=>bracketRound(m)<=(kind==='toilet'?2:3));
+  const byId=new Map(data.map(m=>[Number(m.m),m]));
   const nodes=new Map([...tree.querySelectorAll('.bracket-match[data-match-id]')].map(el=>[Number(el.dataset.matchId),el]));
   const bounds=tree.getBoundingClientRect();
   const width=tree.scrollWidth,height=tree.scrollHeight;
   svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
   svg.setAttribute('width',width);svg.setAttribute('height',height);
-  const center=(el,side)=>{const r=el.getBoundingClientRect();return {x:(side==='out'?r.right:r.left)-bounds.left,y:r.top+r.height/2-bounds.top}};
+  const midpoint=(el,side)=>{const r=el.getBoundingClientRect();return {x:(side==='out'?r.right:r.left)-bounds.left,y:r.top+r.height/2-bounds.top}};
+  const isPlacement=(m)=>kind==='toilet'?bracketRound(m)===2&&!bracketIsTitleFinal(m,'toilet'):
+   (bracketRound(m)===2&&Number(m.p)===5)||(bracketRound(m)===3&&Number(m.p)===3);
   const paths=[];
-  const addPath=(source,target,bendX)=>{
-   const a=center(source,'out'),b=center(target,'in');if(b.x<=a.x)return;
-   const mid=bendX??(a.x+b.x)/2;
-   paths.push(`<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} H ${mid.toFixed(1)} V ${b.y.toFixed(1)} H ${b.x.toFixed(1)}" />`);
+  const addPath=(source,target)=>{
+   if(!source||!target||source===target)return;
+   const a=midpoint(source,'out'),b=midpoint(target,'in');
+   if(b.x<=a.x+8)return;
+   const elbow=(a.x+b.x)/2;
+   const delta=b.y-a.y;
+   // Rounded orthogonal corners, dynamically sized for narrow/mobile gaps.
+   const radius=Math.min(11,(b.x-a.x)/5,Math.abs(delta)/3);
+   if(radius<0.8){paths.push(`M ${a.x.toFixed(1)} ${a.y.toFixed(1)} H ${b.x.toFixed(1)}`);return}
+   const dir=delta>0?1:-1;
+   const r=radius.toFixed(1),ey=elbow.toFixed(1),sx=a.x.toFixed(1),sy=a.y.toFixed(1),ty=b.y.toFixed(1),tx=b.x.toFixed(1);
+   const first=(elbow-radius).toFixed(1),middleStart=(a.y+dir*radius).toFixed(1),middleEnd=(b.y-dir*radius).toFixed(1),last=(elbow+radius).toFixed(1);
+   paths.push(`M ${sx} ${sy} H ${first} Q ${ey} ${sy} ${ey} ${middleStart} V ${middleEnd} Q ${ey} ${ty} ${last} ${ty} H ${tx}`);
   };
   if(kind==='toilet'){
-   const opening=data.filter(m=>bracketRound(m)===1);
    const final=data.find(m=>bracketIsTitleFinal(m,'toilet'));
    const target=final?nodes.get(Number(final.m)):null;
    if(target){
-    // The last-place final has exactly one feeder from each Week 15 game.
-    // Identify each feeder using the confirmed final's roster IDs; when
-    // participants aren't published yet use explicit Sleeper source refs.
-    const finalSides=bracketSides(final);
-    const sources=[final.t1_from,final.t2_from].filter(x=>x&&typeof x==='object');
-    const feeders=opening.filter(m=>{
-     if(sources.some(ref=>[Number(ref.w),Number(ref.l)].includes(Number(m.m))))return true;
-     return bracketSides(m).some(rid=>rid&&finalSides.includes(rid));
-    });
-    const sourceEls=[...new Set(feeders.map(m=>nodes.get(Number(m.m))).filter(Boolean))];
-    // Use one common elbow channel for even, uncluttered T-style connectors.
-    if(sourceEls.length){
-     const sample=center(sourceEls[0],'out'),dest=center(target,'in');
-     const mid=(sample.x+dest.x)/2;
-     for(const source of sourceEls)addPath(source,target,mid);
-    }
+    const opening=data.filter(m=>bracketRound(m)===1);
+    const sides=bracketSides(final),refs=[final.t1_from,final.t2_from].filter(Boolean);
+    const feeders=opening.filter(m=>refs.some(ref=>[Number(ref.w),Number(ref.l)].includes(Number(m.m)))||bracketSides(m).some(rid=>rid&&sides.includes(rid)));
+    for(const m of feeders)addPath(nodes.get(Number(m.m)),target);
    }
   }else{
    for(const m of data){
+    if(isPlacement(m)||bracketRound(m)<2)continue;
     const target=nodes.get(Number(m.m));if(!target)continue;
     const refs=[m.t1_from,m.t2_from].filter(x=>x&&typeof x==='object');
-    const sources=[];
-    for(const ref of refs){const key=Object.keys(ref).find(k=>k==='w'||k==='l');if(!key)continue;
-     const node=nodes.get(Number(ref[key]));if(node)sources.push(node);
-    }
+    const sourceIds=new Set();
+    for(const ref of refs){const key=Object.keys(ref).find(k=>k==='w'||k==='l');if(key)sourceIds.add(Number(ref[key]))}
     if(!refs.length){
-     for(const previous of data.filter(p=>bracketRound(p)===bracketRound(m)-1)){
-      const winner=Number(previous.w);
-      if(winner&&[Number(m.t1),Number(m.t2)].includes(winner)){
-       const node=nodes.get(Number(previous.m));if(node)sources.push(node);
-      }
+     for(const p of data.filter(p=>bracketRound(p)===bracketRound(m)-1)){
+      if(Number(p.w)>0&&bracketSides(m).includes(Number(p.w)))sourceIds.add(Number(p.m));
      }
     }
-    for(const node of new Set(sources))addPath(node,target);
+    for(const id of sourceIds){const prior=byId.get(id);if(prior&&!isPlacement(prior))addPath(nodes.get(id),target)}
    }
+   // Fallback only for a title game with no published source references.
    if(!paths.length){
-    const prior=tree.querySelectorAll('[data-bracket-round="2"] .bracket-match');
-    const final=[...tree.querySelectorAll('[data-bracket-round="3"] .bracket-match')].find(el=>el.classList.contains('bracket-match-championship-final'));
-    if(prior.length===2&&final)for(const source of prior)addPath(source,final);
+    const final=data.find(m=>bracketIsTitleFinal(m,'championship'));
+    if(final){const target=nodes.get(Number(final.m));for(const m of data.filter(x=>bracketRound(x)===2&&!isPlacement(x)))addPath(nodes.get(Number(m.m)),target)}
    }
   }
-  svg.innerHTML=paths.join('');
+  svg.innerHTML=paths.map(d=>`<path d="${d}" />`).join('');
  });
 }
 function renderPostseasonBrackets(){
@@ -1272,7 +1269,7 @@ function renderPowerAndTools(){
  }
 }
 
-async function init(){try{const [config,stories]=await Promise.all([fetch('data/config.json').then(r=>{if(!r.ok)throw Error('config.json missing');return r.json()}),fetch('data/stories.json').then(r=>{if(!r.ok)throw Error('stories.json missing');return r.json()})]);state.config=config;state.stories=stories;state.playerYears=[state.playerYear];state.playerWeeks=Array.from({length:seasonWeeks(state.playerYear)},(_,i)=>i+1);urlState();setupSelectors();render();loadRankHistory();loadConstitution();loadLive();loadPostseasonBrackets();setInterval(()=>{if(!document.hidden)loadPostseasonBrackets()},300000);setInterval(loadTransactions,300000);loadPlayerScores();}catch(err){console.error(err);$('#dataStatus').textContent='Unable to load site files. Use GitHub Pages or a local server.'}}
+async function init(){try{const [config,stories]=await Promise.all([fetch('data/config.json').then(r=>{if(!r.ok)throw Error('config.json missing');return r.json()}),fetch('data/stories.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('stories.json missing');return r.json()})]);state.config=config;state.stories=stories;state.playerYears=[state.playerYear];state.playerWeeks=Array.from({length:seasonWeeks(state.playerYear)},(_,i)=>i+1);urlState();setupSelectors();render();loadRankHistory();loadConstitution();loadLive();loadPostseasonBrackets();setInterval(()=>{if(!document.hidden)loadPostseasonBrackets()},300000);setInterval(loadTransactions,300000);loadPlayerScores();}catch(err){console.error(err);$('#dataStatus').textContent='Unable to load site files. Use GitHub Pages or a local server.'}}
 function setupBackToTop(){const b=$('#backToTop');if(!b)return;const update=()=>{b.hidden=window.scrollY<500};window.addEventListener('scroll',update,{passive:true});update();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))}
 setupBackToTop();
 init();

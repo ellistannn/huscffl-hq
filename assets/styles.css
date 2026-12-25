@@ -382,3 +382,11 @@
 
 /* v24.5.2 — Compact final-game icons; no effect on placement-game cards. */
 .bracket-final-emoji{display:inline-block;margin-right:5px;font-size:14px;line-height:1;vertical-align:-1px}
+
+/* v24.5.5 — center last-place final between the two opening-round games.
+   The seventh-place placement match sits below it, without connectors. */
+.bracket-tree-toilet{min-height:510px}
+.bracket-tree-toilet [data-bracket-round="2"] .bracket-tree-matches{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));align-items:stretch;justify-content:stretch;grid-template-columns:minmax(0,1fr);gap:0;width:100%}
+.bracket-tree-toilet [data-bracket-round="2"] .bracket-match-toilet-final{grid-row:2;align-self:center;width:100%;box-sizing:border-box}
+.bracket-tree-toilet [data-bracket-round="2"] .bracket-match:not(.bracket-match-toilet-final){grid-row:3;align-self:center;width:100%;box-sizing:border-box}
+.bracket-tree-toilet .bracket-connectors,.bracket-tree-title .bracket-connectors{stroke-linecap:round;stroke-linejoin:round}

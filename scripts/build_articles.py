@@ -436,6 +436,89 @@ def playoff_graphic(key):
 
 
 
+SEMI = json.loads((ROOT/'data/week15_recap_week16_semifinals.json').read_text(encoding='utf-8'))
+
+def semi_graphic(key):
+    """Self-contained responsive SVG: no external stylesheet or chart library."""
+    import math
+    t=SEMI['teams']; parts=key.split(':'); kind=parts[0]; a,b=(parts[1:] if len(parts)==3 else (None,None))
+    palette=['#245a91','#b64b65','#27826d','#bb8033']; esc=lambda x:html.escape(str(x),quote=True)
+    def frame(title,subtitle,h,body,desc):
+        return (f'<figure style="margin:24px 0;padding:0;max-width:100%;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 {h}" role="img" aria-label="{esc(title)}" style="display:block;width:100%;height:auto;background:#f8fafc;border:1px solid #dce4ee;border-radius:12px;font-family:Arial,sans-serif;overflow:hidden;"><title>{esc(title)}</title><desc>{esc(desc)}</desc><rect width="680" height="{h}" fill="#f8fafc" rx="12"/><text x="22" y="30" fill="#172942" font-size="20" font-weight="700">{esc(title)}</text><text x="22" y="52" fill="#53647a" font-size="13">{esc(subtitle)}</text>{body}<text x="22" y="{h-12}" fill="#65748a" font-size="11" letter-spacing="1">HUSCFFL  /  2026 SEASON  /  WEEK 15</text></svg></figure>')
+    def label(x,y,s,sz=13,fill='#24364d',anchor='start',weight=400):
+        return f'<text x="{x}" y="{y}" font-size="{sz}" fill="{fill}" text-anchor="{anchor}" font-weight="{weight}">{esc(s)}</text>'
+    def bars(title,subtitle,rows,limit=None):
+        # Rows: label, value, color. Leave enough room for names, even on narrow layouts.
+        mx=limit or max(1,max(v for _,v,_ in rows))*1.08; h=90+len(rows)*47; out=[]
+        for i,(n,v,c) in enumerate(rows):
+            y=75+i*47; width=max(0,636*v/mx)
+            out += [label(22,y,n,15,weight=600),label(658,y,f'{v:.2f}',15,anchor='end',weight=700),f'<rect x="22" y="{y+8}" width="636" height="11" rx="5" fill="#e5ebf1"/>',f'<rect x="22" y="{y+8}" width="{min(636,width):.2f}" height="11" rx="5" fill="{c}"/>']
+        return frame(title,subtitle,h,''.join(out),'; '.join(f'{n}: {v:.2f}' for n,v,_ in rows))
+    def grouped(title,subtitle,categories,series):
+        # Rows grouped by category; bars share a zero baseline.
+        mx=max(1,max(v for _,vals,_ in series for v in vals))*1.08; h=111+len(categories)*(29+28*len(series));out=[]
+        for j,(n,_,c) in enumerate(series):
+            x=22+j*325;out.extend([f'<rect x="{x}" y="68" width="12" height="12" rx="2" fill="{c}"/>',label(x+19,79,n,14,weight=600)])
+        for i,cat in enumerate(categories):
+            y=103+i*(29+28*len(series));out.append(label(22,y,cat,14,weight=700))
+            for j,(_,vals,c) in enumerate(series):
+                v=vals[i];yy=y+9+j*28;w=max(0,570*v/mx);out.extend([f'<rect x="22" y="{yy}" width="570" height="17" rx="4" fill="#e5ebf1"/>',f'<rect x="22" y="{yy}" width="{w:.2f}" height="17" rx="4" fill="{c}"/>',label(658,yy+14,f'{v:.2f}',14,anchor='end',weight=700)])
+        return frame(title,subtitle,h,''.join(out),'; '.join(f'{cat}: '+', '.join(f'{n} {vals[i]:.2f}' for n,vals,c in series) for i,cat in enumerate(categories)))
+    if a:
+        A,B=t[a],t[b]; names=[A['name'],B['name']]
+        if kind=='form':
+            h=350;out=[]; lo=0;hi=math.ceil(max(A['history']+B['history'])/50)*50; xx=lambda i:45+i*(605/14);yy=lambda v:270-v/hi*178
+            for v in range(0,hi+1,100):
+                y=yy(v);out.extend([f'<line x1="45" y1="{y}" x2="650" y2="{y}" stroke="#dbe3ed"/>',label(39,y+4,v,11,anchor='end')])
+            for j,X in enumerate([A,B]):
+                c=palette[j];out.extend([f'<circle cx="{24+j*325}" cy="72" r="5" fill="{c}"/>',label(36+j*325,77,X['name'],14,weight=700),f'<polyline points="'+ ' '.join(f'{xx(i)},{yy(v):.1f}' for i,v in enumerate(X['history']))+f'" stroke="{c}" stroke-width="3" fill="none" stroke-linejoin="round"/>'])
+                for i,v in enumerate(X['history']):out.append(f'<circle cx="{xx(i)}" cy="{yy(v):.1f}" r="3.5" fill="{c}"><title>Week {i+1}: {v:.2f}</title></circle>')
+            for i in range(15):out.append(label(xx(i),289,i+1,12,anchor='middle'))
+            out.append(label(347,312,'NFL week',13,anchor='middle'))
+            return frame('The season in 15 weeks','Weekly fantasy points • no marker for a bye',h,''.join(out),'; '.join(X['name']+': '+', '.join(str(v) for v in X['history']) for X in [A,B]))
+        if kind=='slots':
+            cats=list(A['slot_totals']); return grouped('The positional battle','Week 15 actual points by starting roster slot',cats,[(X['short'],[X['slot_totals'][c] for c in cats],palette[i]) for i,X in enumerate([A,B])])
+        if kind=='efficiency':return grouped('Actual vs. available ceiling','Calculated optimal lineup is a hindsight benchmark',['Actual score','Optimal score','Unrealized points'],[(X['name'],[X['score'],X['optimal'],X['optimal']-X['score']],palette[i]) for i,X in enumerate([A,B])])
+        if kind=='players':return bars('Six standout starters','Week 15 individual fantasy points',[(p['name']+' · '+X['short'],p['points'],palette[i]) for i,X in enumerate([A,B]) for p in X['top_players']])
+        if kind=='recent':return grouped('Current form and season baseline',f'Most recent game: {A["short"]} W{A["last_week"]}, {B["short"]} W{B["last_week"]}',['Regular-season average','Last three played games','Most recent game'],[(X['name'],[X['regular_avg'],X['recent_avg'],X['score']],palette[i]) for i,X in enumerate([A,B])])
+        if kind=='windows':return grouped('When the points could arrive','Week 15 points grouped by Week 15 NFL kickoff window',[v['label'] for v in A['windows']],[(X['name'],[v['points'] for v in X['windows']],palette[i]) for i,X in enumerate([A,B])])
+        if kind=='bye':return bars('Production to replace','Week 15 starters on NFL byes • not projected lost points',[(X['name']+f' ({len(X["bye_players"])} starters)',X['bye_points'],palette[i]) for i,X in enumerate([A,B])])
+        if kind=='distribution':
+            # Simple frequency histogram with four fixed score bands.
+            cats=['Below 200','200–239.99','240–269.99','270+']; bounds=[(0,200),(200,240),(240,270),(270,float('inf'))]
+            return grouped('How often do they hit their ceiling?','Number of games in each scoring band • completed matchups through Week 15',cats,[(X['name'],[sum(l<=v<u for v in X['history']) for l,u in bounds],palette[i]) for i,X in enumerate([A,B])])
+    if kind=='league-units':
+        order=sorted((X for X in t.values() if X['last_week']==15),key=lambda X:-X['score']);return grouped('Offense and defense across the league','Latest played game starter points',[X['name'] for X in order],[('Offense',[X['offense'] for X in order],palette[0]),('IDP defense',[X['defense'] for X in order],palette[2])])
+    if kind=='league-luck':
+        order=sorted(t.values(),key=lambda X:-X['wins']);return grouped('Actual wins vs. all-play expected wins','Through Week 15 • expected wins are schedule-neutral',[X['name'] for X in order],[('Actual wins',[X['wins'] for X in order],palette[0]),('Expected wins',[X['expected_wins'] for X in order],palette[3])])
+    if kind=='league-efficiency':return bars('How much of the ceiling was realized?','Week 15 lineup efficiency • percent',[(X['name'],X['efficiency'],palette[2] if X['efficiency']>=85 else palette[0]) for X in sorted(t.values(),key=lambda X:-X['efficiency'])],100)
+    if kind=='league-form':
+        order=sorted(t.values(),key=lambda X:-X['season_avg']);return grouped('Full season vs. recent form','Average points • last three completed games',[X['name'] for X in order],[('Season average',[X['season_avg'] for X in order],palette[0]),('Last three',[X['recent_avg'] for X in order],palette[1])])
+    if kind=='league-bubble':return bars('The points-for tiebreaker','Official snapshot • three teams, two playoff places',[(t[k]['name']+' · '+t[k]['record'],t[k]['pf'],palette[i]) for i,k in enumerate(['hou-you-like-that','lalalala','utah-yetis'])])
+    if kind=='league-byes':return bars('The bye-week exposure ranking','Week 15 points from starters whose NFL teams are on bye',[(X['name']+f' ({len(X["bye_players"])} starters)',X['bye_points'],palette[1] if X['bye_points']>=50 else palette[0]) for X in sorted(t.values(),key=lambda X:-X['bye_points'])])
+    if kind=='units' and a:
+        return grouped('Offense vs. IDP defense',f'{A["short"]} W{A["last_week"]} and {B["short"]} W{B["last_week"]} starter points',['Offense','Defense'],[(X['name'],[X['offense'],X['defense']],palette[i]) for i,X in enumerate([A,B])])
+    if kind=='holiday' and a:
+        cats=['Christmas Eve','Christmas Day','Saturday','Sunday','Monday']
+        return grouped('The holiday scoring watch','Last played lineup points, grouped by upcoming NFL game day',cats,[(X['short'],[X['days'].get(c,0) for c in cats],palette[i]) for i,X in enumerate([A,B])])
+    if kind=='semifinal-field':
+        order=['new-york-noodles','seattle-supersonics','njz-bunniez','hou-you-like-that']
+        return grouped('The final four','Regular-season average and last three completed games',[t[k]['name'] for k in order],[('Regular season',[t[k]['regular_avg'] for k in order],palette[0]),('Last three',[t[k]['recent_avg'] for k in order],palette[1])])
+    if kind=='league-scoring':
+        return bars('Week 15 scoring leaders','Eight teams played • bye teams excluded',[(X['name'],X['score'],palette[0]) for X in sorted((X for X in t.values() if X['last_week']==15),key=lambda X:-X['score'])])
+    if kind in ('top-offense','top-defense'):
+        field='offense' if kind=='top-offense' else 'defense'
+        return bars('Top three '+('offenses' if field=='offense' else 'IDP defenses'),'Week 15 starter points',[(X['name'],X[field],palette[0] if field=='offense' else palette[2]) for X in sorted((X for X in t.values() if X['last_week']==15),key=lambda X:-X[field])[:3]])
+    if kind=='playoff-field':
+        order=['new-york-noodles','njz-bunniez','good-things-we-okc','lalalala','seattle-supersonics','hou-you-like-that']
+        return bars('The six playoff seeds','Regular-season points per game • seed order',[(f'{i+1}. '+t[k]['name']+' ('+t[k]['record']+')',t[k]['season_avg'],palette[2] if i<2 else palette[0]) for i,k in enumerate(order)])
+    if kind=='league-maxpf':
+        return bars('Max PF: the season’s available scoring','Official regular-season snapshot • all ten franchises',[(X['name'],X['max_pf'],palette[0]) for X in sorted(t.values(),key=lambda X:-X['max_pf'])])
+    raise ValueError('Unknown semifinal graphic '+key)
+
+
+
+
 def markdown_to_html(text):
     out, paragraph, list_items = [], [], []
     def flush():
@@ -482,6 +565,8 @@ def markdown_to_html(text):
                 graph.append(f'<div class="wk9-chart-row"><span class="wk9-chart-name">{html.escape(name)}</span><span class="wk9-chart-track"><span class="wk9-chart-fill" style="width:{width:.2f}%"></span></span><strong class="wk9-chart-value">{value:.2f}</strong></div>')
             graph.append('</div>')
             out.append(''.join(graph))
+        elif line.startswith('{{semi-graphic:') and line.endswith('}}'):
+            flush();out.append(semi_graphic(line[len('{{semi-graphic:'):-2]))
         elif line.startswith('{{playoff-graphic:') and line.endswith('}}'):
             flush();out.append(playoff_graphic(line[len('{{playoff-graphic:'):-2]))
         elif line.startswith('{{finale-graphic:') and line.endswith('}}'):

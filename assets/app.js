@@ -10,7 +10,7 @@ const postseasonLive={status:'loading',brackets:{championship:[],toilet:[]},week
 const standingsSort={home:{key:'rank',direction:'asc'},full:{key:'rank',direction:'asc'}};
 const seasonWeeks = season => Number(state.config?.seasonWeeks?.[String(season)] || (String(season)==='2025'?16:17));
 const api = async endpoint => {const res=await fetch(`https://api.sleeper.app/v1/league/${state.config.leagueId}/${endpoint}`);if(!res.ok)throw Error(`Sleeper ${endpoint}: ${res.status}`);return res.json()};
-function urlState(){const p=new URLSearchParams(location.search);state.team=state.config.teams.some(t=>t.id===p.get('team'))?p.get('team'):'all';const s=p.get('season');state.coverageSeason=(s&&state.config.leagueIds?.[s])?s:String(state.config.season);const w=p.get('week');state.week=w&&/^\d{1,2}$/.test(w)?w:'all';state.view=['home','archive','teams','standings','transactions','constitution','scoring','players'].includes(p.get('view'))?p.get('view'):'home';state.article=p.get('article')||null;if(state.article)state.view='article';if(!['teams','archive','home','article'].includes(state.view))state.team='all';if(state.view==='transactions'&&state.config.teams.some(t=>t.id===p.get('transactionTeam')))state.transactionTeam=p.get('transactionTeam');}
+function urlState(){const p=new URLSearchParams(location.search);state.team=state.config.teams.some(t=>t.id===p.get('team'))?p.get('team'):'all';const s=p.get('season');state.coverageSeason=(s&&state.config.leagueIds?.[s])?s:String(state.config.season);const w=p.get('week');state.week=w&&/^\d{1,2}$/.test(w)?w:'all';state.view=['home','archive','teams','standings','playoffs','transactions','constitution','scoring','players'].includes(p.get('view'))?p.get('view'):'home';state.article=p.get('article')||null;if(state.article)state.view='article';if(!['teams','archive','home','article'].includes(state.view))state.team='all';if(state.view==='transactions'&&state.config.teams.some(t=>t.id===p.get('transactionTeam')))state.transactionTeam=p.get('transactionTeam');}
 function setUrl(){const p=new URLSearchParams();if(['teams','archive','home'].includes(state.view)&&state.team!=='all')p.set('team',state.team);if(state.view==='transactions'&&state.transactionTeam!=='all')p.set('transactionTeam',state.transactionTeam);if(state.coverageSeason!==String(state.config.season))p.set('season',state.coverageSeason);if(state.week!=='all')p.set('week',state.week);if(state.view!=='home'&&state.view!=='article')p.set('view',state.view);if(state.article)p.set('article',state.article);history.pushState({},'',`${location.pathname}${p.toString()?'?'+p:''}`);}
 function change(){setUrl();render()}
 function pageTop(){window.scrollTo({top:0,behavior:'instant'})}
@@ -455,7 +455,7 @@ function renderArticle(){const el=$('#articleBody');const a=state.stories.find(s
 
 
 /* v24.4 Postseason brackets: read-only Sleeper API; no modifications to editorial stories or statistics. */
-const POSTSEASON_ROUNDS=[15,16,17];
+const POSTSEASON_ROUNDS=[15,16,17]; // Championship W15–17, inverted Toilet Bowl W15–16
 function bracketRosterTeam(rid){
  const n=Number(rid);
  if(!Number.isInteger(n)||n<=0)return null;
@@ -512,7 +512,7 @@ function bracketSideMarkup(rid,score,advanced,kind){
 }
 function bracketMatchMarkup(item,kind){
  const match=bracketScorecard(item,kind);
- return `<article class="bracket-match" aria-label="Week ${match.week} matchup">${bracketSideMarkup(match.sides[0],match.scores[0],match.advanced,kind)}${bracketSideMarkup(match.sides[1],match.scores[1],match.advanced,kind)}<div class="bracket-match-caption">${match.confirmed?(kind==='toilet'?'Lower scorer advances':'Winner advances'):'Matchup pending'} · W${match.week}</div></article>`;
+ return `<article class="bracket-match" data-match-id="${safe(item.m)}" data-round="${bracketRound(item)}" aria-label="Week ${match.week} matchup">${bracketSideMarkup(match.sides[0],match.scores[0],match.advanced,kind)}${bracketSideMarkup(match.sides[1],match.scores[1],match.advanced,kind)}<div class="bracket-match-caption">${match.confirmed?(kind==='toilet'?'Lower scorer advances':'Winner advances'):'Matchup pending'} · W${match.week}</div></article>`;
 }
 function bracketPreview(kind){
  const seeds=bracketSeeds().filter(x=>kind==='championship'?x.seed<=6:x.seed>=7);
@@ -520,29 +520,105 @@ function bracketPreview(kind){
  return `<p class="muted">Awaiting published postseason pairings. Current league standings are shown as a provisional seeding preview; seeds may change until the regular season is final.</p><div class="bracket-seed-preview">${seeds.map(s=>`<div>${teamLogoMarkup(s.id,teamName(s.id),'bracket-team-logo')}<strong>#${s.seed}</strong><span>${safe(teamName(s.id))}</span>${kind==='championship'&&s.seed<=2?'<small>First-round bye if seed holds</small>':''}</div>`).join('')}</div>`;
 }
 function bracketCompetitionMarkup(kind,compact=false){
- const title=kind==='championship'?'Championship Playoffs':'Toilet Bowl';
- const note=kind==='championship'?'Six teams · Seeds 1–2 receive first-round byes':'Four teams · Lower scorer progresses toward last place';
- const data=postseasonLive.brackets[kind];
- const hasRounds=data.length>0;
+ const championship=kind==='championship';
+ const title=championship?'Championship Playoffs':'Toilet Bowl';
+ const note=championship?'Six teams · Weeks 15–17 · Top two seeds earn opening-round byes':'Four teams · Weeks 15–16 · Lower scorer advances toward last place';
+ // The Sleeper losers_bracket may contain placement matchups beyond the Toilet Bowl final;
+ // HUSCFFL's Toilet Bowl is two rounds only, ending in Week 16.
+ const data=(postseasonLive.brackets[kind]||[]).filter(m=>bracketRound(m)>=1&&bracketRound(m)<=(championship?3:2));
  let content='';
- if(postseasonLive.status==='loading') content='<p class="muted">Checking Sleeper postseason brackets…</p>';
- else if(!hasRounds)content=bracketPreview(kind);
+ if(postseasonLive.status==='loading')content='<p class="muted">Checking Sleeper postseason brackets…</p>';
+ else if(!data.length)content=bracketPreview(kind);
  else {
-  const rounds=[1,2,3].map(r=>data.filter(m=>bracketRound(m)===r));
-  const visible=compact?rounds.filter(x=>x.length).slice(0,2):rounds;
-  content=`<div class="bracket-rounds" role="group" aria-label="${safe(title)} rounds">${visible.map((matches,i)=>`<div class="bracket-round"><div class="bracket-round-heading"><strong>Week ${14+Number(matches[0]?.r||i+1)}</strong><small>${kind==='championship'?['Wild Card','Semifinals','Championship'][Number(matches[0]?.r||i+1)-1]||'Playoffs':['Opening Round','Next Round','Last-Place Final'][Number(matches[0]?.r||i+1)-1]||'Toilet Bowl'}</small></div>${matches.length?matches.map(m=>bracketMatchMarkup(m,kind)).join(''):'<div class="bracket-awaiting">Awaiting bracket matchups</div>'}</div>`).join('')}</div>`;
+  const roundCount=championship?3:2;
+  const headings=championship?['Wild Card','Semifinals','Championship']:['Opening Round','Last-Place Final'];
+  const roundColumns=Array.from({length:roundCount},(_,index)=>{
+    const r=index+1;
+    const matches=data.filter(m=>bracketRound(m)===r);
+    const cards=matches.length?matches.map(m=>bracketMatchMarkup(m,kind)).join(''):'<div class="bracket-awaiting">Awaiting bracket matchups</div>';
+    return `<div class="bracket-tree-column" data-bracket-round="${r}"><div class="bracket-round-heading"><strong>Week ${14+r}</strong><small>${headings[index]}</small></div><div class="bracket-tree-matches">${cards}</div></div>`;
+  }).join('');
+  content=`<div class="bracket-tree-scroll" role="region" tabindex="0" aria-label="${safe(title)} tournament tree; scroll horizontally on smaller screens"><div class="bracket-tree bracket-tree-${kind}" data-bracket-kind="${kind}"><svg class="bracket-connectors" aria-hidden="true"></svg>${roundColumns}</div></div>`;
  }
- const final=kind==='championship'?data.find(x=>bracketRound(x)===3&&Number(x.w)>0):data.find(x=>bracketRound(x)===3&&Number(x.l)>0);
- const result=final?bracketRosterTeam(kind==='championship'?Number(final.w):Number(final.l)):null;
- const banner=result&&!compact?`<div class="bracket-final-result">${kind==='championship'?'League Champion':'Last-Place Finisher'}: ${teamLogoMarkup(result,teamName(result),'bracket-team-logo')}<strong>${safe(teamName(result))}</strong></div>`:'';
- return `<section class="postseason-competition panel ${kind==='toilet'?'bracket-toilet':'bracket-title'}"><div class="bracket-competition-head"><div><div class="eyebrow">${kind==='championship'?'THE ROAD TO THE TITLE':'THE ROAD TO THE TOILET BOWL'}</div><h3>${title}</h3><p class="muted">${note}</p></div><span class="bracket-count">${kind==='championship'?'6 TEAMS':'4 TEAMS'}</span></div>${content}${banner}</section>`;
+ // Sleeper recorded advancement is authoritative; do not infer the final if the outcome is pending.
+ const finalRound=championship?3:2;
+ const final=data.find(x=>bracketRound(x)===finalRound&&Number(championship?x.w:x.l)>0);
+ const rosterId=final?Number(championship?final.w:final.l):null;
+ const result=rosterId?bracketRosterTeam(rosterId):null;
+ const banner=result&&!compact?`<div class="bracket-final-result">${championship?'League Champion':'Last-Place Finisher'}: ${teamLogoMarkup(result,teamName(result),'bracket-team-logo')}<strong>${safe(teamName(result))}</strong></div>`:'';
+ return `<section class="postseason-competition panel ${championship?'bracket-title':'bracket-toilet'}"><div class="bracket-competition-head"><div><div class="eyebrow">${championship?'THE ROAD TO THE TITLE':'THE ROAD TO THE TOILET BOWL'}</div><h3>${title}</h3><p class="muted">${note}</p></div><span class="bracket-count">${championship?'6 TEAMS':'4 TEAMS'}</span></div>${content}${banner}</section>`;
+}
+function postseasonHomeSummary(kind){
+ const championship=kind==='championship',label=championship?'Championship Playoffs':'Toilet Bowl';
+ const max=championship?3:2;
+ const data=(postseasonLive.brackets[kind]||[]).filter(m=>bracketRound(m)>=1&&bracketRound(m)<=max);
+ const latest=data.length?Math.max(...data.map(bracketRound)):null;
+ const matches=latest?data.filter(x=>bracketRound(x)===latest):[];
+ const seeding=bracketSeeds().filter(x=>championship?x.seed<=6:x.seed>=7);
+ const body=postseasonLive.status==='loading'?'<p class="muted">Loading Sleeper bracket…</p>':matches.length
+   ?`<div class="postseason-home-matches">${matches.slice(0,2).map(m=>bracketMatchMarkup(m,kind)).join('')}</div>`
+   :`<p class="muted">${seeding.length?seeding.map(s=>'#'+s.seed+' '+safe(teamName(s.id))).join(' · '):'Waiting for official playoff seeding.'}</p>`;
+ return `<section class="postseason-home-summary ${championship?'postseason-home-championship':'postseason-home-toilet'}"><div class="eyebrow">${championship?'WEEKS 15–17':'WEEKS 15–16'}</div><h4>${label}</h4>${body}</section>`;
+}
+let bracketResizeQueued=false;
+window.addEventListener('resize',()=>{if(bracketResizeQueued)return;bracketResizeQueued=true;requestAnimationFrame(()=>{bracketResizeQueued=false;drawBracketConnectors()})});
+function drawBracketConnectors(){
+ // Draw source-to-destination paths using Sleeper's documented w/l match references.
+ // Where there is no source reference, do not claim a specific matchup advanced.
+ $$('.bracket-tree').forEach(tree=>{
+  const svg=tree.querySelector('.bracket-connectors');if(!svg)return;
+  const kind=tree.dataset.bracketKind;
+  const data=(postseasonLive.brackets[kind]||[]).filter(m=>bracketRound(m)<= (kind==='toilet'?2:3));
+  const nodes=new Map([...tree.querySelectorAll('.bracket-match[data-match-id]')].map(el=>[Number(el.dataset.matchId),el]));
+  const bounds=tree.getBoundingClientRect();
+  const width=tree.scrollWidth,height=tree.scrollHeight;
+  svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+  svg.setAttribute('width',width);svg.setAttribute('height',height);
+  const paths=[];
+  const center=(el,side)=>{const r=el.getBoundingClientRect();return {x:(side==='out'?r.right:r.left)-bounds.left,y:r.top+r.height/2-bounds.top}};
+  for(const m of data){
+   const target=nodes.get(Number(m.m));if(!target)continue;
+   const refs=[m.t1_from,m.t2_from].filter(x=>x&&typeof x==='object');
+   for(const ref of refs){const key=Object.keys(ref).find(k=>k==='w'||k==='l');if(!key)continue;
+    const source=nodes.get(Number(ref[key]));if(!source)continue;
+    const a=center(source,'out'),b=center(target,'in');if(b.x<=a.x)continue;
+    const mid=(a.x+b.x)/2;
+    paths.push(`<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} H ${mid.toFixed(1)} V ${b.y.toFixed(1)} H ${b.x.toFixed(1)}" />`);
+   }
+   // Also connect a completed preceding matchup when Sleeper explicitly records
+   // its advancing roster on the next-round card (without t1_from/t2_from).
+   if(!refs.length){
+    const prior=data.filter(p=>bracketRound(p)===bracketRound(m)-1);
+    for(const previous of prior){
+     const winnerId=Number(kind==='toilet'?previous.l:previous.w);
+     if(!winnerId||![Number(m.t1),Number(m.t2)].includes(winnerId))continue;
+     const source=nodes.get(Number(previous.m));if(!source)continue;
+     const a=center(source,'out'),b=center(target,'in');if(b.x<=a.x)continue;
+     const mid=(a.x+b.x)/2;
+     paths.push(`<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} H ${mid.toFixed(1)} V ${b.y.toFixed(1)} H ${b.x.toFixed(1)}" />`);
+    }
+   }
+  }
+  // When a sole final consumes both preceding matches but Sleeper omits refs,
+  // the two-to-one shape is inherently known; connect the preceding match cards.
+  if(!paths.length){
+   const last=kind==='toilet'?2:3;
+   const prior=tree.querySelectorAll(`[data-bracket-round="${last-1}"] .bracket-match`);
+   const finals=tree.querySelectorAll(`[data-bracket-round="${last}"] .bracket-match`);
+   if(prior.length===2&&finals.length===1){for(const source of prior){const a=center(source,'out'),b=center(finals[0],'in');const mid=(a.x+b.x)/2;paths.push(`<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} H ${mid.toFixed(1)} V ${b.y.toFixed(1)} H ${b.x.toFixed(1)}" />`);}}
+  }
+  svg.innerHTML=paths.join('');
+ });
 }
 function renderPostseasonBrackets(){
- const full=$('#standingsPostseason'),home=$('#homePostseason');
- if(full)full.innerHTML=bracketCompetitionMarkup('championship')+bracketCompetitionMarkup('toilet')+`<p class="postseason-source muted">Live source: Sleeper playoff brackets and weekly matchup scores (Weeks 15–17). ${postseasonLive.lastChecked?'Last checked '+safe(new Date(postseasonLive.lastChecked).toLocaleString())+'. ':''}Standings preview is provisional; no artificial matchup scores or advancing teams are generated.${postseasonLive.errors.length?' Some postseason data was unavailable; refresh to retry.':''} <button type="button" id="refreshPostseason" class="text-button">Refresh brackets ↻</button></p>`;
- if(home)home.innerHTML='<div class="postseason-home-grid">'+bracketCompetitionMarkup('championship',true)+bracketCompetitionMarkup('toilet',true)+'</div>';
- const btn=$('#refreshPostseason');if(btn)btn.onclick=()=>loadPostseasonBrackets(true);
- const open=$('#homeBracketLink');if(open)open.onclick=()=>{state.view='standings';change();setTimeout(()=>$('#standingsPostseasonPanel')?.scrollIntoView({behavior:'smooth',block:'start'}),0)};
+ const full=$('#playoffsPostseason'),home=$('#homePostseason');
+ if(full)full.innerHTML=bracketCompetitionMarkup('championship')+bracketCompetitionMarkup('toilet')+`<p class="postseason-source muted">Sleeper postseason brackets and matchup scores · Championship Weeks 15–17 · Toilet Bowl Weeks 15–16. ${postseasonLive.lastChecked?'Last checked '+safe(new Date(postseasonLive.lastChecked).toLocaleString())+'. ':''} Unresolved participants and scores are not invented.${postseasonLive.errors.length?' Some Sleeper data could not be fetched; refresh to retry.':''} <button type="button" id="refreshPostseason" class="text-button">Refresh brackets ↻</button></p>`;
+ if(home)home.innerHTML='<div class="postseason-home-grid">'+postseasonHomeSummary('championship')+postseasonHomeSummary('toilet')+'</div>';
+ const refresh=$('#refreshPostseason'),refreshTop=$('#playoffsRefreshTop');
+ if(refresh)refresh.onclick=()=>loadPostseasonBrackets(true);
+ if(refreshTop)refreshTop.onclick=()=>loadPostseasonBrackets(true);
+ const open=$('#homeBracketLink');if(open)open.onclick=()=>{state.view='playoffs';change();pageTop()};
+ if(full&&!full.closest('[hidden]'))drawBracketConnectors();
 }
 async function loadPostseasonBrackets(force=false){
  if(!state.config||postseasonLive.refreshing)return;

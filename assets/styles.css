@@ -379,3 +379,6 @@
 }
 .bracket-match-championship-final .bracket-match-caption{color:#775b11;background:#fff8e5;font-weight:700}
 .bracket-match-toilet-final .bracket-match-caption{color:#704626;background:#f9f0e8;font-weight:700}
+
+/* v24.5.2 — Compact final-game icons; no effect on placement-game cards. */
+.bracket-final-emoji{display:inline-block;margin-right:5px;font-size:14px;line-height:1;vertical-align:-1px}

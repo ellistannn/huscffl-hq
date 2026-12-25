@@ -510,11 +510,22 @@ function bracketSideMarkup(rid,score,advanced,kind){
  const active=!!(rid&&rid===advanced);
  return `<div class="bracket-side ${active?'bracket-side-advances':''} ${rid?'':'bracket-side-pending'}">${tid?teamLogoMarkup(tid,name,'bracket-team-logo'):'<span class="bracket-logo-placeholder" aria-hidden="true">?</span>'}<span class="bracket-team-name">${seed?'<small class="bracket-seed">#'+seed+'</small> ':''}${safe(name)}</span><strong class="bracket-score">${score!==null?fmt(score):'—'}</strong>${active?'<span class="bracket-advance" title="Advanced">✓</span>':''}</div>`;
 }
+// Sleeper's `p` identifies the placement decided by a matchup. A final round can
+// contain consolation games: championship p=1 vs third-place p=3, and in the
+// four-franchise losers bracket seventh-place p=1 vs last-place p=3.
+// Never infer a title game solely from the round number.
+function bracketIsTitleFinal(item,kind){
+ const round=bracketRound(item),placement=Number(item?.p);
+ return kind==='toilet'
+   ? round===2&&(placement===3||placement===9)
+   : round===3&&placement===1;
+}
 function bracketMatchMarkup(item,kind){
  const match=bracketScorecard(item,kind);
- const isFinal=bracketRound(item)===(kind==='toilet'?2:3);
+ const isFinal=bracketIsTitleFinal(item,kind);
  const finalClass=isFinal?(kind==='toilet'?' bracket-match-toilet-final':' bracket-match-championship-final'):'';
- return `<article class="bracket-match${finalClass}" data-match-id="${safe(item.m)}" data-round="${bracketRound(item)}" aria-label="Week ${match.week} matchup${isFinal?(kind==='toilet'?' · Toilet Bowl Final':' · HUSCFFL Bowl Championship'):''}">${bracketSideMarkup(match.sides[0],match.scores[0],match.advanced,kind)}${bracketSideMarkup(match.sides[1],match.scores[1],match.advanced,kind)}<div class="bracket-match-caption">${match.confirmed?(kind==='toilet'?'Lower scorer advances':'Winner advances'):'Matchup pending'} · W${match.week}</div></article>`;
+ const finalEmoji=isFinal?(kind==='toilet'?'<span class="bracket-final-emoji" role="img" aria-label="Toilet Bowl final">💩</span>':'<span class="bracket-final-emoji" role="img" aria-label="Championship trophy">🏆</span>'):'';
+ return `<article class="bracket-match${finalClass}" data-match-id="${safe(item.m)}" data-round="${bracketRound(item)}" aria-label="Week ${match.week} matchup${isFinal?(kind==='toilet'?' · Toilet Bowl Final':' · HUSCFFL Bowl Championship'):''}">${bracketSideMarkup(match.sides[0],match.scores[0],match.advanced,kind)}${bracketSideMarkup(match.sides[1],match.scores[1],match.advanced,kind)}<div class="bracket-match-caption">${finalEmoji}${match.confirmed?(kind==='toilet'?'Lower scorer advances':'Winner advances'):'Matchup pending'} · W${match.week}</div></article>`;
 }
 function bracketPreview(kind){
  const seeds=bracketSeeds().filter(x=>kind==='championship'?x.seed<=6:x.seed>=7);
@@ -544,10 +555,10 @@ function bracketCompetitionMarkup(kind,compact=false){
  }
  // Sleeper recorded advancement is authoritative; do not infer the final if the outcome is pending.
  const finalRound=championship?3:2;
- const final=data.find(x=>bracketRound(x)===finalRound&&Number(championship?x.w:x.l)>0);
+ const final=data.find(x=>bracketIsTitleFinal(x,kind)&&Number(championship?x.w:x.l)>0);
  const rosterId=final?Number(championship?final.w:final.l):null;
  const result=rosterId?bracketRosterTeam(rosterId):null;
- const banner=result&&!compact?`<div class="bracket-final-result">${championship?'League Champion':'Last-Place Finisher'}: ${teamLogoMarkup(result,teamName(result),'bracket-team-logo')}<strong>${safe(teamName(result))}</strong></div>`:'';
+ const banner=result&&!compact?`<div class="bracket-final-result"><span role="img" aria-label="${championship?'Championship trophy':'Toilet Bowl'}">${championship?'🏆':'💩'}</span> ${championship?'League Champion':'Last-Place Finisher'}: ${teamLogoMarkup(result,teamName(result),'bracket-team-logo')}<strong>${safe(teamName(result))}</strong></div>`:'';
  return `<section class="postseason-competition panel ${championship?'bracket-title':'bracket-toilet'}"><div class="bracket-competition-head"><div><div class="eyebrow">${championship?'THE ROAD TO THE TITLE':'THE ROAD TO THE TOILET BOWL'}</div><h3>${title}</h3><p class="muted">${note}</p></div><span class="bracket-count">${championship?'6 TEAMS':'4 TEAMS'}</span></div>${content}${banner}</section>`;
 }
 function postseasonHomeSummary(kind){

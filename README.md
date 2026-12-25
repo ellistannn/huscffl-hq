@@ -104,3 +104,19 @@ The playoff (1–6) and Toilet Bowl (7–10) zones now shade entire standings ro
 ### Minimal GitHub deployment from v24.5
 
 Use `HUSCFFL-v24.5.1-Upgrade-Only.zip` to replace **only** `index.html`, `assets/app.js`, `assets/styles.css`, and `README.md`. The cache query version changes to `?v=24.5.1`. Do not overwrite `articles/`, `data/stories.json`, `data/rank-history.json`, player-stat files, Constitution or workflows from an older full-site archive.
+
+
+## v24.5.2 — Correct title-game highlighting
+
+**Base:** v24.5.1. **Scope:** Bracket match selection and final-game display.
+
+- Uses Sleeper's placement field (`p`) and tournament round to distinguish the true championship from same-round placement games. **Gold** applies only to the championship (Week 17, `p: 1`), not the third-place match (`p: 3`).
+- **Brown** applies only to the inverted Toilet Bowl last-place final (Week 16, losers-bracket placement `p: 3`, or absolute ninth/tenth placement `p: 9`), not the seventh-place match (`p: 1`).
+- Corrects the result banner to select the placement-final matchup rather than any game from the last round. Other matchup borders remain neutral.
+- Adds a small **🏆 trophy** icon inside the actual HUSCFFL Bowl matchup and its champion result, and a **💩 icon** inside the actual Toilet Bowl final and its confirmed last-place result. No emojis appear on third-place or seventh-place cards.
+- If Sleeper omits placement metadata, this update intentionally does **not** guess which card is the championship; colored outlines and title result stay absent until identified.
+- Retains existing bracket scores, advancement, standings, historical ranks, connected match paths, article recaps/previews, Constitution and workflows.
+
+### Deployment from v24.5.1
+
+Use **HUSCFFL-v24.5.2-Upgrade-Only.zip** and replace only `index.html`, `assets/app.js`, `assets/styles.css`, and `README.md`. Do not overwrite live article or generated data directories. Browser asset versions update to `?v=24.5.2` to load the new JavaScript.

@@ -137,3 +137,18 @@ Use **HUSCFFL-v24.5.2-Upgrade-Only.zip** and replace only `index.html`, `assets/
 Extract **HUSCFFL-v24.5.3-Upgrade-Only.zip** into the existing repository, replacing only `index.html`, `assets/app.js`, and `README.md`. The existing `assets/styles.css` is unchanged. Do not overwrite the live articles, `data/`, or workflows with the full archived website. Asset cache version: `?v=24.5.3`.
 
 **Validation note:** This update has been tested against representative bracket fixtures; live Sleeper responses were not accessible to the build environment.
+
+
+## v24.5.4 — Toilet Bowl connectors and inverted advancement correction
+
+**Base:** v24.5.3.
+
+- Fixes Week 15 Toilet Bowl checkmarks so a completed matchup highlights the **lower-scoring franchise**, not Sleeper's potentially conflicting losers-bracket `l` field. Uses verified pairing scores and a recorded decision; it does not declare a winner from partial live scores alone.
+- Simplifies the **connected Toilet Bowl bracket** into a clearly identifiable last-place path: each of the two Week 15 matches links once to the Week 16 Tyranny vs. Dalla Dalla final. The Week 16 Yetis vs. Daebak seventh-place game remains visible but is a **separate placement match**, avoiding four overlapping and misleading connector paths.
+- Uses a shared elbow column for consistent connected lines and recalculates their positions on resize and bracket refresh. Championship bracket connectors are preserved.
+- Labels the championship bracket’s **3rd-Place Match** (Week 17) and **5th-Place Match** (Week 16) explicitly, using Sleeper placement metadata; they remain ordinary unhighlighted matchup cards. The **7th-Place Match** label remains unchanged. Gold trophy and brown poop-final emphasis remain reserved for the correct finals.
+- Maintains latest Home week selection, matchup scores, seedings, playoffs navigation, historical rank data, all published recaps and previews, Constitution and GitHub Actions.
+
+### Deploying v24.5.4
+
+Use **HUSCFFL-v24.5.4-Upgrade-Only.zip**. Replace only `index.html`, `assets/app.js`, `README.md` and retain all existing live `articles/`, `data/stories.json`, `data/rank-history.json`, `data/player-stats-*.json` and `.github/workflows/` files. Cache version is `?v=24.5.4`.

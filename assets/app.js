@@ -495,9 +495,14 @@ function bracketScorecard(item,kind){
    // In the HUSCFFL Toilet Bowl the lower score advances toward the last-place final.
    // Only call an advancement when Sleeper has finalized a participant or scores are unequivocal.
    const lower=Number(item.l)||null;
-   advanced=lower&&sides.includes(lower)?lower:null;
-   if(!advanced&&sameMatch&&scores.every(v=>v!==null)&&scores[0]!==scores[1]&&(Number(item.w)||Number(item.l))){
+   const decided=!!(Number(item.w)>0||Number(item.l)>0);
+   // Sleeper may mark the high scorer as the 'loser' of a losers-bracket
+   // placement matchup. The HUSCFFL inverted Toilet Bowl advances the
+   // LOW scorer. Prioritize confirmed actual fantasy scores over w/l labels.
+   if(decided&&sameMatch&&scores.every(v=>v!==null)&&scores[0]!==scores[1]){
      advanced=scores[0]<scores[1]?sides[0]:sides[1];
+   }else{
+     advanced=lower&&sides.includes(lower)?lower:null;
    }
  }
  if(advanced&&!sides.includes(advanced))advanced=null;
@@ -548,9 +553,15 @@ function bracketMatchMarkup(item,kind){
  const isFinal=bracketIsTitleFinal(item,kind);
  const finalClass=isFinal?(kind==='toilet'?' bracket-match-toilet-final':' bracket-match-championship-final'):'';
  const finalEmoji=isFinal?(kind==='toilet'?'<span class="bracket-final-emoji" role="img" aria-label="Toilet Bowl final">💩</span>':'<span class="bracket-final-emoji" role="img" aria-label="Championship trophy">🏆</span>'):'';
- const isSeventh=kind==='toilet'&&bracketRound(item)===2&&!isFinal;
- const caption=isFinal?(kind==='toilet'?'Toilet Bowl Final':'HUSCFFL Bowl Championship'):isSeventh?'7th-Place Match':match.confirmed?(kind==='toilet'?'Lower scorer advances':'Winner advances'):'Matchup pending';
- return `<article class="bracket-match${finalClass}" data-match-id="${safe(item.m)}" data-round="${bracketRound(item)}" aria-label="Week ${match.week} matchup${isFinal?(kind==='toilet'?' · Toilet Bowl Final':' · HUSCFFL Bowl Championship'):isSeventh?' · 7th-Place Match':''}">${bracketSideMarkup(match.sides[0],match.scores[0],match.advanced,kind)}${bracketSideMarkup(match.sides[1],match.scores[1],match.advanced,kind)}<div class="bracket-match-caption">${finalEmoji}${caption} · W${match.week}</div></article>`;
+ const round=bracketRound(item),place=Number(item?.p);
+ const isSeventh=kind==='toilet'&&round===2&&!isFinal;
+ // Sleeper placement metadata identifies the consolation matches. These must
+ // never receive final-match styling, and absent metadata isn't guessed.
+ const isThird=kind==='championship'&&round===3&&place===3&&!isFinal;
+ const isFifth=kind==='championship'&&round===2&&place===5&&!isFinal;
+ const caption=isFinal?(kind==='toilet'?'Toilet Bowl Final':'HUSCFFL Bowl Championship'):isThird?'3rd-Place Match':isFifth?'5th-Place Match':isSeventh?'7th-Place Match':match.confirmed?(kind==='toilet'?'Lower scorer advances':'Winner advances'):'Matchup pending';
+ const placementName=isFinal?(kind==='toilet'?'Toilet Bowl Final':'HUSCFFL Bowl Championship'):isThird?'3rd-Place Match':isFifth?'5th-Place Match':isSeventh?'7th-Place Match':'';
+ return `<article class="bracket-match${finalClass}" data-match-id="${safe(item.m)}" data-round="${round}" aria-label="Week ${match.week} matchup${placementName?' · '+placementName:''}">${bracketSideMarkup(match.sides[0],match.scores[0],match.advanced,kind)}${bracketSideMarkup(match.sides[1],match.scores[1],match.advanced,kind)}<div class="bracket-match-caption">${finalEmoji}${caption} · W${match.week}</div></article>`;
 }
 function bracketPreview(kind){
  const seeds=bracketSeeds().filter(x=>kind==='championship'?x.seed<=6:x.seed>=7);
@@ -621,49 +632,71 @@ function postseasonHomeSummary(kind){
 let bracketResizeQueued=false;
 window.addEventListener('resize',()=>{if(bracketResizeQueued)return;bracketResizeQueued=true;requestAnimationFrame(()=>{bracketResizeQueued=false;drawBracketConnectors()})});
 function drawBracketConnectors(){
- // Draw source-to-destination paths using Sleeper's documented w/l match references.
- // Where there is no source reference, do not claim a specific matchup advanced.
+ // Draw only verified source-to-destination advancement. The inverted Toilet
+ // Bowl has a separate seventh-place placement match, not a second route to
+ // last place. Treat the two Week 15 LOWER scorers as the last-place path;
+ // never draw four overlapping lines from the two opener cards to both finals.
  $$('.bracket-tree').forEach(tree=>{
   const svg=tree.querySelector('.bracket-connectors');if(!svg)return;
   const kind=tree.dataset.bracketKind;
-  const data=(postseasonLive.brackets[kind]||[]).filter(m=>bracketRound(m)<= (kind==='toilet'?2:3));
+  const data=(postseasonLive.brackets[kind]||[]).filter(m=>bracketRound(m)<=(kind==='toilet'?2:3));
   const nodes=new Map([...tree.querySelectorAll('.bracket-match[data-match-id]')].map(el=>[Number(el.dataset.matchId),el]));
   const bounds=tree.getBoundingClientRect();
   const width=tree.scrollWidth,height=tree.scrollHeight;
   svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
   svg.setAttribute('width',width);svg.setAttribute('height',height);
-  const paths=[];
   const center=(el,side)=>{const r=el.getBoundingClientRect();return {x:(side==='out'?r.right:r.left)-bounds.left,y:r.top+r.height/2-bounds.top}};
-  for(const m of data){
-   const target=nodes.get(Number(m.m));if(!target)continue;
-   const refs=[m.t1_from,m.t2_from].filter(x=>x&&typeof x==='object');
-   for(const ref of refs){const key=Object.keys(ref).find(k=>k==='w'||k==='l');if(!key)continue;
-    const source=nodes.get(Number(ref[key]));if(!source)continue;
-    const a=center(source,'out'),b=center(target,'in');if(b.x<=a.x)continue;
-    const mid=(a.x+b.x)/2;
-    paths.push(`<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} H ${mid.toFixed(1)} V ${b.y.toFixed(1)} H ${b.x.toFixed(1)}" />`);
-   }
-   // Also connect a completed preceding matchup when Sleeper explicitly records
-   // its advancing roster on the next-round card (without t1_from/t2_from).
-   if(!refs.length){
-    const prior=data.filter(p=>bracketRound(p)===bracketRound(m)-1);
-    for(const previous of prior){
-     const winnerId=Number(kind==='toilet'?previous.l:previous.w);
-     if(!winnerId||![Number(m.t1),Number(m.t2)].includes(winnerId))continue;
-     const source=nodes.get(Number(previous.m));if(!source)continue;
-     const a=center(source,'out'),b=center(target,'in');if(b.x<=a.x)continue;
-     const mid=(a.x+b.x)/2;
-     paths.push(`<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} H ${mid.toFixed(1)} V ${b.y.toFixed(1)} H ${b.x.toFixed(1)}" />`);
+  const paths=[];
+  const addPath=(source,target,bendX)=>{
+   const a=center(source,'out'),b=center(target,'in');if(b.x<=a.x)return;
+   const mid=bendX??(a.x+b.x)/2;
+   paths.push(`<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} H ${mid.toFixed(1)} V ${b.y.toFixed(1)} H ${b.x.toFixed(1)}" />`);
+  };
+  if(kind==='toilet'){
+   const opening=data.filter(m=>bracketRound(m)===1);
+   const final=data.find(m=>bracketIsTitleFinal(m,'toilet'));
+   const target=final?nodes.get(Number(final.m)):null;
+   if(target){
+    // The last-place final has exactly one feeder from each Week 15 game.
+    // Identify each feeder using the confirmed final's roster IDs; when
+    // participants aren't published yet use explicit Sleeper source refs.
+    const finalSides=bracketSides(final);
+    const sources=[final.t1_from,final.t2_from].filter(x=>x&&typeof x==='object');
+    const feeders=opening.filter(m=>{
+     if(sources.some(ref=>[Number(ref.w),Number(ref.l)].includes(Number(m.m))))return true;
+     return bracketSides(m).some(rid=>rid&&finalSides.includes(rid));
+    });
+    const sourceEls=[...new Set(feeders.map(m=>nodes.get(Number(m.m))).filter(Boolean))];
+    // Use one common elbow channel for even, uncluttered T-style connectors.
+    if(sourceEls.length){
+     const sample=center(sourceEls[0],'out'),dest=center(target,'in');
+     const mid=(sample.x+dest.x)/2;
+     for(const source of sourceEls)addPath(source,target,mid);
     }
    }
-  }
-  // When a sole final consumes both preceding matches but Sleeper omits refs,
-  // the two-to-one shape is inherently known; connect the preceding match cards.
-  if(!paths.length){
-   const last=kind==='toilet'?2:3;
-   const prior=tree.querySelectorAll(`[data-bracket-round="${last-1}"] .bracket-match`);
-   const finals=tree.querySelectorAll(`[data-bracket-round="${last}"] .bracket-match`);
-   if(prior.length===2&&finals.length===1){for(const source of prior){const a=center(source,'out'),b=center(finals[0],'in');const mid=(a.x+b.x)/2;paths.push(`<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} H ${mid.toFixed(1)} V ${b.y.toFixed(1)} H ${b.x.toFixed(1)}" />`);}}
+  }else{
+   for(const m of data){
+    const target=nodes.get(Number(m.m));if(!target)continue;
+    const refs=[m.t1_from,m.t2_from].filter(x=>x&&typeof x==='object');
+    const sources=[];
+    for(const ref of refs){const key=Object.keys(ref).find(k=>k==='w'||k==='l');if(!key)continue;
+     const node=nodes.get(Number(ref[key]));if(node)sources.push(node);
+    }
+    if(!refs.length){
+     for(const previous of data.filter(p=>bracketRound(p)===bracketRound(m)-1)){
+      const winner=Number(previous.w);
+      if(winner&&[Number(m.t1),Number(m.t2)].includes(winner)){
+       const node=nodes.get(Number(previous.m));if(node)sources.push(node);
+      }
+     }
+    }
+    for(const node of new Set(sources))addPath(node,target);
+   }
+   if(!paths.length){
+    const prior=tree.querySelectorAll('[data-bracket-round="2"] .bracket-match');
+    const final=[...tree.querySelectorAll('[data-bracket-round="3"] .bracket-match')].find(el=>el.classList.contains('bracket-match-championship-final'));
+    if(prior.length===2&&final)for(const source of prior)addPath(source,final);
+   }
   }
   svg.innerHTML=paths.join('');
  });

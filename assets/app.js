@@ -634,7 +634,7 @@ function postseasonHomeSummary(kind){
  return `<section class="postseason-home-summary ${championship?'postseason-home-championship':'postseason-home-toilet'}"><div class="eyebrow">WEEK ${current} · ${championship?'CHAMPIONSHIP PLAYOFFS':'TOILET BOWL'}</div><h4>${label}</h4>${body}</section>`;
 }
 let bracketResizeQueued=false;
-window.addEventListener('resize',()=>{if(bracketResizeQueued)return;bracketResizeQueued=true;requestAnimationFrame(()=>{bracketResizeQueued=false;drawBracketConnectors()})});
+if(typeof window!=='undefined')window.addEventListener('resize',()=>{if(bracketResizeQueued)return;bracketResizeQueued=true;requestAnimationFrame(()=>{bracketResizeQueued=false;drawBracketConnectors()})});
 function drawBracketConnectors(){
  // Only draw the path that leads to the title or last-place final. Placement
  // games (5th/3rd/7th) stand alone, without misleading connectors.

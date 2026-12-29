@@ -1,3 +1,11 @@
+## v24.5.7 — Rank-history workflow repair (December 2026)
+
+- Corrected the `ReferenceError: window is not defined` crash in GitHub Actions. The bracket resize handler in `assets/app.js` now registers only in browsers; Node's HPI-F VM can evaluate shared functions safely.
+- The ranking-history job computes official regular-season standings **only through Week 14**, even when the NFL/player exporter has advanced into the playoffs. This prevents playoff scores from changing regular-season seeding.
+- HPI-F power snapshots continue to be generated for completed playoff weeks, subject to complete valid statistics and roster data.
+- The job deliberately leaves historical rank data untouched on errors; rerun the workflow after deployment.
+- Upgrade from v24.5.6: replace `index.html`, `assets/app.js`, `scripts/build_rank_history.js`, and `README.md`. Do not replace `data/rank-history.json`, `data/stories.json`, `articles/`, player-stat JSON, or other workflows.
+
 # HUSCFFL Website v24.5.6 — Full editorial sync
 
 Incremental release based on v24. Upload the package contents to the root of your GitHub Pages repository. All articles, existing media, and the article publishing workflow are retained.

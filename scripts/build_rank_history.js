@@ -52,9 +52,12 @@ async function main(){
  ]);
  if(String(nfl.season)===year && nfl.season_type==='regular' && Number(nfl.week||1)<=upto)
   throw Error('NFL week has not completed; refusing premature snapshot');
- const standingsHistory={};
- for(let week=1;week<=upto;week++)standingsHistory[week]=standingsFromGames(games.slice(0,week));
- const current=standingsHistory[upto];
+  // Regular-season standings freeze after Week 14. Playoff matchups are not
+  // regular-season games and must never modify official standings history.
+  const regularSeasonEnd=Math.min(upto,14);
+  const standingsHistory={};
+  for(let week=1;week<=regularSeasonEnd;week++)standingsHistory[week]=standingsFromGames(games.slice(0,week));
+  const current=standingsHistory[regularSeasonEnd];
  // Sleeper may not include postseason in its league standings settings.
  // Never claim the accumulated head-to-head standings equal live official standings in that case.
  if(upto<=14){
@@ -104,11 +107,14 @@ async function main(){
  const snapshot=history.seasons[year].weeks;
  // Completed historical official standings are recoverable from past matchups;
  // previous HPI-F ratings are NOT reconstructed from today's roster.
- for(let w=1;w<=upto;w++){
-  snapshot[w]??={};
-  snapshot[w].standings=standingsHistory[w].ranks;
- }
- snapshot[upto].power=powerRanks;
+  for(let w=1;w<=regularSeasonEnd;w++){
+   snapshot[w]??={};
+   snapshot[w].standings=standingsHistory[w].ranks;
+  }
+  // A playoff-week entry holds a power snapshot only; the site's standings
+  // movement remains grounded in the Week 14 final regular-season seeds.
+  snapshot[upto]??={};
+  snapshot[upto].power=powerRanks;
  snapshot[upto].captured_at=new Date().toISOString();
  const output=JSON.stringify(history,null,2)+'\n';
  const temp=target+'.tmp';fs.writeFileSync(temp,output);fs.renameSync(temp,target);

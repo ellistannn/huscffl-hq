@@ -325,6 +325,50 @@ function renderHeadToHead(roster){
   return `<div class="h2h-heading"><div><div class="eyebrow">RIVALRY TRACKER · EST. 2025</div><h3>Head-to-head records</h3></div><label class="muted">Season <select id="h2hSeasonSelect" aria-label="Head-to-head season">${options}</select></label></div><p class="muted">${played} completed matchups · ${selected==='all'?'2025–present':selected}</p><div class="h2h-scroll"><table class="standings-table h2h-table"><thead><tr><th>Opponent</th><th>W–L–T</th><th>Games</th><th>PF</th><th>PA</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>${warning}<p class="muted h2h-note">Includes completed regular-season and postseason matchups. For historical franchises whose names or ownership changed, configure the roster mapping before relying on totals.</p>`;
 }
 function rebuildWeekOptions(){const ws=$('#weekSelect');const max=seasonWeeks(state.coverageSeason);ws.replaceChildren(new Option('All weeks','all'));for(let w=1;w<=max;w++)ws.add(new Option(`Week ${w}`,String(w)));if(state.week!=='all'&&Number(state.week)>max)state.week='all';ws.value=state.week;$('#coverageSeason').value=state.coverageSeason;}
+// Responsive browser-only navigation: no installation or PWA features.
+const mobilePrimaryViews=['home','standings','playoffs','teams'];
+function updateMobileNavigation(){
+ const active=mobilePrimaryViews.includes(state.view)?state.view:'more';
+ $$('.mobile-tab[data-mobile-view]').forEach(button=>{
+  const selected=button.dataset.mobileView===active;
+  button.classList.toggle('is-current',selected);
+  button.setAttribute('aria-current',selected?'page':'false');
+ });
+}
+function mobileNavigate(view){
+ if(!['home','standings','playoffs','teams','archive','scoring','transactions','players','drafts','constitution'].includes(view))return;
+ state.view=view;state.article=null;
+ if(!['home','teams','archive'].includes(view))state.team='all';
+ const sheet=$('#mobileMoreSheet'),toggle=$('#mobileMoreButton');
+ if(sheet)sheet.hidden=true;
+ if(toggle)toggle.setAttribute('aria-expanded','false');
+ change();pageTop();
+}
+function setupMobileNavigation(){
+ const nav=$('#mobileBottomNav'),sheet=$('#mobileMoreSheet'),toggle=$('#mobileMoreButton');
+ if(!nav||!sheet||!toggle)return;
+ nav.addEventListener('click',e=>{
+  const target=e.target.closest('[data-mobile-view]');
+  if(!target)return;
+  const view=target.dataset.mobileView;
+  if(view==='more'){
+   const open=sheet.hidden;
+   sheet.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+   if(open)sheet.querySelector('[data-mobile-dismiss]')?.focus();
+  }else mobileNavigate(view);
+ });
+ sheet.addEventListener('click',e=>{
+  if(e.target===sheet||e.target.closest('[data-mobile-dismiss]')){
+   sheet.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();return;
+  }
+  const target=e.target.closest('[data-mobile-destination]');
+  if(target)mobileNavigate(target.dataset.mobileDestination);
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!sheet.hidden){sheet.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus()}
+ });
+ updateMobileNavigation();
+}
 function setupSelectors(){
  const ts=$('#teamSelect'),ws=$('#weekSelect'),picker=$('#teamLogoPicker');
  for(const t of state.config.teams)ts.add(new Option(t.name,t.id));
@@ -629,8 +673,19 @@ function bracketCompetitionMarkup(kind,compact=false){
  }
  // Sleeper recorded advancement is authoritative; do not infer the final if the outcome is pending.
  const finalRound=championship?3:2;
- const final=data.find(x=>bracketIsTitleFinal(x,kind)&&Number(championship?x.w:x.l)>0);
- const rosterId=final?Number(championship?final.w:final.l):null;
+ const final=data.find(x=>bracketIsTitleFinal(x,kind));
+ const finalMatch=final?bracketScorecard(final,kind):null;
+ // Sleeper's losers-bracket w/l fields describe bracket progression, NOT
+ // the HUSCFFL inverted Toilet Bowl's actual last-place finisher. The lower
+ // Week 16 FINAL score is 10th place; never announce a result before final.
+ let rosterId=null;
+ if(championship){
+  if(final&&Number(final.w)>0)rosterId=Number(final.w);
+ }else if(finalMatch&&finalMatch.confirmed&&finalMatch.sides.every(Boolean)
+   &&finalMatch.scores.every(v=>v!==null&&Number.isFinite(v))
+   &&finalMatch.scores[0]!==finalMatch.scores[1]){
+  rosterId=finalMatch.sides[finalMatch.scores[0]<finalMatch.scores[1]?0:1];
+ }
  const result=rosterId?bracketRosterTeam(rosterId):null;
  const banner=result&&!compact?`<div class="bracket-final-result"><span role="img" aria-label="${championship?'Championship trophy':'Toilet Bowl'}">${championship?'🏆':'💩'}</span> ${championship?'League Champion':'Last-Place Finisher'}: ${teamLogoMarkup(result,teamName(result),'bracket-team-logo')}<strong>${safe(teamName(result))}</strong></div>`:'';
  return `<section class="postseason-competition panel ${championship?'bracket-title':'bracket-toilet'}"><div class="bracket-competition-head"><div><div class="eyebrow">${championship?'THE ROAD TO THE TITLE':'THE ROAD TO THE TOILET BOWL'}</div><h3>${title}</h3><p class="muted">${note}</p></div><span class="bracket-count">${championship?'6 TEAMS':'4 TEAMS'}</span></div>${content}${banner}</section>`;
@@ -769,9 +824,9 @@ async function loadPostseasonBrackets(force=false){
  finally{postseasonLive.refreshing=false;renderPostseasonBrackets()}
 }
 
-function render(){if(!state.config)return;document.title='HUSCFFL | League Headquarters';$('#teamSelect').value=state.team;
+function render(){if(!state.config)return;if(state.view!=='drafts'&&$('#draftPlayerDialog')?.open)$('#draftPlayerDialog').close();document.title='HUSCFFL | League Headquarters';$('#teamSelect').value=state.team;
  $$('[data-team-choice]').forEach(btn=>{const active=btn.dataset.teamChoice===state.team;btn.classList.toggle('is-selected',active);btn.setAttribute('aria-pressed',String(active));});
- $('#weekSelect').value=state.week;renderTeamPanel();renderTeamScoring();renderTeamRankings();renderTeamArticles();renderScoring();renderTopPlayers();renderPlayerDatabase();setupTeamTabs();renderPowerAndTools();let stories=sortedStories();renderStories($('#featuredStories'),stories.slice(0,6));renderStories($('#archiveStories'),stories);$('#storyCount').textContent=`${stories.length} ${stories.length===1?'story':'stories'}`;renderTable($('#homeStandings'),10,String(state.config.season));renderTable($('#fullStandings'));const standingsPicker=$('#standingsSeason');if(standingsPicker)standingsPicker.value=state.standingsSeason;const toolbar=$('.toolbar');if(toolbar)toolbar.hidden=!['home','archive','teams'].includes(state.view);const leagueSummary=$('.home-league-grid');if(leagueSummary)leagueSummary.hidden=state.team!=='all';renderTeams();$$('[data-type]').forEach(b=>b.classList.toggle('on',b.dataset.type===state.type));$$('.view').forEach(v=>v.hidden=v.id!==`${state.view}View`);$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===state.view));if(state.view==='article')renderArticle();if(state.view==='drafts')renderDraftRecaps();renderTransactions();renderPostseasonBrackets();}
+ $('#weekSelect').value=state.week;renderTeamPanel();renderTeamScoring();renderTeamRankings();renderTeamArticles();renderScoring();renderTopPlayers();renderPlayerDatabase();setupTeamTabs();renderPowerAndTools();let stories=sortedStories();renderStories($('#featuredStories'),stories.slice(0,6));renderStories($('#archiveStories'),stories);$('#storyCount').textContent=`${stories.length} ${stories.length===1?'story':'stories'}`;renderTable($('#homeStandings'),10,String(state.config.season));renderTable($('#fullStandings'));const standingsPicker=$('#standingsSeason');if(standingsPicker)standingsPicker.value=state.standingsSeason;const toolbar=$('.toolbar');if(toolbar)toolbar.hidden=!['home','archive','teams'].includes(state.view);const leagueSummary=$('.home-league-grid');if(leagueSummary)leagueSummary.hidden=state.team!=='all';renderTeams();$$('[data-type]').forEach(b=>b.classList.toggle('on',b.dataset.type===state.type));$$('.view').forEach(v=>v.hidden=v.id!==`${state.view}View`);$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===state.view));updateMobileNavigation();if(state.view==='article')renderArticle();if(state.view==='drafts')renderDraftRecaps();renderTransactions();renderPostseasonBrackets();}
 
 /* Completed historical draft recaps. The archive is a verified snapshot of Sleeper picks. */
 const draftArchive={status:'idle',drafts:[],renderedId:null,error:''};
@@ -779,6 +834,105 @@ const draftSelection={year:'',team:'all',round:'all',query:'',page:0};
 const DRAFT_POSITIONS=['QB','RB','WR','TE','DL','LB','DB'];
 const DRAFT_OFFENSE=new Set(['QB','RB','WR','TE']);
 const DRAFT_PAGE_SIZE=30;
+/* Draft player ranks use the full current-season export, not Players-tab filters. */
+let draftRankCache={file:null,ranks:new Map()};
+let draftOpenPlayer=null;
+function draftSeasonRanks(){
+ const year=String(state.config.season),file=state.playerFiles?.[year];
+ if(!file?.players||!Number.isInteger(Number(file.weeks))||Number(file.weeks)<1)return {year,weeks:0,ranks:new Map(),status:file?.error?'error':'loading'};
+ if(draftRankCache.file===file)return draftRankCache;
+ const weeks=Math.min(Number(file.weeks),seasonWeeks(year)),groups=new Map(),ranks=new Map();
+ for(const [id,p] of Object.entries(file.players)){
+  const pos=normalizePlayerPosition(p.position);if(!pos)continue;
+  let points=0,gp=0;
+  for(let w=1;w<=weeks;w++){const entry=p.weeks?.[w];if(entry){const n=Number(entry.points||0);if(Number.isFinite(n))points+=n;if(entry.played)gp++}}
+  if(!groups.has(pos))groups.set(pos,[]);groups.get(pos).push({id,pos,points,gp,name:p.name||id});
+ }
+ for(const list of groups.values()){
+  list.sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+  let prev=null,rank=0;list.forEach((p,i)=>{if(prev===null||Math.abs(p.points-prev)>0.00001)rank=i+1;prev=p.points;ranks.set(p.id,{...p,rank})});
+ }
+ return draftRankCache={file,year,weeks,ranks,status:'ready'};
+}
+function draftRankMarkup(p){
+ const scoring=draftSeasonRanks(),r=scoring.ranks.get(String(p.playerId));
+ return r?'<span class="draft-current-rank" title="'+safe(scoring.year+' total fantasy points through Week '+scoring.weeks)+'">'+safe(r.pos+r.rank)+'</span>':'<span class="draft-rank-missing" title="'+safe(scoring.status==='ready'?'No current-season scoring record':scoring.status==='error'?'Scoring data unavailable':'Loading scoring data')+'">—</span>';
+}
+function draftPlayerButton(p,cls='draft-player-link'){
+ return '<button type="button" class="'+safe(cls)+'" data-draft-player="'+safe(p.playerId)+'" aria-label="'+safe('View '+p.name+' player history')+'">'+safe(p.name)+'</button>';
+}
+function draftCurrentOwner(pid){
+ const year=String(state.config.season),diag=state.playerOwnershipDiagnostics?.[year],map=state.playerRosterMap?.[year];
+ if(!diag||!map)return {known:false,teamId:null,label:state.draftOwnershipErrors?.[year]?'Current roster unavailable':'Current roster not yet verified'};
+ const own=map[String(pid)];
+ if(own)return {known:true,teamId:own.teamId||null,label:own.teamId?teamName(own.teamId):own.label,status:own.status||'Rostered'};
+ if(diag.missingRosters?.length||diag.rosters!==state.config.teams.length)return {known:false,teamId:null,label:'Current ownership not fully verified'};
+ return {known:true,teamId:null,label:'Free agent',status:'Available'};
+}
+function draftPlayerJourney(d,p){
+ const pid=String(p.playerId),draftStart=Number(d.startedAt)||new Date(d.completedDate+'T00:00:00-04:00').getTime(),events=[];
+ let inferred=p.team,uncertain=false,lastUnknown=false;
+ const tx=(state.transactions||[]).filter(t=>t.status==='complete'&&Number(t._season)>=Number(d.season)&&(Object.hasOwn(t.adds||{},pid)||Object.hasOwn(t.drops||{},pid)))
+ .sort((a,b)=>(a.status_updated||a.created||0)-(b.status_updated||b.created||0));
+ for(const t of tx){
+  const ms=t.status_updated||t.created||0;
+  // Sleeper pick records have no individual pick timestamps. Include moves from the draft's start.
+  if(ms&&ms<draftStart)continue;
+  const add=Object.hasOwn(t.adds||{},pid),drop=Object.hasOwn(t.drops||{},pid);
+  const mapping=state.transactionMappings?.[String(t._season)]||{};
+  const from=drop?mapping[String(t.drops[pid])]||null:null,to=add?mapping[String(t.adds[pid])]||null:null;
+  const fromLabel=drop?(from?teamName(from):'Unmapped roster '+t.drops[pid]):'';
+  const toLabel=add?(to?teamName(to):'Unmapped roster '+t.adds[pid]):'';
+  const kind=t.type==='trade'?'Trade':add?(t.type==='waiver'?'Waiver claim':t.type==='free_agent'?'Free-agent signing':'Roster addition'):'Released';
+  if(drop&&(!from||(!lastUnknown&&inferred!==from)))uncertain=true;
+  if(add&&!drop&&t.type==='trade')uncertain=true;
+  if(add&&!drop&&inferred!==null&&!lastUnknown)uncertain=true;
+  if(add&&!to)uncertain=true;
+  events.push({kind,ms,season:t._season,week:t._week,from,to,fromLabel,toLabel,add,drop,bid:t.type==='waiver'?t.settings?.waiver_bid:null});
+  inferred=add?to:null;lastUnknown=add&&!to;
+ }
+ const owner=draftCurrentOwner(pid);
+ const complete=state.transactionStatus==='ready'&&!state.transactionError;
+ if(owner.known&&(!owner.teamId&&owner.status!=='Available'||owner.teamId!==inferred))uncertain=true;
+ return {owner,events,complete,uncertain};
+}
+function draftJourneyMarkup(d,p){
+ const j=draftPlayerJourney(d,p),s=draftSeasonRanks(),r=s.ranks.get(String(p.playerId)),from=draftLogo(p.team);
+ const owner=j.owner;
+ const timeline=['<li><div class="draft-timeline-date">'+safe(d.startedAt?new Date(d.startedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'})+' – '+draftDate(d.completedDate):draftDate(d.completedDate))+'</div><div class="draft-timeline-event"><strong>Drafted · '+safe(draftPickLabel(p))+'</strong><div class="draft-timeline-team">'+from+'<span>'+safe(teamName(p.team))+'</span></div>'+(p.team!==p.originalTeam?'<small>Original pick: '+safe(teamName(p.originalTeam))+'</small>':'')+'</div></li>'];
+ for(const e of j.events){
+  const date=e.ms?new Date(e.ms).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}):e.season+' Week '+e.week;
+  const teams=(e.drop?'<span class="draft-timeline-team">'+(e.from?draftLogo(e.from):'')+safe(e.fromLabel)+'</span>':'')+(e.drop&&e.add?'<span aria-hidden="true">→</span>':'')+(e.add?'<span class="draft-timeline-team">'+(e.to?draftLogo(e.to):'')+safe(e.toLabel)+'</span>':'<span class="draft-timeline-free">→ Free agent</span>');
+  timeline.push('<li><div class="draft-timeline-date">'+safe(date)+'</div><div class="draft-timeline-event"><strong>'+safe(e.kind)+'</strong><div class="draft-timeline-move">'+teams+'</div>'+(e.bid!=null?'<small>FAAB: $'+safe(e.bid)+'</small>':'')+'</div></li>');
+ }
+ const notice=!j.complete?(state.transactionStatus==='loading'?'Loading completed league transactions…':'Transaction records are incomplete or unavailable. The timeline may omit moves.'):j.uncertain?'A gap exists between the available transactions and verified ownership. Unrecorded or unmapped moves are not inferred.':!j.events.length?'No subsequent completed player moves were found in Sleeper’s available transaction history.':'';
+ return '<div class="draft-player-summary"><div><span>Current HUSCFFL franchise</span><div class="draft-current-owner">'+(owner.teamId?draftLogo(owner.teamId):'')+'<strong>'+safe(owner.label)+'</strong></div>'+(owner.status?'<small>'+safe(owner.status)+'</small>':'')+'</div><div><span>'+safe(s.year)+' positional rank</span><strong>'+(r?safe(r.pos+r.rank):'—')+'</strong><small>'+(r?safe(fmt(r.points)+' FP · '+r.gp+' GP · Weeks 1–'+s.weeks):s.status==='ready'?'No scoring record':s.status==='error'?'Scoring export unavailable':'Loading scoring data…')+'</small></div></div><h3>Franchise history</h3><ol class="draft-timeline">'+timeline.join('')+'</ol>'+(notice?'<p class="draft-history-notice" role="status">'+safe(notice)+'</p>':'')+'<p class="draft-footnote">Completed Sleeper transactions from the draft opening onward. Individual draft pick timestamps are unavailable. Current ownership is checked separately against the league’s latest rosters; unrecorded moves are not guessed.</p>';
+}
+function renderDraftPlayerDialog(){
+ const d=activeDraft(),p=d?.picks.find(x=>String(x.playerId)===draftOpenPlayer);
+ const dialog=$('#draftPlayerDialog');if(!dialog||!dialog.open||!p)return;
+ $('#draftPlayerTitle').textContent=p.name;
+ $('#draftPlayerBody').innerHTML=draftJourneyMarkup(d,p);
+}
+function openDraftPlayer(pid){
+ const d=activeDraft(),p=d?.picks.find(x=>String(x.playerId)===String(pid)),dialog=$('#draftPlayerDialog');
+ if(!p||!dialog)return;
+ draftOpenPlayer=String(pid);
+ $('#draftPlayerClose').onclick=()=>dialog.close();
+ dialog.onclose=()=>{draftOpenPlayer=null};
+ if(!dialog.open)dialog.showModal();
+ renderDraftPlayerDialog();
+}
+function refreshDraftLive(){
+ if(state.view!=='drafts'||draftArchive.status!=='ready')return;
+ const d=activeDraft();if(!d)return;
+ const s=draftSeasonRanks(),rankStatus=$('#draftRankStatus');
+ if(rankStatus)rankStatus.textContent=s.status==='ready'?s.year+' total fantasy points · Weeks 1–'+s.weeks+' · Rank among all players at their current position':s.status==='error'?s.year+' scoring export unavailable. Historical picks remain visible.':'Loading '+s.year+' positional rankings…';
+ if($('#draftFirstRoundResults'))$('#draftFirstRoundResults').innerHTML=draftFirstRound(d);
+ if($('#draftClassResults'))$('#draftClassResults').innerHTML=draftClassTable(d);
+ renderDraftPickResults(d);renderDraftPlayerDialog();
+}
+
 function draftPickLabel(p){return String(p.round)+'.'+String(p.inRound).padStart(2,'0')}
 function draftPositionCounts(picks){return Object.fromEntries(DRAFT_POSITIONS.map(pos=>[pos,picks.filter(p=>p.position===pos).length]))}
 function draftStats(picks){const offense=picks.filter(p=>DRAFT_OFFENSE.has(p.position)).length;return {total:picks.length,offense,defense:picks.length-offense,traded:picks.filter(p=>p.team!==p.originalTeam).length}}
@@ -814,10 +968,10 @@ function draftPositionBreakdown(d){
  return '<div class="draft-position-chart">'+DRAFT_POSITIONS.map(pos=>'<div class="draft-position-row"><strong>'+pos+'</strong><div class="draft-bar-track"><div class="draft-bar-fill '+(DRAFT_OFFENSE.has(pos)?'draft-offense':'draft-defense')+'" style="width:'+(100*counts[pos]/max).toFixed(2)+'%"></div></div><b>'+counts[pos]+'</b></div>').join('')+'</div><div class="draft-chart-legend"><span><i class="draft-offense"></i>Offense</span><span><i class="draft-defense"></i>IDP</span></div>';
 }
 function draftFirstRound(d){
- return '<div class="draft-first-grid">'+d.picks.filter(p=>p.round===1).map(p=>'<div class="draft-first-pick"><span class="draft-first-number">'+safe(draftPickLabel(p))+'</span>'+draftLogo(p.team)+'<div><strong>'+safe(p.name)+'</strong><span>'+safe(teamName(p.team))+' · '+safe(p.position)+'</span>'+(p.team!==p.originalTeam?'<small>via '+safe(teamName(p.originalTeam))+'</small>':'')+'</div></div>').join('')+'</div>';
+ return '<div class="draft-first-grid">'+d.picks.filter(p=>p.round===1).map(p=>'<div class="draft-first-pick"><span class="draft-first-number">'+safe(draftPickLabel(p))+'</span>'+draftLogo(p.team)+'<div>'+draftPlayerButton(p)+' '+draftRankMarkup(p)+'<span>'+safe(teamName(p.team))+' · '+safe(p.position)+'</span>'+(p.team!==p.originalTeam?'<small>via '+safe(teamName(p.originalTeam))+'</small>':'')+'</div></div>').join('')+'</div>';
 }
 function draftClassTable(d){
- return '<div class="draft-table-scroll"><table class="draft-table draft-class-table"><thead><tr><th>Franchise</th><th class="draft-num">Picks</th><th class="draft-num">Off.</th><th class="draft-num">IDP</th><th>First selection</th></tr></thead><tbody>'+draftFranchiseClasses(d.picks).map(c=>'<tr><td><button class="draft-class-link" type="button" data-draft-class="'+safe(c.id)+'">'+draftLogo(c.id)+'<span>'+safe(c.name)+'</span></button></td><td class="draft-num"><strong>'+c.total+'</strong></td><td class="draft-num">'+c.offense+'</td><td class="draft-num">'+c.defense+'</td><td>'+(c.first?safe(draftPickLabel(c.first))+' · '+safe(c.first.name):'—')+'</td></tr>').join('')+'</tbody></table></div>';
+ return '<div class="draft-table-scroll"><table class="draft-table draft-class-table"><thead><tr><th>Franchise</th><th class="draft-num">Picks</th><th class="draft-num">Off.</th><th class="draft-num">IDP</th><th>First selection</th></tr></thead><tbody>'+draftFranchiseClasses(d.picks).map(c=>'<tr><td><button class="draft-class-link" type="button" data-draft-class="'+safe(c.id)+'">'+draftLogo(c.id)+'<span>'+safe(c.name)+'</span></button></td><td class="draft-num"><strong>'+c.total+'</strong></td><td class="draft-num">'+c.offense+'</td><td class="draft-num">'+c.defense+'</td><td>'+(c.first?safe(draftPickLabel(c.first))+' · '+draftPlayerButton(c.first)+' '+draftRankMarkup(c.first):'—')+'</td></tr>').join('')+'</tbody></table></div>';
 }
 function syncDraftControls(d){
  if(!state.config.teams.some(t=>t.id===draftSelection.team))draftSelection.team='all';
@@ -834,7 +988,7 @@ function renderDraftPickResults(d){
  const start=draftSelection.page*DRAFT_PAGE_SIZE,end=Math.min(start+DRAFT_PAGE_SIZE,picks.length);
  const count=$('#draftResultsCount');if(count)count.textContent=picks.length?(start+1)+'–'+end+' of '+picks.length+' picks':'No matching picks';
  if(!picks.length){el.innerHTML='<p class="draft-empty">No picks match your filters. Try another round, team, or player.</p>';return}
- el.innerHTML='<div class="draft-table-scroll"><table class="draft-table draft-pick-table"><thead><tr><th>Pick</th><th>Franchise</th><th>Player</th><th>Pos.</th><th>NFL</th></tr></thead><tbody>'+picks.slice(start,end).map(p=>'<tr><td class="draft-pick-no"><strong>'+safe(draftPickLabel(p))+'</strong><small>#'+p.pick+'</small></td><td><div class="draft-team-cell">'+draftLogo(p.team)+'<div><strong>'+safe(teamName(p.team))+'</strong>'+(p.originalTeam!==p.team?'<small>via '+safe(teamName(p.originalTeam))+'</small>':'')+'</div></div></td><td class="draft-player-name">'+safe(p.name)+'</td><td><span class="draft-pos-badge '+(DRAFT_OFFENSE.has(p.position)?'draft-pos-off':'draft-pos-idp')+'">'+safe(p.position)+'</span></td><td>'+safe(p.nflTeam)+'</td></tr>').join('')+'</tbody></table></div><div class="draft-pagination"><button type="button" class="text-button" data-draft-page="prev" '+(draftSelection.page===0?'disabled':'')+'>← Previous</button><span>Page '+(draftSelection.page+1)+' of '+pages+'</span><button type="button" class="text-button" data-draft-page="next" '+(draftSelection.page+1>=pages?'disabled':'')+'>Next →</button></div>';
+ el.innerHTML='<div class="draft-table-scroll"><table class="draft-table draft-pick-table"><thead><tr><th>Pick</th><th>Franchise</th><th>Player</th><th>Pos.</th><th>Current rank</th><th>NFL</th></tr></thead><tbody>'+picks.slice(start,end).map(p=>'<tr><td class="draft-pick-no"><strong>'+safe(draftPickLabel(p))+'</strong><small>#'+p.pick+'</small></td><td><div class="draft-team-cell">'+draftLogo(p.team)+'<div><strong>'+safe(teamName(p.team))+'</strong>'+(p.originalTeam!==p.team?'<small>via '+safe(teamName(p.originalTeam))+'</small>':'')+'</div></div></td><td class="draft-player-name">'+draftPlayerButton(p)+'</td><td><span class="draft-pos-badge '+(DRAFT_OFFENSE.has(p.position)?'draft-pos-off':'draft-pos-idp')+'">'+safe(p.position)+'</span></td><td>'+draftRankMarkup(p)+'</td><td>'+safe(p.nflTeam)+'</td></tr>').join('')+'</tbody></table></div><div class="draft-pagination"><button type="button" class="text-button" data-draft-page="prev" '+(draftSelection.page===0?'disabled':'')+'>← Previous</button><span>Page '+(draftSelection.page+1)+' of '+pages+'</span><button type="button" class="text-button" data-draft-page="next" '+(draftSelection.page+1>=pages?'disabled':'')+'>Next →</button></div>';
  el.querySelectorAll('[data-draft-page]').forEach(b=>b.onclick=()=>{draftSelection.page+=b.dataset.draftPage==='next'?1:-1;renderDraftPickResults(d)});
 }
 function applyDraftFilters(d,updateUrl=true){
@@ -847,23 +1001,23 @@ function renderDraftRecaps(){
  if(draftArchive.status==='error'){body.innerHTML='<div class="panel"><p class="muted" role="status">The historical draft archive is unavailable. '+safe(draftArchive.error)+'</p><button type="button" class="text-button" id="retryDraftRecaps">Try again ↻</button></div>';$('#retryDraftRecaps').onclick=loadDraftRecaps;return}
  const d=activeDraft();if(!d)return;
  draftSelection.year=String(d.season);
- if(draftArchive.renderedId===d.draftId&&$('#draftPickResults')){syncDraftControls(d);renderDraftPickResults(d);return}
+ if(draftArchive.renderedId===d.draftId&&$('#draftPickResults')){syncDraftControls(d);refreshDraftLive();return}
  draftArchive.renderedId=d.draftId;
  const stats=draftStats(d.picks),first=d.picks[0];
  body.innerHTML='<div class="draft-edition-tabs" role="group" aria-label="Select draft">'+draftArchive.drafts.map(x=>'<button type="button" class="draft-edition-button '+(x.draftId===d.draftId?'is-selected':'')+'" data-draft-year="'+safe(x.season)+'" aria-pressed="'+(x.draftId===d.draftId)+'"><span>'+safe(x.season)+'</span><strong>'+safe(x.kind)+'</strong></button>').join('')+'</div>'+
-  '<section class="draft-hero"><div><div class="draft-hero-kicker">HUSCFFL DRAFT HISTORY · '+safe(draftDate(d.completedDate))+'</div><h2>'+safe(d.title)+'</h2><p>'+safe(draftFormat(d))+' · '+d.teamCount+' franchises</p><a class="draft-source-link" href="'+safe(d.source)+'" target="_blank" rel="noopener noreferrer">View original draft on Sleeper ↗</a></div><div class="draft-hero-first"><span>FIRST OVERALL</span>'+draftLogo(first.team,'draft-hero-logo')+'<strong>'+safe(first.name)+'</strong><small>'+safe(teamName(first.team))+' · '+safe(first.position)+'</small></div></section>'+
+  '<section class="draft-hero"><div><div class="draft-hero-kicker">HUSCFFL DRAFT HISTORY · '+safe(draftDate(d.completedDate))+'</div><h2>'+safe(d.title)+'</h2><p>'+safe(draftFormat(d))+' · '+d.teamCount+' franchises</p><a class="draft-source-link" href="'+safe(d.source)+'" target="_blank" rel="noopener noreferrer">View original draft on Sleeper ↗</a></div><div class="draft-hero-first"><span>FIRST OVERALL</span>'+draftLogo(first.team,'draft-hero-logo')+draftPlayerButton(first,'draft-hero-player')+'<small>'+safe(teamName(first.team))+' · '+safe(first.position)+'</small></div></section>'+
   '<div class="draft-kpis">'+draftKpi('Selections',stats.total,d.rounds+' rounds')+draftKpi('Offensive picks',stats.offense,Math.round(100*stats.offense/stats.total)+'% of the draft')+draftKpi('IDP picks',stats.defense,Math.round(100*stats.defense/stats.total)+'% of the draft')+draftKpi('Transferred slots',stats.traded,'Different final recipient')+'</div>'+
   '<div class="draft-overview"><section class="panel draft-recap-panel"><h3>Draft recap</h3>'+d.recap.map(x=>'<div class="draft-recap-paragraph"><h4>'+safe(x.heading)+'</h4><p>'+safe(x.text)+'</p></div>').join('')+'</section><section class="panel draft-position-panel"><h3>Position breakdown</h3><p class="muted">Selections by position</p>'+draftPositionBreakdown(d)+'</section></div>'+
-  '<section class="panel draft-panel" aria-label="First round selections"><div class="panel-head"><h3>First round</h3><span class="muted">All '+d.teamCount+' selections</span></div>'+draftFirstRound(d)+'</section>'+
-  '<section class="panel draft-panel"><div class="panel-head"><h3>Franchise draft classes</h3><span class="muted">Select a franchise to filter picks</span></div>'+draftClassTable(d)+'</section>'+
-  '<section class="panel draft-panel" id="draftAllPicks"><div class="panel-head"><h3>All selections</h3><span class="muted" role="status" id="draftResultsCount"></span></div><div class="draft-filters"><div><span class="team-selector-label">FRANCHISE</span><div class="team-logo-picker" role="group" aria-label="Filter draft picks by franchise" id="draftTeamPicker"></div></div><div class="draft-filter-fields"><label>Round <select id="draftRound"><option value="all">All rounds</option>'+Array.from({length:d.rounds},(_,i)=>'<option value="'+(i+1)+'">Round '+(i+1)+'</option>').join('')+'</select></label><label>Search picks <input id="draftSearch" type="search" placeholder="Player, team, position…"></label><button type="button" id="draftReset" class="text-button">Clear filters ↺</button></div></div><div id="draftPickResults"></div><p class="draft-footnote">Franchise refers to the team that made the selection, not current ownership. “Via” identifies the original franchise slot. NFL team and position reflect the draft metadata.</p></section>';
+  '<section class="panel draft-panel" aria-label="First round selections"><div class="panel-head"><h3>First round</h3><span class="muted">All '+d.teamCount+' selections · Current rank</span></div><div id="draftFirstRoundResults">'+draftFirstRound(d)+'</div></section>'+
+  '<section class="panel draft-panel"><div class="panel-head"><h3>Franchise draft classes</h3><span class="muted">Select a franchise to filter picks</span></div><div id="draftClassResults">'+draftClassTable(d)+'</div></section>'+
+  '<section class="panel draft-panel" id="draftAllPicks"><div class="panel-head"><h3>All selections</h3><span class="muted" role="status" id="draftResultsCount"></span></div><p class="muted draft-rank-status" id="draftRankStatus" role="status"></p><div class="draft-filters"><div><span class="team-selector-label">FRANCHISE</span><div class="team-logo-picker" role="group" aria-label="Filter draft picks by franchise" id="draftTeamPicker"></div></div><div class="draft-filter-fields"><label>Round <select id="draftRound"><option value="all">All rounds</option>'+Array.from({length:d.rounds},(_,i)=>'<option value="'+(i+1)+'">Round '+(i+1)+'</option>').join('')+'</select></label><label>Search picks <input id="draftSearch" type="search" placeholder="Player, team, position…"></label><button type="button" id="draftReset" class="text-button">Clear filters ↺</button></div></div><div id="draftPickResults"></div><p class="draft-footnote">Franchise refers to the team that made the selection, not current ownership. “Via” identifies the original franchise slot. NFL team and position reflect the draft metadata.</p></section>';
  body.querySelectorAll('[data-draft-year]').forEach(b=>b.onclick=()=>{draftSelection.year=b.dataset.draftYear;draftSelection.team='all';draftSelection.round='all';draftSelection.query='';draftSelection.page=0;setUrl();renderDraftRecaps()});
- body.querySelectorAll('[data-draft-class]').forEach(b=>b.onclick=()=>{draftSelection.team=b.dataset.draftClass;draftSelection.round='all';draftSelection.query='';applyDraftFilters(d);$('#draftAllPicks').scrollIntoView({behavior:'smooth',block:'start'})});
+ body.onclick=e=>{const player=e.target.closest('[data-draft-player]');if(player){openDraftPlayer(player.dataset.draftPlayer);return}const b=e.target.closest('[data-draft-class]');if(b){draftSelection.team=b.dataset.draftClass;draftSelection.round='all';draftSelection.query='';applyDraftFilters(d);$('#draftAllPicks').scrollIntoView({behavior:'smooth',block:'start'})}};
  $('#draftTeamPicker').onclick=e=>{const b=e.target.closest('[data-filter-team]');if(b){draftSelection.team=b.dataset.filterTeam;applyDraftFilters(d)}};
  $('#draftRound').onchange=e=>{draftSelection.round=e.target.value;applyDraftFilters(d)};
  $('#draftSearch').oninput=e=>{draftSelection.query=e.target.value;draftSelection.page=0;renderDraftPickResults(d)};
  $('#draftReset').onclick=()=>{draftSelection.team='all';draftSelection.round='all';draftSelection.query='';applyDraftFilters(d)};
- syncDraftControls(d);renderDraftPickResults(d);
+ syncDraftControls(d);refreshDraftLive();
 }
 
 /* Sleeper transaction history, read-only. Weekly transactions may contain pending / failed records. */
@@ -986,15 +1140,16 @@ async function loadTransactions(force=false){
    const fetched=await Promise.allSettled(Array.from({length:weeks},(_,i)=>fetch(`${base}/transactions/${i+1}`).then(r=>{if(!r.ok)throw Error('transaction week unavailable');return r.json()}).then(arr=>(arr||[]).map(x=>({...x,_week:i+1,_season:season})))));
    const tx=fetched.filter(r=>r.status==='fulfilled').flatMap(r=>r.value).filter(t=>t.status==='complete');
    if(!fetched.some(r=>r.status==='fulfilled'))throw Error(`${season}: all transaction weeks failed`);
-   return {season,tx,mapping,partial:fetched.some(r=>r.status==='rejected')};
+   return {season,tx,mapping,rosters,partial:fetched.some(r=>r.status==='rejected')};
   }));
   state.transactionMappings=Object.fromEntries(data.map(d=>[d.season,d.mapping]));
+  for(const d of data)state.rawPlayerRosters[d.season]=d.rosters;
   reconcilePlayerOwnership();
   state.transactions=data.flatMap(d=>d.tx).filter((t,i,arr)=>arr.findIndex(x=>x._season===t._season&&x.transaction_id===t.transaction_id)===i).sort((a,b)=>(b.status_updated||b.created||0)-(a.status_updated||a.created||0));
   state.transactionStatus='ready';state.transactionsLastUpdated=new Date();state.transactionError=data.some(d=>d.partial)?'Some weeks could not be retrieved; history may be incomplete.':'';
   render();
   await loadPlayerNames();
- }catch(e){console.warn(e);state.transactionStatus='error';state.transactionError=e.message;renderTransactions()}
+ }catch(e){console.warn(e);state.transactionStatus='error';state.transactionError=e.message;renderTransactions();refreshDraftLive()}
  finally{window.__txBusy=false}
 }
 
@@ -1139,15 +1294,15 @@ function rebuildPlayerOwnership(year,rosters){
  state.playerRosterMap[year]=ownership;
  state.playerOwnershipDiagnostics=state.playerOwnershipDiagnostics||{};
  state.playerOwnershipDiagnostics[year]={rosters:rosters.length,mappedRosters,missingRosters,players:Object.keys(ownership).length};
- renderPlayerRows();renderTopPlayers();renderPowerAndTools();
+ renderPlayerRows();renderTopPlayers();renderPowerAndTools();refreshDraftLive();
 }
 function reconcilePlayerOwnership(){for(const [year,rosters] of Object.entries(state.rawPlayerRosters||{}))rebuildPlayerOwnership(year,rosters)}
 async function loadPlayerScores(){
  for(const y of Object.keys(state.config.leagueIds)){
-  fetch(`data/player-stats-${y}.json?refresh=${Math.floor(Date.now()/3600000)}`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('No player data for '+y);return r.json()}).then(data=>{state.playerFiles[y]=data;renderPlayerDatabase();renderTopPlayers();renderPowerAndTools()}).catch(e=>{state.playerFiles[y]={error:String(e)};renderPlayerDatabase();renderTopPlayers();renderPowerAndTools()});
+  fetch(`data/player-stats-${y}.json?refresh=${Math.floor(Date.now()/3600000)}`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('No player data for '+y);return r.json()}).then(data=>{state.playerFiles[y]=data;renderPlayerDatabase();renderTopPlayers();renderPowerAndTools();refreshDraftLive()}).catch(e=>{state.playerFiles[y]={error:String(e)};renderPlayerDatabase();renderTopPlayers();renderPowerAndTools();refreshDraftLive()});
   fetch(`https://api.sleeper.app/v1/league/${state.config.leagueIds[y]}/rosters`).then(r=>r.ok?r.json():Promise.reject(Error('roster unavailable'))).then(rosters=>{
    state.rawPlayerRosters[y]=rosters;rebuildPlayerOwnership(y,rosters);
-  }).catch(e=>console.warn('Roster ownership '+y,e));
+  }).catch(e=>{console.warn('Roster ownership '+y,e);state.draftOwnershipErrors=state.draftOwnershipErrors||{};state.draftOwnershipErrors[y]=true;refreshDraftLive()});
  }
 }
 function playerRows(options={}){
@@ -1396,7 +1551,7 @@ function renderPowerAndTools(){
  }
 }
 
-async function init(){try{const [config,stories]=await Promise.all([fetch('data/config.json').then(r=>{if(!r.ok)throw Error('config.json missing');return r.json()}),fetch('data/stories.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('stories.json missing');return r.json()})]);state.config=config;state.stories=stories;state.playerYears=[state.playerYear];state.playerWeeks=Array.from({length:seasonWeeks(state.playerYear)},(_,i)=>i+1);urlState();setupSelectors();render();loadRankHistory();loadConstitution();loadLive();loadPostseasonBrackets();setInterval(()=>{if(!document.hidden)loadPostseasonBrackets()},300000);setInterval(loadTransactions,300000);loadPlayerScores();}catch(err){console.error(err);$('#dataStatus').textContent='Unable to load site files. Use GitHub Pages or a local server.'}}
+async function init(){try{const [config,stories]=await Promise.all([fetch('data/config.json').then(r=>{if(!r.ok)throw Error('config.json missing');return r.json()}),fetch('data/stories.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('stories.json missing');return r.json()})]);state.config=config;state.stories=stories;state.playerYears=[state.playerYear];state.playerWeeks=Array.from({length:seasonWeeks(state.playerYear)},(_,i)=>i+1);urlState();setupSelectors();setupMobileNavigation();render();loadRankHistory();loadConstitution();loadLive();loadPostseasonBrackets();setInterval(()=>{if(!document.hidden)loadPostseasonBrackets()},300000);setInterval(loadTransactions,300000);loadPlayerScores();}catch(err){console.error(err);$('#dataStatus').textContent='Unable to load site files. Use GitHub Pages or a local server.'}}
 function setupBackToTop(){const b=$('#backToTop');if(!b)return;const update=()=>{b.hidden=window.scrollY<500};window.addEventListener('scroll',update,{passive:true});update();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))}
 setupBackToTop();
 init();

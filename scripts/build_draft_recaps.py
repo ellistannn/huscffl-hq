@@ -89,7 +89,7 @@ def build(year,league_id,directory):
     # Use the original slot vs. actual recipient to report final transferred selections.
     trade_records=get('traded_picks',f'/draft/{did}/traded_picks')
     kind='Startup Draft' if int(d['settings'].get('player_type',0))==0 else 'Rookie Draft'
-    result={'season':int(year),'draftId':did,'title':f'{year} {kind}','kind':kind,'format':str(d['type']),'reversalRound':int(d['settings'].get('reversal_round',0)) if d['type']=='snake' else 0,'completedDate':datetime.fromtimestamp(d['last_picked']/1000,ZoneInfo('America/New_York')).date().isoformat(),'rounds':rounds,'teamCount':size,'tradeRecordCount':len(trade_records),'source':f'https://sleeper.com/draft/nfl/{did}','picks':picks}
+    result={'season':int(year),'draftId':did,'title':f'{year} {kind}','kind':kind,'format':str(d['type']),'reversalRound':int(d['settings'].get('reversal_round',0)) if d['type']=='snake' else 0,'startedAt':int(d['start_time']),'completedAt':int(d['last_picked']),'completedDate':datetime.fromtimestamp(d['last_picked']/1000,ZoneInfo('America/New_York')).date().isoformat(),'rounds':rounds,'teamCount':size,'tradeRecordCount':len(trade_records),'source':f'https://sleeper.com/draft/nfl/{did}','picks':picks}
     result['recap']=draft_story(year,d,picks)
     return [result]
 def main():

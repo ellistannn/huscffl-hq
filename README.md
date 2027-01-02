@@ -1,3 +1,12 @@
+## v25.1.0 — Draft Recaps and player history (January 2027)
+
+- Rebuilt on v25.0.4, preserving the v25 mobile menu, league-wide editorial thumbnails, embedded article graphics compiler and existing features. Draft Recaps follows Players on desktop and in the mobile More menu.
+- Includes verified historical drafts: 2025 startup (500 selections across 50 rounds) and 2026 rookie (50 selections across five rounds), with articles, first-round selections, franchise classes and filterable pick history. Original slots and actual recipients are distinguished.
+- Current-season positional ranks use total fantasy points from the complete published player scoring export, using the site's scoring rules and tied-rank method across all players (not just drafted or rostered players). Displays the completed week range. Ranks are independent of the Players page filters. Picks without a scoring record display a dash.
+- Clicking a drafted player opens a profile with current HUSCFFL franchise/roster status, scoring rank, total points and recorded completed trades, releases, waivers and free-agent additions since the draft opened. Sleeper's current roster data is used independently of the transaction timeline. Missing or inconsistent transactions are flagged, not invented. The transaction refresh also reconciles the latest roster ownership. Draft pick timestamps were not supplied by Sleeper.
+- Upgrade from v25.0.4 (or restore after the superseded unversioned Draft Recaps ZIP): upload the listed files at the existing repository paths. Adds only the draft archive and its generator/tests; replaces the current index, JS/CSS and release notes. Does **not** replace articles, player stats, rank history, constitution, or publishing workflows. If earlier article patches were not installed, install v25.0.4 Article Graphics Repair first. Do **not** use the unversioned draft upgrade.
+- Tests: node scripts/test_draft_recaps.js; node scripts/test_article_thumbnails.js; node scripts/test_article_filters.js. Future draft data: python scripts/build_draft_recaps.py (requires a configured completed Sleeper draft).
+ 
 ## v25.0.4 — Restore embedded article graphs and scorecards (January 2027)
 
 - Live Week 16 league recap showed raw week17-graphic directives instead of visualizations. Restore the complete current Markdown compiler, all nine edition-specific visual data files, and its validated generated 111-story catalog (through Week 16 recaps / Week 17 previews).

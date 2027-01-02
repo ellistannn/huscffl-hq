@@ -549,11 +549,18 @@ def week17_graphic(key):
                 v=vals[i];yy=y+9+j*28;w=max(0,570*v/mx);out.extend([f'<rect x="22" y="{yy}" width="570" height="17" rx="4" fill="#e5ebf1"/>',f'<rect x="22" y="{yy}" width="{w:.2f}" height="17" rx="4" fill="{c}"/>',label(658,yy+14,f'{v:.2f}',14,anchor='end',weight=700)])
         return frame(title,subtitle,h,''.join(out),'; '.join(f'{cat}: '+', '.join(f'{n} {vals[i]:.2f}' for n,vals,c in series) for i,cat in enumerate(categories)))
     if kind=='scorecards':
-        out=['<section class="recap-scorecards" aria-label="Week 16 final scores">']
+        # Keep the card layout independent of site CSS, which may differ across releases.
+        out=['<section class="recap-scorecards" aria-label="Week 16 final scores" style="display:grid;gap:10px;margin:24px 0;max-width:100%">']
         for a,b in W16W17['matchups']:
             def side(k):
-                x=t[k];return f'<div class="recap-scoreteam"><img loading="lazy" src="assets/team-logos/{k}.png" alt="{esc(x["name"])} logo"><span>{esc(x["name"])}</span><strong>{x["score"]:.2f}</strong></div>'
-            out.append('<div class="recap-scorecard">'+side(a)+'<span class="recap-score-vs">FINAL</span>'+side(b)+'</div>')
+                x=t[k]
+                return (
+                    '<div class="recap-scoreteam" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;min-width:0">'
+                    f'<img loading="lazy" src="assets/team-logos/{k}.png" alt="{esc(x["name"])} logo" width="48" height="48" style="display:block;width:48px;height:48px;max-width:100%;object-fit:contain;flex:none">'
+                    f'<span style="font-size:13px;line-height:1.25;font-weight:600;overflow-wrap:anywhere;max-width:100%">{esc(x["name"])}</span>'
+                    f'<strong style="font-size:19px;line-height:1.15;font-variant-numeric:tabular-nums">{x["score"]:.2f}</strong></div>'
+                )
+            out.append('<div class="recap-scorecard" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:10px;padding:14px 10px;border:1px solid #e1e6ef;border-radius:12px;background:#f8fafc;color:#151c30;max-width:100%;box-sizing:border-box">'+side(a)+'<span class="recap-score-vs" style="font-size:10px;line-height:1;font-weight:700;letter-spacing:.08em;color:#657087;white-space:nowrap">FINAL</span>'+side(b)+'</div>')
         return ''.join(out)+'</section>'
     if kind in ('league-scoring','top-offense','top-defense'):
         field={'league-scoring':'score','top-offense':'offense','top-defense':'defense'}[kind]

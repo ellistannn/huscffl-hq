@@ -46,4 +46,14 @@ for(const w of [13,14,15,16,17]){
 assert(stories.filter(a=>a.week===12&&a.bodyHtml.includes('<svg')).length>=6,'Week 12 visuals');
 assert.strictEqual(stories.filter(a=>a.week===16&&a.type==='recap').length,6);
 assert.strictEqual(stories.filter(a=>a.week===17&&a.type==='preview').length,3);
-console.log('PASS: 111 unique stories, all teams/types, Weeks 10-17, inclusive league articles, SVG visuals and season filter.');
+const w16roundup=stories.find(a=>a.id==='2026-week-16-recap-league-roundup');
+const cards=w16roundup.bodyHtml.match(/<section class="recap-scorecards"[\s\S]*?<\/section>/)[0];
+const logos=cards.match(/<img [^>]+>/g);
+assert.strictEqual(logos.length,10,'Week 16 must display ten franchise logos');
+assert.strictEqual((cards.match(/class="recap-scorecard"/g)||[]).length,5,'Week 16 must display five matchup cards');
+assert.strictEqual((cards.match(/grid-template-columns:minmax\(0,1fr\) auto minmax\(0,1fr\)/g)||[]).length,5,'Scorecards must have responsive columns');
+for(const tag of logos){
+ assert(tag.includes('width="48" height="48"')&&tag.includes('width:48px;height:48px;max-width:100%;object-fit:contain'),'Unconstrained logo dimensions: '+tag);
+ const src=tag.match(/src="([^"]+)"/)[1];assert(fs.existsSync(path.join(root,src)), 'Missing logo: '+src);
+}
+console.log('PASS: 111 unique stories, all teams/types, Weeks 10-17, inclusive league articles, SVG visuals, season filter, and sized matchup logos.');

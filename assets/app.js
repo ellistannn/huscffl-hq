@@ -325,6 +325,50 @@ function renderHeadToHead(roster){
   return `<div class="h2h-heading"><div><div class="eyebrow">RIVALRY TRACKER · EST. 2025</div><h3>Head-to-head records</h3></div><label class="muted">Season <select id="h2hSeasonSelect" aria-label="Head-to-head season">${options}</select></label></div><p class="muted">${played} completed matchups · ${selected==='all'?'2025–present':selected}</p><div class="h2h-scroll"><table class="standings-table h2h-table"><thead><tr><th>Opponent</th><th>W–L–T</th><th>Games</th><th>PF</th><th>PA</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>${warning}<p class="muted h2h-note">Includes completed regular-season and postseason matchups. For historical franchises whose names or ownership changed, configure the roster mapping before relying on totals.</p>`;
 }
 function rebuildWeekOptions(){const ws=$('#weekSelect');const max=seasonWeeks(state.coverageSeason);ws.replaceChildren(new Option('All weeks','all'));for(let w=1;w<=max;w++)ws.add(new Option(`Week ${w}`,String(w)));if(state.week!=='all'&&Number(state.week)>max)state.week='all';ws.value=state.week;$('#coverageSeason').value=state.coverageSeason;}
+// Responsive browser-only navigation: no installation or PWA features.
+const mobilePrimaryViews=['home','standings','playoffs','teams'];
+function updateMobileNavigation(){
+ const active=mobilePrimaryViews.includes(state.view)?state.view:'more';
+ $$('.mobile-tab[data-mobile-view]').forEach(button=>{
+  const selected=button.dataset.mobileView===active;
+  button.classList.toggle('is-current',selected);
+  button.setAttribute('aria-current',selected?'page':'false');
+ });
+}
+function mobileNavigate(view){
+ if(!['home','standings','playoffs','teams','archive','scoring','transactions','players','constitution'].includes(view))return;
+ state.view=view;state.article=null;
+ if(!['home','teams','archive'].includes(view))state.team='all';
+ const sheet=$('#mobileMoreSheet'),toggle=$('#mobileMoreButton');
+ if(sheet)sheet.hidden=true;
+ if(toggle)toggle.setAttribute('aria-expanded','false');
+ change();pageTop();
+}
+function setupMobileNavigation(){
+ const nav=$('#mobileBottomNav'),sheet=$('#mobileMoreSheet'),toggle=$('#mobileMoreButton');
+ if(!nav||!sheet||!toggle)return;
+ nav.addEventListener('click',e=>{
+  const target=e.target.closest('[data-mobile-view]');
+  if(!target)return;
+  const view=target.dataset.mobileView;
+  if(view==='more'){
+   const open=sheet.hidden;
+   sheet.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+   if(open)sheet.querySelector('[data-mobile-dismiss]')?.focus();
+  }else mobileNavigate(view);
+ });
+ sheet.addEventListener('click',e=>{
+  if(e.target===sheet||e.target.closest('[data-mobile-dismiss]')){
+   sheet.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();return;
+  }
+  const target=e.target.closest('[data-mobile-destination]');
+  if(target)mobileNavigate(target.dataset.mobileDestination);
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!sheet.hidden){sheet.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus()}
+ });
+ updateMobileNavigation();
+}
 function setupSelectors(){
  const ts=$('#teamSelect'),ws=$('#weekSelect'),picker=$('#teamLogoPicker');
  for(const t of state.config.teams)ts.add(new Option(t.name,t.id));
@@ -351,41 +395,7 @@ function setupSelectors(){
 }
 function articleMatches(a){const teamMatch=state.team==='all'||a.teams?.includes('all')||a.teams?.includes(state.team);return teamMatch&&String(a.season)===state.coverageSeason&&(state.week==='all'||String(a.week)===state.week)&&(state.type==='all'||a.type===state.type);}
 function sortedStories(){return state.stories.filter(articleMatches).sort((a,b)=>b.season-a.season||b.week-a.week||String(b.date).localeCompare(String(a.date)))}
-function leagueEditorialThumbnail(a){
- const themes={
-  '7-recap':'Contenders & pretenders',
-  '8-recap':'Unbeaten leader',
-  '8-preview':'First place on the line',
-  '9-recap':'One perfect record',
-  '10-recap':'Escape & heartbreak',
-  '10-preview':'The pressure builds',
-  '11-recap':'Rivalry week results',
-  '11-preview':'The byepocalypse',
-  '12-recap':'Perfect season ends',
-  '12-preview':'Thanksgiving rivalries',
-  '13-recap':'The penultimate twist',
-  '13-preview':'Two weeks to decide',
-  '14-recap':'Playoff field set',
-  '14-preview':'Playoff decision day',
-  '15-recap':'Quarterfinal results',
-  '15-preview':'Playoff quarterfinals',
-  '16-recap':'Semifinal results',
-  '16-preview':'Christmas semifinals',
-  '17-preview':'Championship weekend'
- };
- const preview=a.type==='preview',type=preview?'PREVIEW':'RECAP';
- const title=(String(a.season)==='2026'?themes[a.week+'-'+a.type]:null)||(preview?'Matchup watch':'League roundup');
- // Use the complete, unfiltered same-week coverage to pick the participating franchise marks.
- const participating=new Set(state.stories.filter(x=>String(x.season)===String(a.season)&&Number(x.week)===Number(a.week)&&x.type===a.type).flatMap(articleTeamIds));
- const ids=state.config.teams.map(t=>t.id).filter(id=>!participating.size||participating.has(id)).slice(0,10);
- const columns=Math.max(2,Math.min(5,Math.ceil(ids.length/2)));
- return '<div class="league-editorial-thumb '+(preview?'league-editorial-preview':'league-editorial-recap')+'">'+
-  '<div class="league-editorial-copy"><span class="league-editorial-kicker">WEEK '+safe(a.week)+' · '+type+'</span>'+
-  '<span class="league-editorial-title">'+safe(title)+'</span></div>'+
-  '<div class="league-editorial-logos league-editorial-cols-'+columns+'">'+ids.map(id=>
-    '<img class="league-editorial-logo" src="'+safe(teamLogoSrc(id))+'" alt="" width="24" height="24" loading="lazy">').join('')+'</div></div>';
-}
-function storyCard(a){const art=document.createElement('article');art.className='story';const ids=articleTeamIds(a);const editorial=!ids.length&&a.teams?.includes('all')&&['recap','preview'].includes(a.type);const hero=ids.length?`<div class="story-logo-row">${ids.slice(0,2).map(id=>teamLogoMarkup(id,teamName(id),'story-logo')).join(ids.length===2?'<span class="story-versus">VS</span>':'')}</div>`:editorial?leagueEditorialThumbnail(a):`<div class="story-mark">${a.type==='preview'?'VS':a.type==='recap'?'W':'H'}</div>`;art.innerHTML=`<div class="story-image${editorial?' story-image-editorial':''}" aria-hidden="true">${hero}</div><div class="story-body"><span class="tag">${safe(a.type)} · ${safe(a.season)} · WEEK ${safe(a.week)}</span><h3>${safe(a.title)}</h3><p>${safe(a.summary)}</p><button type="button">Read story →</button></div>`;art.querySelector('button').onclick=()=>{state.article=a.id;state.view='article';change()};return art;}
+function storyCard(a){const art=document.createElement('article');art.className='story';const ids=articleTeamIds(a);const hero=ids.length?`<div class="story-logo-row">${ids.slice(0,2).map(id=>teamLogoMarkup(id,teamName(id),'story-logo')).join(ids.length===2?'<span class="story-versus">VS</span>':'')}</div>`:`<div class="story-editorial-art"><span class="story-editorial-kicker">${a.type==='preview'?'MATCHUP PREVIEW':a.type==='recap'?'WEEKLY RECAP':'LEAGUE FEATURE'} · WEEK ${safe(a.week)}</span><strong class="story-editorial-title">${safe(a.title)}</strong></div>`;art.innerHTML=`<div class="story-image" aria-hidden="true">${hero}</div><div class="story-body"><span class="tag">${safe(a.type)} · ${safe(a.season)} · WEEK ${safe(a.week)}</span><h3>${safe(a.title)}</h3><p>${safe(a.summary)}</p><button type="button">Read story →</button></div>`;art.querySelector('button').onclick=()=>{state.article=a.id;state.view='article';change()};return art;}
 function renderStories(el,stories){el.replaceChildren();if(!stories.length){el.innerHTML='<div class="empty">No coverage matches these filters yet. Upload a recap or preview Markdown file to the articles folder.</div>';return}stories.forEach(a=>el.appendChild(storyCard(a)))}
 // Rank movement is shown only when the displayed ranking matches a saved
 // completed-week snapshot. Historical comparisons are never inferred from live totals.
@@ -629,8 +639,19 @@ function bracketCompetitionMarkup(kind,compact=false){
  }
  // Sleeper recorded advancement is authoritative; do not infer the final if the outcome is pending.
  const finalRound=championship?3:2;
- const final=data.find(x=>bracketIsTitleFinal(x,kind)&&Number(championship?x.w:x.l)>0);
- const rosterId=final?Number(championship?final.w:final.l):null;
+ const final=data.find(x=>bracketIsTitleFinal(x,kind));
+ const finalMatch=final?bracketScorecard(final,kind):null;
+ // Sleeper's losers-bracket w/l fields describe bracket progression, NOT
+ // the HUSCFFL inverted Toilet Bowl's actual last-place finisher. The lower
+ // Week 16 FINAL score is 10th place; never announce a result before final.
+ let rosterId=null;
+ if(championship){
+  if(final&&Number(final.w)>0)rosterId=Number(final.w);
+ }else if(finalMatch&&finalMatch.confirmed&&finalMatch.sides.every(Boolean)
+   &&finalMatch.scores.every(v=>v!==null&&Number.isFinite(v))
+   &&finalMatch.scores[0]!==finalMatch.scores[1]){
+  rosterId=finalMatch.sides[finalMatch.scores[0]<finalMatch.scores[1]?0:1];
+ }
  const result=rosterId?bracketRosterTeam(rosterId):null;
  const banner=result&&!compact?`<div class="bracket-final-result"><span role="img" aria-label="${championship?'Championship trophy':'Toilet Bowl'}">${championship?'🏆':'💩'}</span> ${championship?'League Champion':'Last-Place Finisher'}: ${teamLogoMarkup(result,teamName(result),'bracket-team-logo')}<strong>${safe(teamName(result))}</strong></div>`:'';
  return `<section class="postseason-competition panel ${championship?'bracket-title':'bracket-toilet'}"><div class="bracket-competition-head"><div><div class="eyebrow">${championship?'THE ROAD TO THE TITLE':'THE ROAD TO THE TOILET BOWL'}</div><h3>${title}</h3><p class="muted">${note}</p></div><span class="bracket-count">${championship?'6 TEAMS':'4 TEAMS'}</span></div>${content}${banner}</section>`;
@@ -771,7 +792,7 @@ async function loadPostseasonBrackets(force=false){
 
 function render(){if(!state.config)return;document.title='HUSCFFL | League Headquarters';$('#teamSelect').value=state.team;
  $$('[data-team-choice]').forEach(btn=>{const active=btn.dataset.teamChoice===state.team;btn.classList.toggle('is-selected',active);btn.setAttribute('aria-pressed',String(active));});
- $('#weekSelect').value=state.week;renderTeamPanel();renderTeamScoring();renderTeamRankings();renderTeamArticles();renderScoring();renderTopPlayers();renderPlayerDatabase();setupTeamTabs();renderPowerAndTools();let stories=sortedStories();renderStories($('#featuredStories'),stories.slice(0,6));renderStories($('#archiveStories'),stories);$('#storyCount').textContent=`${stories.length} ${stories.length===1?'story':'stories'}`;renderTable($('#homeStandings'),10,String(state.config.season));renderTable($('#fullStandings'));const standingsPicker=$('#standingsSeason');if(standingsPicker)standingsPicker.value=state.standingsSeason;const toolbar=$('.toolbar');if(toolbar)toolbar.hidden=!['home','archive','teams'].includes(state.view);const leagueSummary=$('.home-league-grid');if(leagueSummary)leagueSummary.hidden=state.team!=='all';renderTeams();$$('[data-type]').forEach(b=>b.classList.toggle('on',b.dataset.type===state.type));$$('.view').forEach(v=>v.hidden=v.id!==`${state.view}View`);$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===state.view));if(state.view==='article')renderArticle();renderTransactions();renderPostseasonBrackets();}
+ $('#weekSelect').value=state.week;renderTeamPanel();renderTeamScoring();renderTeamRankings();renderTeamArticles();renderScoring();renderTopPlayers();renderPlayerDatabase();setupTeamTabs();renderPowerAndTools();let stories=sortedStories();renderStories($('#featuredStories'),stories.slice(0,6));renderStories($('#archiveStories'),stories);$('#storyCount').textContent=`${stories.length} ${stories.length===1?'story':'stories'}`;renderTable($('#homeStandings'),10,String(state.config.season));renderTable($('#fullStandings'));const standingsPicker=$('#standingsSeason');if(standingsPicker)standingsPicker.value=state.standingsSeason;const toolbar=$('.toolbar');if(toolbar)toolbar.hidden=!['home','archive','teams'].includes(state.view);const leagueSummary=$('.home-league-grid');if(leagueSummary)leagueSummary.hidden=state.team!=='all';renderTeams();$$('[data-type]').forEach(b=>b.classList.toggle('on',b.dataset.type===state.type));$$('.view').forEach(v=>v.hidden=v.id!==`${state.view}View`);$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===state.view));updateMobileNavigation();if(state.view==='article')renderArticle();renderTransactions();renderPostseasonBrackets();}
 
 /* Sleeper transaction history, read-only. Weekly transactions may contain pending / failed records. */
 function setupTransactionControls(){
@@ -1303,7 +1324,7 @@ function renderPowerAndTools(){
  }
 }
 
-async function init(){try{const [config,stories]=await Promise.all([fetch('data/config.json').then(r=>{if(!r.ok)throw Error('config.json missing');return r.json()}),fetch('data/stories.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('stories.json missing');return r.json()})]);state.config=config;state.stories=stories;state.playerYears=[state.playerYear];state.playerWeeks=Array.from({length:seasonWeeks(state.playerYear)},(_,i)=>i+1);urlState();setupSelectors();render();loadRankHistory();loadConstitution();loadLive();loadPostseasonBrackets();setInterval(()=>{if(!document.hidden)loadPostseasonBrackets()},300000);setInterval(loadTransactions,300000);loadPlayerScores();}catch(err){console.error(err);$('#dataStatus').textContent='Unable to load site files. Use GitHub Pages or a local server.'}}
+async function init(){try{const [config,stories]=await Promise.all([fetch('data/config.json').then(r=>{if(!r.ok)throw Error('config.json missing');return r.json()}),fetch('data/stories.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('stories.json missing');return r.json()})]);state.config=config;state.stories=stories;state.playerYears=[state.playerYear];state.playerWeeks=Array.from({length:seasonWeeks(state.playerYear)},(_,i)=>i+1);urlState();setupSelectors();setupMobileNavigation();render();loadRankHistory();loadConstitution();loadLive();loadPostseasonBrackets();setInterval(()=>{if(!document.hidden)loadPostseasonBrackets()},300000);setInterval(loadTransactions,300000);loadPlayerScores();}catch(err){console.error(err);$('#dataStatus').textContent='Unable to load site files. Use GitHub Pages or a local server.'}}
 function setupBackToTop(){const b=$('#backToTop');if(!b)return;const update=()=>{b.hidden=window.scrollY<500};window.addEventListener('scroll',update,{passive:true});update();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))}
 setupBackToTop();
 init();

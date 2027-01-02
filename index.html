@@ -6,11 +6,31 @@
   <title>HUSCFFL | League Headquarters</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/styles.css?v=24.5.7-editorial-thumbs1">
+  <link rel="stylesheet" href="assets/styles.css?v=25.0.1">
 </head>
 <body>
   <header class="masthead"><div class="shell head-inner"><a class="brand" href="./"><img class="brand-logo" src="assets/huscffl-logo.png" alt="HUSCFFL league shield"><span><strong>HIGH UP SOCIAL CLUB</strong><small>FANTASY FOOTBALL LEAGUE</small></span></a><div class="season-label">2026 SEASON <span class="dot"></span> DYNASTY • SUPERFLEX • TEP • IDP</div></div></header>
   <div class="nav-wrap"><nav class="shell nav" aria-label="Main navigation"><button class="nav-item active" data-view="home">Home</button><button class="nav-item" data-view="archive">Weekly coverage</button><button class="nav-item" data-view="teams">My team</button><button class="nav-item" data-view="standings">Standings</button><button class="nav-item" data-view="playoffs">Playoffs</button><button class="nav-item" data-view="scoring">Scoring Statistics</button><button class="nav-item" data-view="transactions">Transactions</button><button class="nav-item" data-view="players">Players</button><button class="nav-item" data-view="constitution">Constitution</button></nav></div>
+  <!-- Browser-only mobile navigation; desktop navigation remains untouched. -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Mobile primary navigation">
+    <button type="button" class="mobile-tab" data-mobile-view="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-7v-6h-4v6H3z"/></svg><span>Home</span></button>
+    <button type="button" class="mobile-tab" data-mobile-view="standings" aria-label="Standings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9M10 20V4h4v16M16 20v-9h4v9"/></svg><span>Standings</span></button>
+    <button type="button" class="mobile-tab" data-mobile-view="playoffs" aria-label="Playoffs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v8a5 5 0 0 1-10 0V3ZM7 5H3v3a4 4 0 0 0 4 4M17 5h4v3a4 4 0 0 1-4 4M12 16v4m-5 0h10"/></svg><span>Playoffs</span></button>
+    <button type="button" class="mobile-tab" data-mobile-view="teams" aria-label="My Team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>My Team</span></button>
+    <button type="button" class="mobile-tab" data-mobile-view="more" id="mobileMoreButton" aria-label="More sections" aria-expanded="false" aria-controls="mobileMoreSheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>More</span></button>
+  </nav>
+  <div id="mobileMoreSheet" class="mobile-more-backdrop" hidden>
+    <section class="mobile-more-sheet" role="dialog" aria-modal="true" aria-label="Other league sections">
+      <div class="mobile-more-head"><strong>Explore HUSCFFL</strong><button type="button" data-mobile-dismiss aria-label="Close menu">✕</button></div>
+      <div class="mobile-more-links">
+        <button type="button" data-mobile-destination="archive">Weekly Coverage <span>›</span></button>
+        <button type="button" data-mobile-destination="scoring">Scoring Statistics <span>›</span></button>
+        <button type="button" data-mobile-destination="transactions">Transactions <span>›</span></button>
+        <button type="button" data-mobile-destination="players">Player Database <span>›</span></button>
+        <button type="button" data-mobile-destination="constitution">League Constitution <span>›</span></button>
+      </div>
+    </section>
+  </div>
   <main class="shell">
     <section class="hero"><div class="hero-copy"><div class="eyebrow">THE OFFICIAL LEAGUE JOURNAL</div><h1>Every week.<br><em>Every rivalry.</em><br>Every story.</h1><p>Recaps, previews and league-wide analysis — plus a personalized headquarters for every manager.</p><div class="hero-actions"><button class="primary" data-go="archive">Explore coverage <span>→</span></button><button class="secondary" data-go="teams">View my team</button></div></div><div class="hero-graphic" aria-hidden="true"><img class="hero-logo" src="assets/huscffl-logo.png" alt=""><div class="hero-overlay">EST. 2025 · THE LOVE OF THE GAME</div></div></section>
     <div class="toolbar"><div class="team-logo-filter"><span class="team-selector-label" id="teamLogoPickerLabel">YOUR TEAM</span><div id="teamLogoPicker" class="team-logo-picker" role="group" aria-labelledby="teamLogoPickerLabel"></div><select id="teamSelect" hidden aria-hidden="true" tabindex="-1"><option value="all">All teams — league view</option></select></div><div><label for="coverageSeason">SEASON</label><select id="coverageSeason"><option value="2026">2026</option><option value="2025">2025</option></select></div><div><label for="weekSelect">WEEK</label><select id="weekSelect"><option value="all">All weeks</option></select></div><button class="reset" id="resetFilters">Clear filters ↺</button><span id="dataStatus" class="status" role="status">Loading league data…</span></div>
@@ -26,5 +46,5 @@
   </main>
   <footer class="footer"><div class="shell footer-inner"><span>HUSCFFL · EST. 2025</span><span>Independent league site · <a href="https://sleeper.com/" target="_blank" rel="noopener noreferrer">Powered by Sleeper</a></span></div></footer>
   <button id="backToTop" type="button" class="back-to-top" aria-label="Back to top" title="Back to top" hidden>↑</button>
-  <script src="assets/app.js?v=24.5.7-editorial-thumbs1" defer></script>
+  <script src="assets/app.js?v=25.0.1" defer></script>
 </body></html>

@@ -1,4 +1,23 @@
-## v24.5.7 — Rank-history workflow repair (December 2026)
+# HUSCFFL League Headquarters — Release Notes
+
+## v25.0.1 — Editorial thumbnail preservation and Constitution schedule correction (January 2027)
+
+- **Constitution §2.4:** Corrected only “Loser in Week 17 = Last Place” to **“Loser in Week 16 = Last Place”** in both `data/constitution.md` and the deployed `data/constitution.html`. Other Constitution text is unchanged.
+- **Article card thumbnails:** Replaced the generic “W” and “VS” placeholders on league-wide recap/preview cards with distinct, descriptive artwork using each article’s actual title, week and coverage type. Existing matchup cards retain the same team-logo styling and rounded corners. No article text, image/SVG content or metadata was rewritten.
+- **Editorial preservation:** All 102 Markdown articles and the generated `data/stories.json` remain byte-for-byte identical to v25.0. Embedded charts, article visuals, sources and filters are unchanged.
+- **Upgrade from v25.0:** Replace `index.html`, `assets/app.js`, `assets/styles.css`, `data/constitution.md`, `data/constitution.html`, and `README.md`. Keep live ranking history, weekly stats, articles newer than the baseline and workflow files.
+
+
+## v25.0 — Mobile browser UI and Toilet Bowl correction (January 2027)
+
+- **Mobile web, not a standalone app:** New fixed five-destination bottom navigation (Home, Standings, Playoffs, My Team, More) on screen widths up to 760px. The More sheet opens Weekly Coverage, Scoring Statistics, Transactions, Player Database, and Constitution. The existing desktop navigation and GitHub Pages hosting remain unchanged.
+- **Touch-focused mobile styling:** Responsive header, improved card spacing, touch targets, bracket horizontal scrolling, and safe-area padding. No PWA manifest, service worker, install prompt, or app-store distribution.
+- **Toilet Bowl Week 16 final correction:** The last-place finisher (10th) is the **lower-scoring, losing franchise** in the actual Week 16 final, not the `l` value of Sleeper's inverted losers-bracket metadata. The 💩 result banner appears only when the matchup is confirmed and both actual final scores are available and unequal. Week 15 inverted advancement is unchanged.
+- **Preservation:** All 102 editorial articles from the Week 15 recap / Week 16 preview sync, connected Playoffs brackets, standing and HPI-F data, and v24.5.7 ranking-history Node.js fix retained. No article rewrites or roster-data changes.
+- **Upgrade from v24.5.7:** Replace only `index.html`, `assets/app.js`, `assets/styles.css`, and `README.md`. Do **not** overwrite live `data/rank-history.json`, NFL-wide player-statistics exports, player names, live stories, or articles updated after this packaged baseline.
+- **Validation:** JavaScript syntax, 375/390/768/1280px isolated browser layout/navigation tests, Toilet Bowl result and pending-match tests, 102-article catalog verification, ZIP integrity. Live Sleeper integration and GitHub Pages push have not been independently verified.
+
+v24.5.7 — Rank-history workflow repair (December 2026)
 
 - Corrected the `ReferenceError: window is not defined` crash in GitHub Actions. The bracket resize handler in `assets/app.js` now registers only in browsers; Node's HPI-F VM can evaluate shared functions safely.
 - The ranking-history job computes official regular-season standings **only through Week 14**, even when the NFL/player exporter has advanced into the playoffs. This prevents playoff scores from changing regular-season seeding.

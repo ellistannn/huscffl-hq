@@ -49,7 +49,7 @@ o   Must be removed after 2 years of NFL experience
 o   6 Teams qualify
 o   Top 2 seeds get a Week 15 bye
 ·         Toilet Bowl: Seeds 7–10 compete
-o   Loser in Week 17 = Last Place
+o   Loser in Week 16 = Last Place
 
 ### 2.5 Team Names:
 ·         All team names must include a real geographic reference (city, state, neighborhood, region) that reflects the manager’s identity

@@ -519,6 +519,72 @@ def semi_graphic(key):
 
 
 
+
+W16W17 = json.loads((ROOT/'data/week16_recap_week17_finals.json').read_text(encoding='utf-8'))
+
+def week17_graphic(key):
+    """Self-contained responsive SVG: no external stylesheet or chart library."""
+    import math
+    t=W16W17['teams']; parts=key.split(':'); kind=parts[0]; a,b=(parts[1:] if len(parts)==3 else (None,None))
+    palette=['#245a91','#b64b65','#27826d','#bb8033']; esc=lambda x:html.escape(str(x),quote=True)
+    def frame(title,subtitle,h,body,desc):
+        return (f'<figure style="margin:24px 0;padding:0;max-width:100%;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 {h}" role="img" aria-label="{esc(title)}" style="display:block;width:100%;height:auto;background:#f8fafc;border:1px solid #dce4ee;border-radius:12px;font-family:Arial,sans-serif;overflow:hidden;"><title>{esc(title)}</title><desc>{esc(desc)}</desc><rect width="680" height="{h}" fill="#f8fafc" rx="12"/><text x="22" y="30" fill="#172942" font-size="20" font-weight="700">{esc(title)}</text><text x="22" y="52" fill="#53647a" font-size="13">{esc(subtitle)}</text>{body}<text x="22" y="{h-12}" fill="#65748a" font-size="11" letter-spacing="1">HUSCFFL  /  2026 SEASON  /  WEEK 16</text></svg></figure>')
+    def label(x,y,s,sz=13,fill='#24364d',anchor='start',weight=400):
+        return f'<text x="{x}" y="{y}" font-size="{sz}" fill="{fill}" text-anchor="{anchor}" font-weight="{weight}">{esc(s)}</text>'
+    def bars(title,subtitle,rows,limit=None):
+        # Rows: label, value, color. Leave enough room for names, even on narrow layouts.
+        mx=limit or max(1,max(v for _,v,_ in rows))*1.08; h=90+len(rows)*47; out=[]
+        for i,(n,v,c) in enumerate(rows):
+            y=75+i*47; width=max(0,636*v/mx)
+            out += [label(22,y,n,15,weight=600),label(658,y,f'{v:.2f}',15,anchor='end',weight=700),f'<rect x="22" y="{y+8}" width="636" height="11" rx="5" fill="#e5ebf1"/>',f'<rect x="22" y="{y+8}" width="{min(636,width):.2f}" height="11" rx="5" fill="{c}"/>']
+        return frame(title,subtitle,h,''.join(out),'; '.join(f'{n}: {v:.2f}' for n,v,_ in rows))
+    def grouped(title,subtitle,categories,series):
+        # Rows grouped by category; bars share a zero baseline.
+        mx=max(1,max(v for _,vals,_ in series for v in vals))*1.08; h=111+len(categories)*(29+28*len(series));out=[]
+        for j,(n,_,c) in enumerate(series):
+            x=22+j*325;out.extend([f'<rect x="{x}" y="68" width="12" height="12" rx="2" fill="{c}"/>',label(x+19,79,n,14,weight=600)])
+        for i,cat in enumerate(categories):
+            y=103+i*(29+28*len(series));out.append(label(22,y,cat,14,weight=700))
+            for j,(_,vals,c) in enumerate(series):
+                v=vals[i];yy=y+9+j*28;w=max(0,570*v/mx);out.extend([f'<rect x="22" y="{yy}" width="570" height="17" rx="4" fill="#e5ebf1"/>',f'<rect x="22" y="{yy}" width="{w:.2f}" height="17" rx="4" fill="{c}"/>',label(658,yy+14,f'{v:.2f}',14,anchor='end',weight=700)])
+        return frame(title,subtitle,h,''.join(out),'; '.join(f'{cat}: '+', '.join(f'{n} {vals[i]:.2f}' for n,vals,c in series) for i,cat in enumerate(categories)))
+    if kind=='scorecards':
+        out=['<section class="recap-scorecards" aria-label="Week 16 final scores">']
+        for a,b in W16W17['matchups']:
+            def side(k):
+                x=t[k];return f'<div class="recap-scoreteam"><img loading="lazy" src="assets/team-logos/{k}.png" alt="{esc(x["name"])} logo"><span>{esc(x["name"])}</span><strong>{x["score"]:.2f}</strong></div>'
+            out.append('<div class="recap-scorecard">'+side(a)+'<span class="recap-score-vs">FINAL</span>'+side(b)+'</div>')
+        return ''.join(out)+'</section>'
+    if kind in ('league-scoring','top-offense','top-defense'):
+        field={'league-scoring':'score','top-offense':'offense','top-defense':'defense'}[kind]
+        title={'score':'Week 16 scoring leaders','offense':'Top three offenses','defense':'Top three IDP defenses'}[field]
+        order=sorted(t.values(),key=lambda x:-x[field])[:(10 if field=='score' else 3)]
+        return bars(title,'Final Week 16 starter points',[(x['name'],x[field],palette[0] if field!='defense' else palette[2]) for x in order])
+    A,B=t[a],t[b]
+    if kind=='units':
+        return grouped('Offense vs. IDP defense','Week 16 actual starting points',['Offense','Defense'],[(x['short'],[x['offense'],x['defense']],palette[i]) for i,x in enumerate([A,B])])
+    if kind=='players':
+        return bars('Six standout starters','Week 16 individual fantasy points',[(p['name']+' · '+x['short'],p['points'],palette[i]) for i,x in enumerate([A,B]) for p in x['top_players']])
+    if kind=='recent':
+        return grouped('Recent form and regular-season baseline','Historical averages and scores • not projections',['Regular-season PPG','Last three played games','Week 16 final'],[(x['short'],[x['regular_avg'],x['recent_avg'],x['score']],palette[i]) for i,x in enumerate([A,B])])
+    if kind=='form':
+        h=350; out=[]; hi=math.ceil(max(p['points'] for x in [A,B] for p in x['history'])/50)*50
+        xx=lambda w:45+(w-1)*605/15; yy=lambda v:270-v/hi*178
+        for v in range(0,hi+1,100):
+            y=yy(v);out.extend([f'<line x1="45" y1="{y}" x2="650" y2="{y}" stroke="#dbe3ed"/>',label(39,y+4,v,11,anchor='end')])
+        for i,x in enumerate([A,B]):
+            c=palette[i];out.extend([f'<circle cx="{24+i*325}" cy="72" r="5" fill="{c}"/>',label(36+i*325,77,x['name'],14,weight=700)])
+            # No fabricated marker or line across a playoff bye.
+            weeks={p['week']:p['points'] for p in x['history']}
+            for w,v in sorted(weeks.items()):
+                if w-1 in weeks:out.append(f'<line x1="{xx(w-1)}" y1="{yy(weeks[w-1]):.1f}" x2="{xx(w)}" y2="{yy(v):.1f}" stroke="{c}" stroke-width="3"/>')
+                out.append(f'<circle cx="{xx(w)}" cy="{yy(v):.1f}" r="3.5" fill="{c}"><title>Week {w}: {v:.2f}</title></circle>')
+        for w in range(1,17):out.append(label(xx(w),289,w,12,anchor='middle'))
+        out.append(label(347,312,'NFL week',13,anchor='middle'))
+        return frame('Scoring through Week 16','Completed games only • playoff bye shown as a gap',h,''.join(out),'; '.join(x['name']+': '+', '.join(f"W{p['week']}: {p['points']:.2f}" for p in x['history']) for x in [A,B]))
+    raise ValueError('Unknown Week 16/17 graphic '+key)
+
+
 def markdown_to_html(text):
     out, paragraph, list_items = [], [], []
     def flush():
@@ -565,6 +631,8 @@ def markdown_to_html(text):
                 graph.append(f'<div class="wk9-chart-row"><span class="wk9-chart-name">{html.escape(name)}</span><span class="wk9-chart-track"><span class="wk9-chart-fill" style="width:{width:.2f}%"></span></span><strong class="wk9-chart-value">{value:.2f}</strong></div>')
             graph.append('</div>')
             out.append(''.join(graph))
+        elif line.startswith('{{week17-graphic:') and line.endswith('}}'):
+            flush();out.append(week17_graphic(line[len('{{week17-graphic:'):-2]))
         elif line.startswith('{{semi-graphic:') and line.endswith('}}'):
             flush();out.append(semi_graphic(line[len('{{semi-graphic:'):-2]))
         elif line.startswith('{{playoff-graphic:') and line.endswith('}}'):

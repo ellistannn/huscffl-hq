@@ -1,0 +1,1794 @@
+{
+  "teams": {
+    "new-york-noodles": {
+      "name": "New York Noodles",
+      "short": "New York",
+      "score": 236.94,
+      "offense": 118.14,
+      "defense": 118.8,
+      "optimal": 393.39,
+      "efficiency": 60.23,
+      "regular_avg": 289.4,
+      "recent_avg": 276.67,
+      "history": [
+        {
+          "week": 1,
+          "points": 311.73,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 2,
+          "points": 351.49,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 3,
+          "points": 271.22,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 4,
+          "points": 308.59,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 5,
+          "points": 323.56,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 6,
+          "points": 279.8,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 7,
+          "points": 277.67,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 8,
+          "points": 291.77,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 9,
+          "points": 302.25,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 10,
+          "points": 213.16,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 11,
+          "points": 294.45,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 12,
+          "points": 232.91,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 13,
+          "points": 284.56,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 14,
+          "points": 308.5,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 16,
+          "points": 236.94,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        }
+      ],
+      "record": "13–1",
+      "top_players": [
+        {
+          "player_id": "8329",
+          "name": "Devin Lloyd",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "CAR",
+          "points": 31.0,
+          "slot": "LB"
+        },
+        {
+          "player_id": "4984",
+          "name": "Josh Allen",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "BUF",
+          "points": 26.14,
+          "slot": "QB"
+        },
+        {
+          "player_id": "12492",
+          "name": "Pat Bryant",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "DEN",
+          "points": 22.1,
+          "slot": "WR"
+        }
+      ]
+    },
+    "seattle-supersonics": {
+      "name": "Seattle Supersonics",
+      "short": "Seattle",
+      "score": 220.78,
+      "offense": 117.08,
+      "defense": 103.7,
+      "optimal": 304.02,
+      "efficiency": 72.62,
+      "regular_avg": 248.07,
+      "recent_avg": 261.29,
+      "history": [
+        {
+          "week": 1,
+          "points": 253.8,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 2,
+          "points": 223.71,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 3,
+          "points": 309.3,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 4,
+          "points": 263.38,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 5,
+          "points": 284.26,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 6,
+          "points": 206.53,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 7,
+          "points": 214.57,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 8,
+          "points": 202.37,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 9,
+          "points": 274.74,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 10,
+          "points": 249.3,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 11,
+          "points": 235.01,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 12,
+          "points": 271.41,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 13,
+          "points": 224.85,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 14,
+          "points": 259.78,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 15,
+          "points": 303.31,
+          "all_play_wins": 7,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 16,
+          "points": 220.78,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        }
+      ],
+      "record": "8–6",
+      "top_players": [
+        {
+          "player_id": "8267",
+          "name": "Nakobe Dean",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "LV",
+          "points": 30.3,
+          "slot": "LB"
+        },
+        {
+          "player_id": "9221",
+          "name": "Jahmyr Gibbs",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "DET",
+          "points": 22.4,
+          "slot": "RB"
+        },
+        {
+          "player_id": "6797",
+          "name": "Justin Herbert",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "LAC",
+          "points": 19.92,
+          "slot": "SUPER_FLEX"
+        }
+      ]
+    },
+    "tampa-bay-tyranny": {
+      "name": "Tampa Bay Tyranny",
+      "short": "Tampa Bay",
+      "score": 238.51,
+      "offense": 109.16,
+      "defense": 129.35,
+      "optimal": 269.11,
+      "efficiency": 88.63,
+      "regular_avg": 232.13,
+      "recent_avg": 231.1,
+      "history": [
+        {
+          "week": 1,
+          "points": 214.0,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 2,
+          "points": 224.51,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 3,
+          "points": 279.98,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 4,
+          "points": 261.36,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 5,
+          "points": 256.94,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 6,
+          "points": 239.87,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 7,
+          "points": 192.6,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 8,
+          "points": 241.15,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 9,
+          "points": 263.1,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 10,
+          "points": 267.08,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 11,
+          "points": 218.84,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 12,
+          "points": 152.0,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 13,
+          "points": 221.25,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 14,
+          "points": 217.08,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 15,
+          "points": 237.7,
+          "all_play_wins": 1,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 16,
+          "points": 238.51,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        }
+      ],
+      "record": "2–12",
+      "top_players": [
+        {
+          "player_id": "11562",
+          "name": "Spencer Rattler",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "NO",
+          "points": 24.52,
+          "slot": "QB"
+        },
+        {
+          "player_id": "13165",
+          "name": "Easton Mascarenas-Arnold",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "CLE",
+          "points": 23.3,
+          "slot": "IDP_FLEX"
+        },
+        {
+          "player_id": "11739",
+          "name": "Evan Williams",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "GB",
+          "points": 21.8,
+          "slot": "DB"
+        }
+      ]
+    },
+    "dalla-dalla-dallas": {
+      "name": "Dalla Dalla Dallas",
+      "short": "Dallas",
+      "score": 218.96,
+      "offense": 110.46,
+      "defense": 108.5,
+      "optimal": 284.86,
+      "efficiency": 76.87,
+      "regular_avg": 215.09,
+      "recent_avg": 234.3,
+      "history": [
+        {
+          "week": 1,
+          "points": 216.0,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 2,
+          "points": 203.46,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 3,
+          "points": 239.45,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 4,
+          "points": 233.73,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 5,
+          "points": 240.93,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 6,
+          "points": 201.33,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 7,
+          "points": 223.15,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 8,
+          "points": 195.06,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 9,
+          "points": 202.64,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 10,
+          "points": 204.79,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 11,
+          "points": 194.11,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 12,
+          "points": 211.66,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 13,
+          "points": 169.27,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 14,
+          "points": 275.72,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 15,
+          "points": 208.22,
+          "all_play_wins": 0,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 16,
+          "points": 218.96,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        }
+      ],
+      "record": "3–11",
+      "top_players": [
+        {
+          "player_id": "7666",
+          "name": "Jevón Holland",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "NYG",
+          "points": 31.8,
+          "slot": "DB"
+        },
+        {
+          "player_id": "8137",
+          "name": "George Pickens",
+          "position": "WR",
+          "fantasy_positions": [
+            "WR"
+          ],
+          "nfl_team": "DAL",
+          "points": 26.3,
+          "slot": "WR"
+        },
+        {
+          "player_id": "11563",
+          "name": "Bo Nix",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "DEN",
+          "points": 18.44,
+          "slot": "SUPER_FLEX"
+        }
+      ]
+    },
+    "hou-you-like-that": {
+      "name": "HOU You Like That",
+      "short": "Houston",
+      "score": 257.56,
+      "offense": 124.56,
+      "defense": 133.0,
+      "optimal": 311.61,
+      "efficiency": 82.65,
+      "regular_avg": 252.99,
+      "recent_avg": 249.49,
+      "history": [
+        {
+          "week": 1,
+          "points": 313.81,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 2,
+          "points": 228.13,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 3,
+          "points": 232.22,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 4,
+          "points": 240.47,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 5,
+          "points": 222.79,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 6,
+          "points": 167.33,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 7,
+          "points": 296.81,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 8,
+          "points": 314.23,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 9,
+          "points": 198.74,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 10,
+          "points": 236.58,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 11,
+          "points": 275.1,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 12,
+          "points": 307.58,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 13,
+          "points": 267.61,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 14,
+          "points": 240.52,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 15,
+          "points": 250.39,
+          "all_play_wins": 3,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 16,
+          "points": 257.56,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        }
+      ],
+      "record": "7–7",
+      "top_players": [
+        {
+          "player_id": "4070",
+          "name": "T.J. Watt",
+          "position": "LB",
+          "fantasy_positions": [
+            "DL",
+            "LB"
+          ],
+          "nfl_team": "PIT",
+          "points": 33.2,
+          "slot": "LB"
+        },
+        {
+          "player_id": "7648",
+          "name": "Nick Bolton",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "KC",
+          "points": 22.75,
+          "slot": "LB"
+        },
+        {
+          "player_id": "6770",
+          "name": "Joe Burrow",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "CIN",
+          "points": 21.48,
+          "slot": "QB"
+        }
+      ]
+    },
+    "njz-bunniez": {
+      "name": "NJz Bunniez",
+      "short": "NJz",
+      "score": 281.15,
+      "offense": 148.4,
+      "defense": 132.75,
+      "optimal": 350.03,
+      "efficiency": 80.32,
+      "regular_avg": 270.05,
+      "recent_avg": 286.66,
+      "history": [
+        {
+          "week": 1,
+          "points": 256.47,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 2,
+          "points": 279.93,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 3,
+          "points": 290.42,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 4,
+          "points": 277.41,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 5,
+          "points": 291.13,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 6,
+          "points": 271.57,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 7,
+          "points": 234.97,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 8,
+          "points": 217.55,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 9,
+          "points": 281.69,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 10,
+          "points": 298.92,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 11,
+          "points": 184.3,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 12,
+          "points": 317.46,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 13,
+          "points": 261.68,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 14,
+          "points": 317.16,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 16,
+          "points": 281.15,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        }
+      ],
+      "record": "10–4",
+      "top_players": [
+        {
+          "player_id": "12573",
+          "name": "Mason Graham",
+          "position": "DL",
+          "fantasy_positions": [
+            "DL"
+          ],
+          "nfl_team": "CLE",
+          "points": 29.0,
+          "slot": "DL"
+        },
+        {
+          "player_id": "6141",
+          "name": "Drue Tranquill",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "KC",
+          "points": 26.25,
+          "slot": "LB"
+        },
+        {
+          "player_id": "12518",
+          "name": "Tyler Warren",
+          "position": "TE",
+          "fantasy_positions": [
+            "TE"
+          ],
+          "nfl_team": "IND",
+          "points": 22.8,
+          "slot": "FLEX"
+        }
+      ]
+    },
+    "good-things-we-okc": {
+      "name": "Good Things We OKC!",
+      "short": "OKC",
+      "score": 255.3,
+      "offense": 111.3,
+      "defense": 144.0,
+      "optimal": 310.35,
+      "efficiency": 82.26,
+      "regular_avg": 245.16,
+      "recent_avg": 246.72,
+      "history": [
+        {
+          "week": 1,
+          "points": 310.48,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 2,
+          "points": 251.58,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 3,
+          "points": 220.47,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 4,
+          "points": 287.74,
+          "all_play_wins": 8,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 5,
+          "points": 212.58,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 6,
+          "points": 266.45,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 7,
+          "points": 252.06,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 8,
+          "points": 253.66,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 9,
+          "points": 199.8,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 10,
+          "points": 186.3,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 11,
+          "points": 247.44,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 12,
+          "points": 260.1,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 13,
+          "points": 245.1,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 14,
+          "points": 238.52,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 15,
+          "points": 246.35,
+          "all_play_wins": 2,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 16,
+          "points": 255.3,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        }
+      ],
+      "record": "9–5",
+      "top_players": [
+        {
+          "player_id": "10927",
+          "name": "Jordan Battle",
+          "position": "DB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "CIN",
+          "points": 31.4,
+          "slot": "DB"
+        },
+        {
+          "player_id": "13365",
+          "name": "Anthony Hill Jr.",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "TEN",
+          "points": 22.75,
+          "slot": "LB"
+        },
+        {
+          "player_id": "12527",
+          "name": "Ashton Jeanty",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "LV",
+          "points": 22.7,
+          "slot": "FLEX"
+        }
+      ]
+    },
+    "lalalala": {
+      "name": "LALALALA",
+      "short": "LA",
+      "score": 249.72,
+      "offense": 111.82,
+      "defense": 137.9,
+      "optimal": 320.76,
+      "efficiency": 77.85,
+      "regular_avg": 256.3,
+      "recent_avg": 265.7,
+      "history": [
+        {
+          "week": 1,
+          "points": 239.9,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 2,
+          "points": 229.54,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 3,
+          "points": 333.93,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 4,
+          "points": 237.86,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 5,
+          "points": 275.23,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 6,
+          "points": 256.57,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 7,
+          "points": 233.99,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 8,
+          "points": 234.73,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 9,
+          "points": 280.81,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 10,
+          "points": 248.04,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 11,
+          "points": 229.33,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 12,
+          "points": 215.34,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 13,
+          "points": 289.63,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 14,
+          "points": 283.32,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 15,
+          "points": 264.06,
+          "all_play_wins": 6,
+          "all_play_losses": 1,
+          "all_play_ties": 0,
+          "weekly_rank": 2
+        },
+        {
+          "week": 16,
+          "points": 249.72,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        }
+      ],
+      "record": "8–6",
+      "top_players": [
+        {
+          "player_id": "4147",
+          "name": "Samaje Perine",
+          "position": "RB",
+          "fantasy_positions": [
+            "RB"
+          ],
+          "nfl_team": "CIN",
+          "points": 30.1,
+          "slot": "RB"
+        },
+        {
+          "player_id": "13377",
+          "name": "Arvell Reese",
+          "position": "LB",
+          "fantasy_positions": [
+            "DL",
+            "LB"
+          ],
+          "nfl_team": "NYG",
+          "points": 26.8,
+          "slot": "DL"
+        },
+        {
+          "player_id": "4964",
+          "name": "Denzel Ward",
+          "position": "CB",
+          "fantasy_positions": [
+            "DB"
+          ],
+          "nfl_team": "CLE",
+          "points": 22.8,
+          "slot": "DB"
+        }
+      ]
+    },
+    "utah-yetis": {
+      "name": "Utah Yetis",
+      "short": "Utah",
+      "score": 223.07,
+      "offense": 101.62,
+      "defense": 121.45,
+      "optimal": 301.61,
+      "efficiency": 73.96,
+      "regular_avg": 220.93,
+      "recent_avg": 229.17,
+      "history": [
+        {
+          "week": 1,
+          "points": 245.19,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 2,
+          "points": 226.3,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 3,
+          "points": 193.64,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 4,
+          "points": 213.57,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 5,
+          "points": 227.63,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 6,
+          "points": 165.02,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 7,
+          "points": 175.28,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 8,
+          "points": 231.16,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 9,
+          "points": 248.34,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 10,
+          "points": 185.67,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 11,
+          "points": 248.04,
+          "all_play_wins": 7,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 12,
+          "points": 318.97,
+          "all_play_wins": 9,
+          "all_play_losses": 0,
+          "all_play_ties": 0,
+          "weekly_rank": 1
+        },
+        {
+          "week": 13,
+          "points": 202.5,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 14,
+          "points": 211.67,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        },
+        {
+          "week": 15,
+          "points": 252.76,
+          "all_play_wins": 4,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 16,
+          "points": 223.07,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        }
+      ],
+      "record": "6–8",
+      "top_players": [
+        {
+          "player_id": "5840",
+          "name": "Josh Hines-Allen",
+          "position": "DE",
+          "fantasy_positions": [
+            "DL",
+            "LB"
+          ],
+          "nfl_team": "JAX",
+          "points": 33.0,
+          "slot": "DL"
+        },
+        {
+          "player_id": "11604",
+          "name": "Brock Bowers",
+          "position": "TE",
+          "fantasy_positions": [
+            "TE"
+          ],
+          "nfl_team": "LV",
+          "points": 19.0,
+          "slot": "TE"
+        },
+        {
+          "player_id": "6807",
+          "name": "Patrick Queen",
+          "position": "LB",
+          "fantasy_positions": [
+            "LB"
+          ],
+          "nfl_team": "PIT",
+          "points": 14.25,
+          "slot": "LB"
+        }
+      ]
+    },
+    "district-of-daebak": {
+      "name": "District of Daebak",
+      "short": "Daebak",
+      "score": 168.04,
+      "offense": 83.84,
+      "defense": 84.2,
+      "optimal": 239.25,
+      "efficiency": 70.24,
+      "regular_avg": 236.03,
+      "recent_avg": 215.25,
+      "history": [
+        {
+          "week": 1,
+          "points": 237.98,
+          "all_play_wins": 2,
+          "all_play_losses": 7,
+          "all_play_ties": 0,
+          "weekly_rank": 8
+        },
+        {
+          "week": 2,
+          "points": 243.48,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 3,
+          "points": 239.18,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 4,
+          "points": 272.06,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 5,
+          "points": 253.85,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 6,
+          "points": 266.12,
+          "all_play_wins": 6,
+          "all_play_losses": 3,
+          "all_play_ties": 0,
+          "weekly_rank": 4
+        },
+        {
+          "week": 7,
+          "points": 225.66,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 8,
+          "points": 200.55,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 9,
+          "points": 223.85,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 10,
+          "points": 230.51,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 11,
+          "points": 243.38,
+          "all_play_wins": 5,
+          "all_play_losses": 4,
+          "all_play_ties": 0,
+          "weekly_rank": 5
+        },
+        {
+          "week": 12,
+          "points": 228.42,
+          "all_play_wins": 3,
+          "all_play_losses": 6,
+          "all_play_ties": 0,
+          "weekly_rank": 7
+        },
+        {
+          "week": 13,
+          "points": 225.55,
+          "all_play_wins": 4,
+          "all_play_losses": 5,
+          "all_play_ties": 0,
+          "weekly_rank": 6
+        },
+        {
+          "week": 14,
+          "points": 213.82,
+          "all_play_wins": 1,
+          "all_play_losses": 8,
+          "all_play_ties": 0,
+          "weekly_rank": 9
+        },
+        {
+          "week": 15,
+          "points": 263.9,
+          "all_play_wins": 5,
+          "all_play_losses": 2,
+          "all_play_ties": 0,
+          "weekly_rank": 3
+        },
+        {
+          "week": 16,
+          "points": 168.04,
+          "all_play_wins": 0,
+          "all_play_losses": 9,
+          "all_play_ties": 0,
+          "weekly_rank": 10
+        }
+      ],
+      "record": "4–10",
+      "top_players": [
+        {
+          "player_id": "6118",
+          "name": "Quinnen Williams",
+          "position": "DT",
+          "fantasy_positions": [
+            "DL"
+          ],
+          "nfl_team": "DAL",
+          "points": 23.4,
+          "slot": "IDP_FLEX"
+        },
+        {
+          "player_id": "10892",
+          "name": "Will Anderson Jr.",
+          "position": "DL",
+          "fantasy_positions": [
+            "DL",
+            "LB"
+          ],
+          "nfl_team": "HOU",
+          "points": 16.55,
+          "slot": "LB"
+        },
+        {
+          "player_id": "6804",
+          "name": "Jordan Love",
+          "position": "QB",
+          "fantasy_positions": [
+            "QB"
+          ],
+          "nfl_team": "GB",
+          "points": 15.2,
+          "slot": "SUPER_FLEX"
+        }
+      ]
+    }
+  },
+  "matchups": [
+    [
+      "new-york-noodles",
+      "seattle-supersonics"
+    ],
+    [
+      "hou-you-like-that",
+      "njz-bunniez"
+    ],
+    [
+      "good-things-we-okc",
+      "lalalala"
+    ],
+    [
+      "tampa-bay-tyranny",
+      "dalla-dalla-dallas"
+    ],
+    [
+      "utah-yetis",
+      "district-of-daebak"
+    ]
+  ],
+  "upcoming": [
+    [
+      "new-york-noodles",
+      "njz-bunniez"
+    ],
+    [
+      "hou-you-like-that",
+      "seattle-supersonics"
+    ]
+  ]
+}

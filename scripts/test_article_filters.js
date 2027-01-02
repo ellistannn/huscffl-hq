@@ -7,7 +7,7 @@ const js=fs.readFileSync(path.join(root,'assets/app.js'),'utf8');
 const stories=JSON.parse(fs.readFileSync(path.join(root,'data/stories.json')));
 const config=JSON.parse(fs.readFileSync(path.join(root,'data/config.json')));
 const valid=new Set(config.teams.map(t=>t.id));
-assert.strictEqual(stories.length,102);
+assert.strictEqual(stories.length,111);
 const unique=new Set();
 for(const a of stories){
  assert(!unique.has(a.id),`duplicate article ${a.id}`);unique.add(a.id);
@@ -20,8 +20,8 @@ const sandbox={state};
 const block=js.match(/function articleTeamIds\(a\)\{[^\n]+\}/)[0]+'\n'+js.match(/function articleMatches\(a\)\{[^\n]+\}/)[0];
 vm.runInNewContext(block,sandbox);
 const selected=()=>stories.filter(a=>sandbox.articleMatches(a));
-assert.strictEqual(selected().length,102);
-for(const w of [10,11,12,13,14,15,16]){
+assert.strictEqual(selected().length,111);
+for(const w of [10,11,12,13,14,15,16,17]){
  state.week=String(w);state.team='all';state.type='all';
  const expected=stories.filter(a=>a.week===w);
  assert.strictEqual(selected().length,expected.length,`week ${w}`);
@@ -39,9 +39,11 @@ for(const w of [10,11,12,13,14,15,16]){
 }
 state.coverageSeason='2025';state.week='all';state.team='all';state.type='all';
 assert.strictEqual(selected().length,0);
-for(const w of [13,14,15,16]){
+for(const w of [13,14,15,16,17]){
  const entries=stories.filter(a=>a.week===w);
  for(const a of entries)assert(a.bodyHtml.includes('<svg'),`graphic missing: ${a.id}`);
 }
 assert(stories.filter(a=>a.week===12&&a.bodyHtml.includes('<svg')).length>=6,'Week 12 visuals');
-console.log('PASS: 102 unique stories, all teams/types, Weeks 10-16, inclusive league articles, SVG visuals and season filter.');
+assert.strictEqual(stories.filter(a=>a.week===16&&a.type==='recap').length,6);
+assert.strictEqual(stories.filter(a=>a.week===17&&a.type==='preview').length,3);
+console.log('PASS: 111 unique stories, all teams/types, Weeks 10-17, inclusive league articles, SVG visuals and season filter.');

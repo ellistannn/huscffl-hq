@@ -137,6 +137,23 @@ def week11_bye_exposure():
 
 RECAP_SCORECARDS = {9: [('new-york-noodles', 302.25, 'good-things-we-okc', 199.8), ('lalalala', 280.81, 'district-of-daebak', 223.85), ('utah-yetis', 248.34, 'hou-you-like-that', 198.74), ('njz-bunniez', 281.69, 'tampa-bay-tyranny', 263.1), ('seattle-supersonics', 274.74, 'dalla-dalla-dallas', 202.64)], 10: [('new-york-noodles', 213.16, 'dalla-dalla-dallas', 204.79), ('seattle-supersonics', 249.3, 'district-of-daebak', 230.51), ('tampa-bay-tyranny', 267.08, 'lalalala', 248.04), ('njz-bunniez', 298.92, 'hou-you-like-that', 236.58), ('good-things-we-okc', 186.3, 'utah-yetis', 185.67)]}
 TEAM_LABELS = {t['id']:t['name'] for t in json.loads((ROOT/'data/config.json').read_text())['teams']}
+def style_legacy_matchup_cards(markup):
+    """Apply self-contained styles only to the two legacy matchup-card generators."""
+    card_style = 'display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:8px;padding:14px 10px;margin:10px 0;border:1px solid #e1e6ef;border-radius:12px;background:#f8fafc;color:#151c30;max-width:100%;box-sizing:border-box'
+    side_style = 'display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;min-width:0;font-size:13px;line-height:1.3;font-weight:600;overflow-wrap:anywhere'
+    center_style = 'font-size:12px;line-height:1.25;font-weight:700;color:#657087;text-align:center;max-width:85px;overflow-wrap:anywhere'
+    for classname in ('recap-scorecard', 'w11-matchup-line'):
+        markup = markup.replace(f'<div class="{classname}">', f'<div class="{classname}" style="{card_style}">')
+    for classname in ('recap-scoreteam', 'side'):
+        markup = markup.replace(f'<div class="{classname}">', f'<div class="{classname}" style="{side_style}">')
+    for classname in ('recap-score-vs', 'score'):
+        markup = markup.replace(f'<span class="{classname}">', f'<span class="{classname}" style="{center_style}">')
+    markup = markup.replace('<strong>', '<strong style="font-size:19px;line-height:1.15;font-variant-numeric:tabular-nums">')
+    logo_attrs = ' width="48" height="48" style="display:block;width:48px;height:48px;max-width:100%;object-fit:contain;flex:none;border-radius:14px;background:#fff;border:1px solid #e1e6ef;box-shadow:0 3px 8px #00000012;box-sizing:border-box"'
+    markup = re.sub(r'(<img loading="lazy" src="assets/team-logos/[^"]+" alt="[^"]+")>', r'\1'+logo_attrs+'>', markup)
+    return markup
+
+
 def recap_scorecards(week):
     blocks = ['<section class="recap-scorecards" aria-label="Week %s matchup scores with franchise logos">' % week]
     for a,score_a,b,score_b in RECAP_SCORECARDS[week]:
@@ -146,7 +163,7 @@ def recap_scorecards(week):
             +'<span class="recap-score-vs">FINAL</span>'
             +f'<div class="recap-scoreteam"><img loading="lazy" src="assets/team-logos/{b}.png" alt="{html.escape(name_b,quote=True)} logo"><span>{html.escape(name_b)}</span><strong>{score_b:.2f}</strong></div>'
             +'</div>')
-    return ''.join(blocks)+'</section>'
+    return style_legacy_matchup_cards(''.join(blocks)+'</section>')
 
 
 W11W12 = json.loads((ROOT/'data/week11_recap_week12_preview.json').read_text(encoding='utf-8'))
@@ -187,7 +204,7 @@ def w11_cards(items,week):
         na,nb=W11_TEAMS[str(a)],W11_TEAMS[str(b)]
         value=f'<span class="score">{scorea:.2f} – {scoreb:.2f}</span>' if scorea is not None else '<span class="score">RIVALRY</span>'
         return ('<div class="w11-matchup-line"><div class="side"><img loading="lazy" src="assets/team-logos/'+na['slug']+'.png" alt="'+html.escape(na['name'],quote=True)+' logo"><span>'+html.escape(na['name'])+'</span></div>'+value+'<div class="side"><img loading="lazy" src="assets/team-logos/'+nb['slug']+'.png" alt="'+html.escape(nb['name'],quote=True)+' logo"><span>'+html.escape(nb['name'])+'</span></div></div>')
-    return '<section aria-label="Week '+str(week)+' franchise matchups">'+''.join(card(x['a'],x['b'],x.get('score_a'),x.get('score_b')) for x in items)+'</section>'
+    return style_legacy_matchup_cards('<section aria-label="Week '+str(week)+' franchise matchups">'+''.join(card(x['a'],x['b'],x.get('score_a'),x.get('score_b')) for x in items)+'</section>')
 
 W12W13 = json.loads((ROOT/'data/week12_recap_week13_preview.json').read_text(encoding='utf-8'))
 
@@ -199,7 +216,7 @@ def w12_cards(pairs, final):
             return f'<div class="side"><img loading="lazy" src="assets/team-logos/{k}.png" alt="{html.escape(t["name"],quote=True)} logo"><span>{html.escape(t["name"])}</span></div>'
         score=f'{A["score"]:.2f} – {B["score"]:.2f}' if final else f'{A["record"]} vs {B["record"]}'
         out.append('<div class="w11-matchup-line">'+side(a,A)+'<span class="score">'+score+'</span>'+side(b,B)+'</div>')
-    return '<section aria-label="Franchise matchups">'+''.join(out)+'</section>'
+    return style_legacy_matchup_cards('<section aria-label="Franchise matchups">'+''.join(out)+'</section>')
 
 def w12_bars(title, pairs):
     # Existing edition charts have local styles to remain visible without site CSS.
@@ -519,6 +536,79 @@ def semi_graphic(key):
 
 
 
+
+W16W17 = json.loads((ROOT/'data/week16_recap_week17_finals.json').read_text(encoding='utf-8'))
+
+def week17_graphic(key):
+    """Self-contained responsive SVG: no external stylesheet or chart library."""
+    import math
+    t=W16W17['teams']; parts=key.split(':'); kind=parts[0]; a,b=(parts[1:] if len(parts)==3 else (None,None))
+    palette=['#245a91','#b64b65','#27826d','#bb8033']; esc=lambda x:html.escape(str(x),quote=True)
+    def frame(title,subtitle,h,body,desc):
+        return (f'<figure style="margin:24px 0;padding:0;max-width:100%;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 {h}" role="img" aria-label="{esc(title)}" style="display:block;width:100%;height:auto;background:#f8fafc;border:1px solid #dce4ee;border-radius:12px;font-family:Arial,sans-serif;overflow:hidden;"><title>{esc(title)}</title><desc>{esc(desc)}</desc><rect width="680" height="{h}" fill="#f8fafc" rx="12"/><text x="22" y="30" fill="#172942" font-size="20" font-weight="700">{esc(title)}</text><text x="22" y="52" fill="#53647a" font-size="13">{esc(subtitle)}</text>{body}<text x="22" y="{h-12}" fill="#65748a" font-size="11" letter-spacing="1">HUSCFFL  /  2026 SEASON  /  WEEK 16</text></svg></figure>')
+    def label(x,y,s,sz=13,fill='#24364d',anchor='start',weight=400):
+        return f'<text x="{x}" y="{y}" font-size="{sz}" fill="{fill}" text-anchor="{anchor}" font-weight="{weight}">{esc(s)}</text>'
+    def bars(title,subtitle,rows,limit=None):
+        # Rows: label, value, color. Leave enough room for names, even on narrow layouts.
+        mx=limit or max(1,max(v for _,v,_ in rows))*1.08; h=90+len(rows)*47; out=[]
+        for i,(n,v,c) in enumerate(rows):
+            y=75+i*47; width=max(0,636*v/mx)
+            out += [label(22,y,n,15,weight=600),label(658,y,f'{v:.2f}',15,anchor='end',weight=700),f'<rect x="22" y="{y+8}" width="636" height="11" rx="5" fill="#e5ebf1"/>',f'<rect x="22" y="{y+8}" width="{min(636,width):.2f}" height="11" rx="5" fill="{c}"/>']
+        return frame(title,subtitle,h,''.join(out),'; '.join(f'{n}: {v:.2f}' for n,v,_ in rows))
+    def grouped(title,subtitle,categories,series):
+        # Rows grouped by category; bars share a zero baseline.
+        mx=max(1,max(v for _,vals,_ in series for v in vals))*1.08; h=111+len(categories)*(29+28*len(series));out=[]
+        for j,(n,_,c) in enumerate(series):
+            x=22+j*325;out.extend([f'<rect x="{x}" y="68" width="12" height="12" rx="2" fill="{c}"/>',label(x+19,79,n,14,weight=600)])
+        for i,cat in enumerate(categories):
+            y=103+i*(29+28*len(series));out.append(label(22,y,cat,14,weight=700))
+            for j,(_,vals,c) in enumerate(series):
+                v=vals[i];yy=y+9+j*28;w=max(0,570*v/mx);out.extend([f'<rect x="22" y="{yy}" width="570" height="17" rx="4" fill="#e5ebf1"/>',f'<rect x="22" y="{yy}" width="{w:.2f}" height="17" rx="4" fill="{c}"/>',label(658,yy+14,f'{v:.2f}',14,anchor='end',weight=700)])
+        return frame(title,subtitle,h,''.join(out),'; '.join(f'{cat}: '+', '.join(f'{n} {vals[i]:.2f}' for n,vals,c in series) for i,cat in enumerate(categories)))
+    if kind=='scorecards':
+        # Keep the card layout independent of site CSS, which may differ across releases.
+        out=['<section class="recap-scorecards" aria-label="Week 16 final scores" style="display:grid;gap:10px;margin:24px 0;max-width:100%">']
+        for a,b in W16W17['matchups']:
+            def side(k):
+                x=t[k]
+                return (
+                    '<div class="recap-scoreteam" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;min-width:0">'
+                    f'<img loading="lazy" src="assets/team-logos/{k}.png" alt="{esc(x["name"])} logo" width="48" height="48" style="display:block;width:48px;height:48px;max-width:100%;object-fit:contain;flex:none;border-radius:14px;background:#fff;border:1px solid #e1e6ef;box-shadow:0 3px 8px #00000012;box-sizing:border-box">'
+                    f'<span style="font-size:13px;line-height:1.25;font-weight:600;overflow-wrap:anywhere;max-width:100%">{esc(x["name"])}</span>'
+                    f'<strong style="font-size:19px;line-height:1.15;font-variant-numeric:tabular-nums">{x["score"]:.2f}</strong></div>'
+                )
+            out.append('<div class="recap-scorecard" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:10px;padding:14px 10px;border:1px solid #e1e6ef;border-radius:12px;background:#f8fafc;color:#151c30;max-width:100%;box-sizing:border-box">'+side(a)+'<span class="recap-score-vs" style="font-size:10px;line-height:1;font-weight:700;letter-spacing:.08em;color:#657087;white-space:nowrap">FINAL</span>'+side(b)+'</div>')
+        return ''.join(out)+'</section>'
+    if kind in ('league-scoring','top-offense','top-defense'):
+        field={'league-scoring':'score','top-offense':'offense','top-defense':'defense'}[kind]
+        title={'score':'Week 16 scoring leaders','offense':'Top three offenses','defense':'Top three IDP defenses'}[field]
+        order=sorted(t.values(),key=lambda x:-x[field])[:(10 if field=='score' else 3)]
+        return bars(title,'Final Week 16 starter points',[(x['name'],x[field],palette[0] if field!='defense' else palette[2]) for x in order])
+    A,B=t[a],t[b]
+    if kind=='units':
+        return grouped('Offense vs. IDP defense','Week 16 actual starting points',['Offense','Defense'],[(x['short'],[x['offense'],x['defense']],palette[i]) for i,x in enumerate([A,B])])
+    if kind=='players':
+        return bars('Six standout starters','Week 16 individual fantasy points',[(p['name']+' · '+x['short'],p['points'],palette[i]) for i,x in enumerate([A,B]) for p in x['top_players']])
+    if kind=='recent':
+        return grouped('Recent form and regular-season baseline','Historical averages and scores • not projections',['Regular-season PPG','Last three played games','Week 16 final'],[(x['short'],[x['regular_avg'],x['recent_avg'],x['score']],palette[i]) for i,x in enumerate([A,B])])
+    if kind=='form':
+        h=350; out=[]; hi=math.ceil(max(p['points'] for x in [A,B] for p in x['history'])/50)*50
+        xx=lambda w:45+(w-1)*605/15; yy=lambda v:270-v/hi*178
+        for v in range(0,hi+1,100):
+            y=yy(v);out.extend([f'<line x1="45" y1="{y}" x2="650" y2="{y}" stroke="#dbe3ed"/>',label(39,y+4,v,11,anchor='end')])
+        for i,x in enumerate([A,B]):
+            c=palette[i];out.extend([f'<circle cx="{24+i*325}" cy="72" r="5" fill="{c}"/>',label(36+i*325,77,x['name'],14,weight=700)])
+            # No fabricated marker or line across a playoff bye.
+            weeks={p['week']:p['points'] for p in x['history']}
+            for w,v in sorted(weeks.items()):
+                if w-1 in weeks:out.append(f'<line x1="{xx(w-1)}" y1="{yy(weeks[w-1]):.1f}" x2="{xx(w)}" y2="{yy(v):.1f}" stroke="{c}" stroke-width="3"/>')
+                out.append(f'<circle cx="{xx(w)}" cy="{yy(v):.1f}" r="3.5" fill="{c}"><title>Week {w}: {v:.2f}</title></circle>')
+        for w in range(1,17):out.append(label(xx(w),289,w,12,anchor='middle'))
+        out.append(label(347,312,'NFL week',13,anchor='middle'))
+        return frame('Scoring through Week 16','Completed games only • playoff bye shown as a gap',h,''.join(out),'; '.join(x['name']+': '+', '.join(f"W{p['week']}: {p['points']:.2f}" for p in x['history']) for x in [A,B]))
+    raise ValueError('Unknown Week 16/17 graphic '+key)
+
+
 def markdown_to_html(text):
     out, paragraph, list_items = [], [], []
     def flush():
@@ -565,6 +655,8 @@ def markdown_to_html(text):
                 graph.append(f'<div class="wk9-chart-row"><span class="wk9-chart-name">{html.escape(name)}</span><span class="wk9-chart-track"><span class="wk9-chart-fill" style="width:{width:.2f}%"></span></span><strong class="wk9-chart-value">{value:.2f}</strong></div>')
             graph.append('</div>')
             out.append(''.join(graph))
+        elif line.startswith('{{week17-graphic:') and line.endswith('}}'):
+            flush();out.append(week17_graphic(line[len('{{week17-graphic:'):-2]))
         elif line.startswith('{{semi-graphic:') and line.endswith('}}'):
             flush();out.append(semi_graphic(line[len('{{semi-graphic:'):-2]))
         elif line.startswith('{{playoff-graphic:') and line.endswith('}}'):
@@ -610,7 +702,13 @@ def markdown_to_html(text):
             if list_items: flush()
             paragraph.append(line)
     flush()
-    return '\n'.join(out)
+    rendered = '\n'.join(out)
+    # Fail closed: an unknown graphic directive must never become visible text
+    # in the published catalog (e.g. after adding a new weekly edition).
+    unresolved = re.search(r'\{\{[^{}\n]+\}\}', rendered)
+    if unresolved:
+        raise ValueError(f'Unexpanded editorial directive: {unresolved.group(0)}')
+    return rendered
 
 def parse_article(file):
     source = file.read_text(encoding='utf-8')

@@ -1,3 +1,10 @@
+## v25.0.4 — Restore embedded article graphs and scorecards (January 2027)
+
+- Live Week 16 league recap showed raw week17-graphic directives instead of visualizations. Restore the complete current Markdown compiler, all nine edition-specific visual data files, and its validated generated 111-story catalog (through Week 16 recaps / Week 17 previews).
+- The compiler now rejects unresolved editorial directives before writing the catalog, so a new unsupported graphic cannot silently publish as plain text. The article publishing workflow also rebuilds when weekly visual datasets change.
+- Preserves the v25.0.3 editorial thumbnail design, including unique headlines and rounded franchise marks, plus all v25 mobile and playoff features. Asset URLs use v25.0.4.
+- Upgrade from v25.0.2 or v25.0.3: upload all files with their original paths, then run Publish HUSCFFL articles. Existing article Markdown sources must be present on the repository; this patch intentionally does not overwrite article sources, rank history, player data, or other workflows. If you have published newer articles since Week 17 previews, omit the provided stories.json and let the workflow rebuild the newer catalog from your source files.
+
 ## v25.0.3 — Original weekly editorial thumbnail deployment (January 2027)
 
 - Restores the exact weekly recap conversation league-thumbnail JavaScript renderer and stylesheet (distinct burgundy recap / navy preview covers, weekly headlines and rounded participating franchise marks).

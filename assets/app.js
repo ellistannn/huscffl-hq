@@ -351,7 +351,41 @@ function setupSelectors(){
 }
 function articleMatches(a){const teamMatch=state.team==='all'||a.teams?.includes('all')||a.teams?.includes(state.team);return teamMatch&&String(a.season)===state.coverageSeason&&(state.week==='all'||String(a.week)===state.week)&&(state.type==='all'||a.type===state.type);}
 function sortedStories(){return state.stories.filter(articleMatches).sort((a,b)=>b.season-a.season||b.week-a.week||String(b.date).localeCompare(String(a.date)))}
-function storyCard(a){const art=document.createElement('article');art.className='story';const ids=articleTeamIds(a);const hero=ids.length?`<div class="story-logo-row">${ids.slice(0,2).map(id=>teamLogoMarkup(id,teamName(id),'story-logo')).join(ids.length===2?'<span class="story-versus">VS</span>':'')}</div>`:`<div class="story-mark">${a.type==='preview'?'VS':a.type==='recap'?'W':'H'}</div>`;art.innerHTML=`<div class="story-image" aria-hidden="true">${hero}</div><div class="story-body"><span class="tag">${safe(a.type)} · ${safe(a.season)} · WEEK ${safe(a.week)}</span><h3>${safe(a.title)}</h3><p>${safe(a.summary)}</p><button type="button">Read story →</button></div>`;art.querySelector('button').onclick=()=>{state.article=a.id;state.view='article';change()};return art;}
+function leagueEditorialThumbnail(a){
+ const themes={
+  '7-recap':'Contenders & pretenders',
+  '8-recap':'Unbeaten leader',
+  '8-preview':'First place on the line',
+  '9-recap':'One perfect record',
+  '10-recap':'Escape & heartbreak',
+  '10-preview':'The pressure builds',
+  '11-recap':'Rivalry week results',
+  '11-preview':'The byepocalypse',
+  '12-recap':'Perfect season ends',
+  '12-preview':'Thanksgiving rivalries',
+  '13-recap':'The penultimate twist',
+  '13-preview':'Two weeks to decide',
+  '14-recap':'Playoff field set',
+  '14-preview':'Playoff decision day',
+  '15-recap':'Quarterfinal results',
+  '15-preview':'Playoff quarterfinals',
+  '16-recap':'Semifinal results',
+  '16-preview':'Christmas semifinals',
+  '17-preview':'Championship weekend'
+ };
+ const preview=a.type==='preview',type=preview?'PREVIEW':'RECAP';
+ const title=(String(a.season)==='2026'?themes[a.week+'-'+a.type]:null)||(preview?'Matchup watch':'League roundup');
+ // Use the complete, unfiltered same-week coverage to pick the participating franchise marks.
+ const participating=new Set(state.stories.filter(x=>String(x.season)===String(a.season)&&Number(x.week)===Number(a.week)&&x.type===a.type).flatMap(articleTeamIds));
+ const ids=state.config.teams.map(t=>t.id).filter(id=>!participating.size||participating.has(id)).slice(0,10);
+ const columns=Math.max(2,Math.min(5,Math.ceil(ids.length/2)));
+ return '<div class="league-editorial-thumb '+(preview?'league-editorial-preview':'league-editorial-recap')+'">'+
+  '<div class="league-editorial-copy"><span class="league-editorial-kicker">WEEK '+safe(a.week)+' · '+type+'</span>'+
+  '<span class="league-editorial-title">'+safe(title)+'</span></div>'+
+  '<div class="league-editorial-logos league-editorial-cols-'+columns+'">'+ids.map(id=>
+    '<img class="league-editorial-logo" src="'+safe(teamLogoSrc(id))+'" alt="" width="24" height="24" loading="lazy">').join('')+'</div></div>';
+}
+function storyCard(a){const art=document.createElement('article');art.className='story';const ids=articleTeamIds(a);const editorial=!ids.length&&a.teams?.includes('all')&&['recap','preview'].includes(a.type);const hero=ids.length?`<div class="story-logo-row">${ids.slice(0,2).map(id=>teamLogoMarkup(id,teamName(id),'story-logo')).join(ids.length===2?'<span class="story-versus">VS</span>':'')}</div>`:editorial?leagueEditorialThumbnail(a):`<div class="story-mark">${a.type==='preview'?'VS':a.type==='recap'?'W':'H'}</div>`;art.innerHTML=`<div class="story-image${editorial?' story-image-editorial':''}" aria-hidden="true">${hero}</div><div class="story-body"><span class="tag">${safe(a.type)} · ${safe(a.season)} · WEEK ${safe(a.week)}</span><h3>${safe(a.title)}</h3><p>${safe(a.summary)}</p><button type="button">Read story →</button></div>`;art.querySelector('button').onclick=()=>{state.article=a.id;state.view='article';change()};return art;}
 function renderStories(el,stories){el.replaceChildren();if(!stories.length){el.innerHTML='<div class="empty">No coverage matches these filters yet. Upload a recap or preview Markdown file to the articles folder.</div>';return}stories.forEach(a=>el.appendChild(storyCard(a)))}
 // Rank movement is shown only when the displayed ranking matches a saved
 // completed-week snapshot. Historical comparisons are never inferred from live totals.

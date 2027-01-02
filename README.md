@@ -1,3 +1,11 @@
+## v25.0.2 — Editorial visuals and article repair (January 2027)
+
+- Synced complete 111-article catalog from Week 16 recap / Week 17 championship previews.
+- Restored responsive match scorecards, rounded / correctly sized franchise logos, and embedded SVG charts from the most recent weekly recap source.
+- Reinstated the league-wide editorial thumbnail theme, including distinctive recap/preview cover artwork, instead of generic initials or plain headline cards.
+- Retained v25.0.1 Constitution correction and v25 mobile browser UI, Playoffs bracket, fantasy standings, history and existing workflow code.
+- Full archive is a frozen snapshot: **do not overwrite newer live generated data or additional articles**. Use the Editorial Repair Only ZIP for an existing v25.0.1 installation.
+
 # HUSCFFL League Headquarters — Release Notes
 
 ## v25.0.1 — Editorial thumbnail preservation and Constitution schedule correction (January 2027)

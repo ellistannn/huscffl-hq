@@ -137,6 +137,23 @@ def week11_bye_exposure():
 
 RECAP_SCORECARDS = {9: [('new-york-noodles', 302.25, 'good-things-we-okc', 199.8), ('lalalala', 280.81, 'district-of-daebak', 223.85), ('utah-yetis', 248.34, 'hou-you-like-that', 198.74), ('njz-bunniez', 281.69, 'tampa-bay-tyranny', 263.1), ('seattle-supersonics', 274.74, 'dalla-dalla-dallas', 202.64)], 10: [('new-york-noodles', 213.16, 'dalla-dalla-dallas', 204.79), ('seattle-supersonics', 249.3, 'district-of-daebak', 230.51), ('tampa-bay-tyranny', 267.08, 'lalalala', 248.04), ('njz-bunniez', 298.92, 'hou-you-like-that', 236.58), ('good-things-we-okc', 186.3, 'utah-yetis', 185.67)]}
 TEAM_LABELS = {t['id']:t['name'] for t in json.loads((ROOT/'data/config.json').read_text())['teams']}
+def style_legacy_matchup_cards(markup):
+    """Apply self-contained styles only to the two legacy matchup-card generators."""
+    card_style = 'display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:8px;padding:14px 10px;margin:10px 0;border:1px solid #e1e6ef;border-radius:12px;background:#f8fafc;color:#151c30;max-width:100%;box-sizing:border-box'
+    side_style = 'display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;min-width:0;font-size:13px;line-height:1.3;font-weight:600;overflow-wrap:anywhere'
+    center_style = 'font-size:12px;line-height:1.25;font-weight:700;color:#657087;text-align:center;max-width:85px;overflow-wrap:anywhere'
+    for classname in ('recap-scorecard', 'w11-matchup-line'):
+        markup = markup.replace(f'<div class="{classname}">', f'<div class="{classname}" style="{card_style}">')
+    for classname in ('recap-scoreteam', 'side'):
+        markup = markup.replace(f'<div class="{classname}">', f'<div class="{classname}" style="{side_style}">')
+    for classname in ('recap-score-vs', 'score'):
+        markup = markup.replace(f'<span class="{classname}">', f'<span class="{classname}" style="{center_style}">')
+    markup = markup.replace('<strong>', '<strong style="font-size:19px;line-height:1.15;font-variant-numeric:tabular-nums">')
+    logo_attrs = ' width="48" height="48" style="display:block;width:48px;height:48px;max-width:100%;object-fit:contain;flex:none;border-radius:14px;background:#fff;border:1px solid #e1e6ef;box-shadow:0 3px 8px #00000012;box-sizing:border-box"'
+    markup = re.sub(r'(<img loading="lazy" src="assets/team-logos/[^"]+" alt="[^"]+")>', r'\1'+logo_attrs+'>', markup)
+    return markup
+
+
 def recap_scorecards(week):
     blocks = ['<section class="recap-scorecards" aria-label="Week %s matchup scores with franchise logos">' % week]
     for a,score_a,b,score_b in RECAP_SCORECARDS[week]:
@@ -146,7 +163,7 @@ def recap_scorecards(week):
             +'<span class="recap-score-vs">FINAL</span>'
             +f'<div class="recap-scoreteam"><img loading="lazy" src="assets/team-logos/{b}.png" alt="{html.escape(name_b,quote=True)} logo"><span>{html.escape(name_b)}</span><strong>{score_b:.2f}</strong></div>'
             +'</div>')
-    return ''.join(blocks)+'</section>'
+    return style_legacy_matchup_cards(''.join(blocks)+'</section>')
 
 
 W11W12 = json.loads((ROOT/'data/week11_recap_week12_preview.json').read_text(encoding='utf-8'))
@@ -187,7 +204,7 @@ def w11_cards(items,week):
         na,nb=W11_TEAMS[str(a)],W11_TEAMS[str(b)]
         value=f'<span class="score">{scorea:.2f} – {scoreb:.2f}</span>' if scorea is not None else '<span class="score">RIVALRY</span>'
         return ('<div class="w11-matchup-line"><div class="side"><img loading="lazy" src="assets/team-logos/'+na['slug']+'.png" alt="'+html.escape(na['name'],quote=True)+' logo"><span>'+html.escape(na['name'])+'</span></div>'+value+'<div class="side"><img loading="lazy" src="assets/team-logos/'+nb['slug']+'.png" alt="'+html.escape(nb['name'],quote=True)+' logo"><span>'+html.escape(nb['name'])+'</span></div></div>')
-    return '<section aria-label="Week '+str(week)+' franchise matchups">'+''.join(card(x['a'],x['b'],x.get('score_a'),x.get('score_b')) for x in items)+'</section>'
+    return style_legacy_matchup_cards('<section aria-label="Week '+str(week)+' franchise matchups">'+''.join(card(x['a'],x['b'],x.get('score_a'),x.get('score_b')) for x in items)+'</section>')
 
 W12W13 = json.loads((ROOT/'data/week12_recap_week13_preview.json').read_text(encoding='utf-8'))
 
@@ -199,7 +216,7 @@ def w12_cards(pairs, final):
             return f'<div class="side"><img loading="lazy" src="assets/team-logos/{k}.png" alt="{html.escape(t["name"],quote=True)} logo"><span>{html.escape(t["name"])}</span></div>'
         score=f'{A["score"]:.2f} – {B["score"]:.2f}' if final else f'{A["record"]} vs {B["record"]}'
         out.append('<div class="w11-matchup-line">'+side(a,A)+'<span class="score">'+score+'</span>'+side(b,B)+'</div>')
-    return '<section aria-label="Franchise matchups">'+''.join(out)+'</section>'
+    return style_legacy_matchup_cards('<section aria-label="Franchise matchups">'+''.join(out)+'</section>')
 
 def w12_bars(title, pairs):
     # Existing edition charts have local styles to remain visible without site CSS.
@@ -556,7 +573,7 @@ def week17_graphic(key):
                 x=t[k]
                 return (
                     '<div class="recap-scoreteam" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;min-width:0">'
-                    f'<img loading="lazy" src="assets/team-logos/{k}.png" alt="{esc(x["name"])} logo" width="48" height="48" style="display:block;width:48px;height:48px;max-width:100%;object-fit:contain;flex:none">'
+                    f'<img loading="lazy" src="assets/team-logos/{k}.png" alt="{esc(x["name"])} logo" width="48" height="48" style="display:block;width:48px;height:48px;max-width:100%;object-fit:contain;flex:none;border-radius:14px;background:#fff;border:1px solid #e1e6ef;box-shadow:0 3px 8px #00000012;box-sizing:border-box">'
                     f'<span style="font-size:13px;line-height:1.25;font-weight:600;overflow-wrap:anywhere;max-width:100%">{esc(x["name"])}</span>'
                     f'<strong style="font-size:19px;line-height:1.15;font-variant-numeric:tabular-nums">{x["score"]:.2f}</strong></div>'
                 )

@@ -53,7 +53,25 @@ assert.strictEqual(logos.length,10,'Week 16 must display ten franchise logos');
 assert.strictEqual((cards.match(/class="recap-scorecard"/g)||[]).length,5,'Week 16 must display five matchup cards');
 assert.strictEqual((cards.match(/grid-template-columns:minmax\(0,1fr\) auto minmax\(0,1fr\)/g)||[]).length,5,'Scorecards must have responsive columns');
 for(const tag of logos){
- assert(tag.includes('width="48" height="48"')&&tag.includes('width:48px;height:48px;max-width:100%;object-fit:contain'),'Unconstrained logo dimensions: '+tag);
+ assert(tag.includes('width="48" height="48"')&&tag.includes('width:48px;height:48px;max-width:100%;object-fit:contain')&&tag.includes('border-radius:14px')&&tag.includes('box-sizing:border-box'),'Unconstrained logo dimensions: '+tag);
  const src=tag.match(/src="([^"]+)"/)[1];assert(fs.existsSync(path.join(root,src)), 'Missing logo: '+src);
 }
-console.log('PASS: 111 unique stories, all teams/types, Weeks 10-17, inclusive league articles, SVG visuals, season filter, and sized matchup logos.');
+// Require every embedded franchise logo and matchup card, including legacy editions,
+ // to be dimensioned without depending on the site's stylesheet.
+let logoPages=0,logoCount=0,cardCount=0;
+for(const a of stories){
+ const logos=(a.bodyHtml.match(/<img\b[^>]*src="assets\/team-logos\/[^"]+"[^>]*>/g)||[]);
+ const cards=(a.bodyHtml.match(/<div class="(?:recap-scorecard|w11-matchup-line)"[^>]*>/g)||[]);
+ if(logos.length)logoPages++;
+ logoCount+=logos.length;cardCount+=cards.length;
+ assert.strictEqual(logos.length,cards.length*2, 'Logo/card mismatch '+a.id);
+ for(const tag of logos){
+  assert(tag.includes('width="48" height="48"')&&tag.includes('width:48px;height:48px;max-width:100%;object-fit:contain')&&tag.includes('border-radius:14px')&&tag.includes('box-sizing:border-box'), 'Unconstrained logo '+a.id+': '+tag);
+  const src=tag.match(/src="([^"]+)"/)[1];
+  assert(fs.existsSync(path.join(root,src)), 'Missing logo '+src+' on '+a.id);
+ }
+ for(const card of cards)assert(card.includes('grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)'), 'Unstyled matchup card '+a.id);
+}
+assert(logoPages>=17 && logoCount>=92 && cardCount>=46,'Missing historical matchup cards');
+console.log('PASS: '+logoPages+' articles, '+logoCount+' rounded, sized logos, '+cardCount+' responsive matchup cards.');
+console.log('PASS: 111 unique stories, all teams/types, Weeks 10-17, inclusive league articles, SVG visuals, season filter, and rounded matchup logos.');

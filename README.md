@@ -1,3 +1,10 @@
+## v25.0.3 — Original weekly editorial thumbnail deployment (January 2027)
+
+- Restores the exact weekly recap conversation league-thumbnail JavaScript renderer and stylesheet (distinct burgundy recap / navy preview covers, weekly headlines and rounded participating franchise marks).
+- The live v25.0.2 page was observed rendering the older headline-only cover despite its v25.0.2 asset URLs. This package includes both assets and bumps their cache keys to v25.0.3.
+- Includes the original thumbnail regression test; all 19 league-wide cards, 91 franchise matchup cards and one other card pass against the 111-story release catalog.
+- Upgrade from v25.0.2: upload all files in this patch at their existing repository paths. No articles, generated data, workflows, or unrelated site features are modified.
+
 ## v25.0.2 — Editorial visuals and article repair (January 2027)
 
 - Synced complete 111-article catalog from Week 16 recap / Week 17 championship previews.
